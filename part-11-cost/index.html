@@ -1,0 +1,2904 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A complete, head-first guide to building a model-agnostic coding agent from scratch.">
+      
+      
+        <meta name="author" content="Mustafa AbdulRazek">
+      
+      
+      
+        <link rel="prev" href="../part-10-security/">
+      
+      
+        <link rel="next" href="../part-12-deployment/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 11: Cost Management - polycode — Build a Production AI Coding Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-11-cost-management-optimisation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-header__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            polycode — Build a Production AI Coding Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 11: Cost Management
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-neg1-python-foundations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part -1: Python Foundations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00-agent-thinking/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0: How Agents Think
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0.5: Build Your First Agent
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-01-foundation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 1: The Foundation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-02-brain/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 2: The Brain (Router + Orchestrator)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-03-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 3: Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-04-ui/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 4: The UI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-05-subagents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 5: Subagents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-06-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 6: Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-07-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 7: Prompt Engineering
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-08-testing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 8: Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-09-debugging/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 9: Debugging
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-10-security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 10: Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 11: Cost Management
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-12-deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 12: Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-13-advanced-patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 13: Advanced Patterns
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-14-capstone/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 14: Capstone
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-15-vector-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 15: Vector Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-16-observability/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 16: Observability
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-17-evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 17: Evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-18-guardrails/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 18: Guardrails
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-19-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 19: Prompt Engineering (Advanced)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-20-long-context/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 20: Long Context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-21-distributed-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 21: Distributed Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-22-incident-response/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 22: Incident Response
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-23-fine-tuning/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 23: Fine-Tuning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-24-multimodal-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 24: Multimodal Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-25-security-redteaming/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 25: Security Red-Teaming
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-26-real-world-scenarios/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 26: Real-World Scenarios
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-nav__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    polycode — Build a Production AI Coding Agent
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-neg1-python-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part -1: Python Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00-agent-thinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0: How Agents Think
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0.5: Build Your First Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-01-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-02-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: The Brain (Router + Orchestrator)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-04-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-05-subagents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: Subagents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-06-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-07-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-08-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8: Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-09-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9: Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-10-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 10: Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 11: Cost Management
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 11: Cost Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#act-as-a-senior-technical-educator-write-in-a-progressive-engaging-conversational-tone-real-world-analogies-junior-developer-friendly-end-to-end-mentoring-no-dry-jargon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Act as a senior technical educator. Write in a progressive, engaging, conversational tone — real-world analogies, junior-developer friendly, end-to-end mentoring. No dry jargon.
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-the-bill-nobody-planned-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — The Bill Nobody Planned For
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-what-are-you-actually-paying-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — What Are You Actually Paying For?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-the-cost-guard-automatic-budget-brakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — The Cost Guard: Automatic Budget Brakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-the-single-biggest-lever-routing-cheap-tasks-to-cheap-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — The Single Biggest Lever: Routing Cheap Tasks to Cheap Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-minimum-tool-sets-as-a-token-efficiency-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Minimum Tool Sets as a Token Efficiency Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-context-window-economics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — Context Window Economics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-session-resume-the-free-lunch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7 — Session Resume: The Free Lunch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-prompt-caching-5090-cost-reduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8 — Prompt Caching: 50–90% Cost Reduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-token-efficient-tool-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9 — Token-Efficient Tool Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 9 — Token-Efficient Tool Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pattern-1-return-summaries-not-full-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 1: Return summaries, not full content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-2-structured-output-over-prose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 2: Structured output over prose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-3-paginated-results-for-large-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 3: Paginated results for large outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-the-complete-cost-optimisation-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10 — The Complete Cost Optimisation Stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10 — The Complete Cost Optimisation Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#realistic-cost-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Realistic Cost Projection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-practical-workflow-monitoring-your-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11 — Practical Workflow: Monitoring Your Costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-12-adding-a-new-model-on-a-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 12 — Adding a New Model on a Budget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-13-cost-vs-quality-trade-offs-the-honest-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 13 — Cost vs Quality Trade-offs (The Honest Truth)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-12-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 12: Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-13-advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-14-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 14: Capstone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-15-vector-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 15: Vector Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 16: Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-17-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 17: Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-18-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 18: Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-19-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 19: Prompt Engineering (Advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-20-long-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 20: Long Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-21-distributed-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 21: Distributed Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-22-incident-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 22: Incident Response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 23: Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-24-multimodal-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 24: Multimodal Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-25-security-redteaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 25: Security Red-Teaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-26-real-world-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 26: Real-World Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#act-as-a-senior-technical-educator-write-in-a-progressive-engaging-conversational-tone-real-world-analogies-junior-developer-friendly-end-to-end-mentoring-no-dry-jargon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Act as a senior technical educator. Write in a progressive, engaging, conversational tone — real-world analogies, junior-developer friendly, end-to-end mentoring. No dry jargon.
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-the-bill-nobody-planned-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1 — The Bill Nobody Planned For
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-what-are-you-actually-paying-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2 — What Are You Actually Paying For?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-the-cost-guard-automatic-budget-brakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3 — The Cost Guard: Automatic Budget Brakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-the-single-biggest-lever-routing-cheap-tasks-to-cheap-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4 — The Single Biggest Lever: Routing Cheap Tasks to Cheap Models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-minimum-tool-sets-as-a-token-efficiency-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5 — Minimum Tool Sets as a Token Efficiency Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-context-window-economics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6 — Context Window Economics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-session-resume-the-free-lunch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7 — Session Resume: The Free Lunch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-prompt-caching-5090-cost-reduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8 — Prompt Caching: 50–90% Cost Reduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-token-efficient-tool-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9 — Token-Efficient Tool Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 9 — Token-Efficient Tool Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pattern-1-return-summaries-not-full-content" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 1: Return summaries, not full content
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-2-structured-output-over-prose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 2: Structured output over prose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-3-paginated-results-for-large-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 3: Paginated results for large outputs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-the-complete-cost-optimisation-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10 — The Complete Cost Optimisation Stack
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10 — The Complete Cost Optimisation Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#realistic-cost-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Realistic Cost Projection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-practical-workflow-monitoring-your-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11 — Practical Workflow: Monitoring Your Costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-12-adding-a-new-model-on-a-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 12 — Adding a New Model on a Budget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-13-cost-vs-quality-trade-offs-the-honest-truth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 13 — Cost vs Quality Trade-offs (The Honest Truth)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-11-cost-management-optimisation">Part 11 — Cost Management &amp; Optimisation<a class="headerlink" href="#part-11-cost-management-optimisation" title="Permanent link">&para;</a></h1>
+<h2 id="act-as-a-senior-technical-educator-write-in-a-progressive-engaging-conversational-tone-real-world-analogies-junior-developer-friendly-end-to-end-mentoring-no-dry-jargon">Act as a senior technical educator. Write in a progressive, engaging, conversational tone — real-world analogies, junior-developer friendly, end-to-end mentoring. No dry jargon.<a class="headerlink" href="#act-as-a-senior-technical-educator-write-in-a-progressive-engaging-conversational-tone-real-world-analogies-junior-developer-friendly-end-to-end-mentoring-no-dry-jargon" title="Permanent link">&para;</a></h2>
+<hr />
+<h2 id="phase-1-the-bill-nobody-planned-for">Phase 1 — The Bill Nobody Planned For<a class="headerlink" href="#phase-1-the-bill-nobody-planned-for" title="Permanent link">&para;</a></h2>
+<p>Picture this: you build a brilliant AI coding agent. You demo it to your team on Friday. It's fast, smart, and everyone loves it. On Monday morning you open your API dashboard and see a $400 charge for the weekend.</p>
+<p>What happened?</p>
+<p>Agentic systems are <strong>multiplier systems</strong>. Every user turn triggers:</p>
+<ul>
+<li>A routing call (cheap, ~200 tokens)</li>
+<li>An orchestrator call (medium, ~2–10K tokens)</li>
+<li>Multiple tool calls in the ReAct loop (each one feeds back into context, growing it)</li>
+<li>Possibly a summarizer call (another model invocation)</li>
+<li>Possibly subagent calls (multiply everything above)</li>
+</ul>
+<p>A single "explain this codebase" request can easily consume <strong>50,000 tokens</strong> across all those calls. At Opus pricing ($15 / 1M input tokens), that's $0.75 per user turn. If ten developers use it all day, you're burning $7.50 per hour.</p>
+<p>Cost management in agents isn't a nice-to-have. It's a survival skill.</p>
+<p>In this part you'll learn:
+- How polycode tracks spending in real time (the <code>TokenUsage</code> and <code>budget_guard</code> system)
+- The 80% / 95% downgrade strategy — automatic cost brakes
+- The single most impactful cost lever: routing cheap tasks to cheap models
+- Three token-efficiency patterns that reduce cost without sacrificing quality
+- How to add prompt caching for a 50%–90% cost reduction on repeated context</p>
+<p>All of this is grounded in code you already own: <code>context.py</code>, <code>router.py</code>, <code>models.yaml</code>, and <code>budget_guard.py</code>.</p>
+<hr />
+<h2 id="phase-2-what-are-you-actually-paying-for">Phase 2 — What Are You Actually Paying For?<a class="headerlink" href="#phase-2-what-are-you-actually-paying-for" title="Permanent link">&para;</a></h2>
+<p>Before optimising, understand the cost structure. Every model invoice has two line items: <strong>input tokens</strong> and <strong>output tokens</strong>.</p>
+<p>Output tokens cost more — the model has to think to produce them. Input tokens are cheaper because they're mostly just memory lookup.</p>
+<p>In agentic sessions, the ratio is surprising:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Typical session token breakdown:
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  Input tokens:  ~80%   (system prompt + history + tool results)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  Output tokens: ~20%   (model reasoning + tool calls + final answer)
+</code></pre></div>
+<p>The largest input token cost is <strong>context growth</strong>: every tool result gets appended to <code>messages</code>, and every subsequent LLM call reads all of it again. A read_file tool returning 500 lines adds ~1,500 tokens that every future iteration in the same session must pay for.</p>
+<p>Let's look at how polycode tracks this. The <code>TokenUsage</code> dataclass in <code>context.py</code> separates the three categories:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># context.py:33</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">class</span> <span class="nc">TokenUsage</span><span class="p">:</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Accumulated token counts for one session.&quot;&quot;&quot;</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">input_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">output_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">tool_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>   <span class="c1"># tokens consumed by tool results</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="nd">@property</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">def</span> <span class="nf">total</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_tokens</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_tokens</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">tool_tokens</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">def</span> <span class="nf">add</span><span class="p">(</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        <span class="n">input_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        <span class="n">output_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="n">tool_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">input_tokens</span> <span class="o">+=</span> <span class="n">input_tokens</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">output_tokens</span> <span class="o">+=</span> <span class="n">output_tokens</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">tool_tokens</span> <span class="o">+=</span> <span class="n">tool_tokens</span>
+</code></pre></div>
+<p>Notice the three-way split. Most token accounting only tracks <code>input + output</code>. polycode also tracks <code>tool_tokens</code> — the tokens that tool results consume as context. This third category is often the biggest, and it's the one most systems ignore.</p>
+<p>Now look at how costs are estimated:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># context.py:20</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">_COST_TABLE</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="s2">&quot;claude-opus-4-6&quot;</span><span class="p">:</span>              <span class="p">(</span><span class="mf">15.0</span><span class="p">,</span> <span class="mf">75.0</span><span class="p">),</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="s2">&quot;claude-sonnet-4-6&quot;</span><span class="p">:</span>             <span class="p">(</span><span class="mf">3.0</span><span class="p">,</span>  <span class="mf">15.0</span><span class="p">),</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="s2">&quot;claude-haiku-4-5-20251001&quot;</span><span class="p">:</span>     <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span>  <span class="mf">1.25</span><span class="p">),</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="s2">&quot;gpt-4o&quot;</span><span class="p">:</span>                        <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span>  <span class="mf">15.0</span><span class="p">),</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">:</span>                   <span class="p">(</span><span class="mf">0.15</span><span class="p">,</span>  <span class="mf">0.60</span><span class="p">),</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="s2">&quot;deepseek/deepseek-r1&quot;</span><span class="p">:</span>          <span class="p">(</span><span class="mf">0.55</span><span class="p">,</span>  <span class="mf">2.19</span><span class="p">),</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="s2">&quot;gemini/gemini-2.0-flash&quot;</span><span class="p">:</span>       <span class="p">(</span><span class="mf">0.10</span><span class="p">,</span>  <span class="mf">0.40</span><span class="p">),</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="k">def</span> <span class="nf">estimate_cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;ollama/&quot;</span><span class="p">):</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="k">return</span> <span class="mf">0.0</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">rates</span> <span class="o">=</span> <span class="n">_COST_TABLE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">))</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">in_cost</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input_tokens</span> <span class="o">/</span> <span class="mi">1_000_000</span><span class="p">)</span> <span class="o">*</span> <span class="n">rates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">out_cost</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_tokens</span> <span class="o">/</span> <span class="mi">1_000_000</span><span class="p">)</span> <span class="o">*</span> <span class="n">rates</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">return</span> <span class="n">in_cost</span> <span class="o">+</span> <span class="n">out_cost</span>
+</code></pre></div>
+<p>The <code>(input_rate, output_rate)</code> tuple is the USD cost per 1 million tokens. The <code>ollama/</code> prefix check returns <code>0.0</code> for local models — they run on your hardware, so there's no per-token charge.</p>
+<p>The <code>/cost</code> command in the REPL calls <code>usage.format_summary(model)</code> to print this in real time:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Tokens: 23,400  (in 18,200 / out 2,800 / tool 2,400)  Est. cost: $0.0601
+</code></pre></div>
+<p>You now know exactly where the money is going, every turn.</p>
+<hr />
+<h2 id="phase-3-the-cost-guard-automatic-budget-brakes">Phase 3 — The Cost Guard: Automatic Budget Brakes<a class="headerlink" href="#phase-3-the-cost-guard-automatic-budget-brakes" title="Permanent link">&para;</a></h2>
+<p>The <code>cost_guard</code> section in <code>models.yaml</code> defines three thresholds:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># models.yaml:207</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">cost_guard</span><span class="p">:</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="nt">daily_budget_usd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">at_80_percent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">downgrade_one_tier</span><span class="w">   </span><span class="c1"># opus→sonnet, sonnet→haiku</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">at_95_percent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local_only</span><span class="w">           </span><span class="c1"># all requests to Ollama</span>
+</code></pre></div>
+<p>Think of it like a car with two levels of cruise control. When you hit 80% of the fuel budget, the car automatically shifts to a more efficient gear. At 95%, it switches to the electric engine entirely (local models) to guarantee you reach the destination.</p>
+<p>The implementation lives in <code>budget_guard.py</code> (introduced in Part 10):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># src/polycode/agent/budget_guard.py</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span> <span class="nn">json</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kn">from</span> <span class="nn">datetime</span> <span class="kn">import</span> <span class="n">date</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">SPEND_FILE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;.polycode/daily_spend.json&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="k">def</span> <span class="nf">record_spend</span><span class="p">(</span><span class="n">amount_usd</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Add `amount_usd` to today&#39;s running total.&quot;&quot;&quot;</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">_load</span><span class="p">()</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="n">today</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">())</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="n">data</span><span class="p">[</span><span class="n">today</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">today</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">amount_usd</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="n">_save</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="k">def</span> <span class="nf">get_today_spend</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="k">return</span> <span class="n">_load</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()),</span> <span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="k">def</span> <span class="nf">check_budget</span><span class="p">(</span><span class="n">daily_budget</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="sd">    Returns {&quot;action&quot;: &quot;normal&quot;|&quot;downgrade&quot;|&quot;local_only&quot;,</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="sd">             &quot;utilisation&quot;: 0.0..1.0}</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="n">spent</span> <span class="o">=</span> <span class="n">get_today_spend</span><span class="p">()</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="n">utilisation</span> <span class="o">=</span> <span class="n">spent</span> <span class="o">/</span> <span class="n">daily_budget</span> <span class="k">if</span> <span class="n">daily_budget</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&gt;=</span> <span class="mf">0.95</span><span class="p">:</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;action&quot;</span><span class="p">:</span> <span class="s2">&quot;local_only&quot;</span><span class="p">,</span>   <span class="s2">&quot;utilisation&quot;</span><span class="p">:</span> <span class="n">utilisation</span><span class="p">}</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>    <span class="k">if</span> <span class="n">utilisation</span> <span class="o">&gt;=</span> <span class="mf">0.80</span><span class="p">:</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;action&quot;</span><span class="p">:</span> <span class="s2">&quot;downgrade&quot;</span><span class="p">,</span>    <span class="s2">&quot;utilisation&quot;</span><span class="p">:</span> <span class="n">utilisation</span><span class="p">}</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="k">return</span>         <span class="p">{</span><span class="s2">&quot;action&quot;</span><span class="p">:</span> <span class="s2">&quot;normal&quot;</span><span class="p">,</span>   <span class="s2">&quot;utilisation&quot;</span><span class="p">:</span> <span class="n">utilisation</span><span class="p">}</span>
+</code></pre></div>
+<p>The orchestrator checks this at the start of every turn. Notice the return structure: <code>action</code> is a string, not an exception. This is intentional — the caller decides what to do with the signal, which keeps budget logic out of the model-selection code.</p>
+<p>How the <code>downgrade</code> action works:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Called inside router.py after routing decision is made</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">budget</span> <span class="o">=</span> <span class="n">check_budget</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">routing</span><span class="o">.</span><span class="n">daily_budget_usd</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">if</span> <span class="n">budget</span><span class="p">[</span><span class="s2">&quot;action&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;local_only&quot;</span><span class="p">:</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">force_local</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># re-run routing with local models</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">elif</span> <span class="n">budget</span><span class="p">[</span><span class="s2">&quot;action&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;downgrade&quot;</span><span class="p">:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="n">_downgrade_one_tier</span><span class="p">(</span><span class="n">decision</span><span class="p">,</span> <span class="n">settings</span><span class="p">)</span>
+</code></pre></div>
+<p>The <code>_downgrade_one_tier</code> function walks a priority ladder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">_TIER_LADDER</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;claude-opus&quot;</span><span class="p">,</span> <span class="s2">&quot;claude-sonnet&quot;</span><span class="p">,</span> <span class="s2">&quot;claude-haiku&quot;</span><span class="p">,</span> <span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span> <span class="s2">&quot;gpt-4o-mini&quot;</span><span class="p">]</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">def</span> <span class="nf">_downgrade_one_tier</span><span class="p">(</span><span class="n">decision</span><span class="p">:</span> <span class="n">RoutingDecision</span><span class="p">,</span> <span class="n">settings</span><span class="p">:</span> <span class="n">Settings</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RoutingDecision</span><span class="p">:</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Replace the selected model with the next cheaper tier.&quot;&quot;&quot;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="n">idx</span> <span class="o">=</span> <span class="n">_TIER_LADDER</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">decision</span><span class="o">.</span><span class="n">model_name</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="k">if</span> <span class="n">idx</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">_TIER_LADDER</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>            <span class="n">new_name</span> <span class="o">=</span> <span class="n">_TIER_LADDER</span><span class="p">[</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>            <span class="n">new_def</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">get_model</span><span class="p">(</span><span class="n">new_name</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>            <span class="k">if</span> <span class="n">new_def</span><span class="p">:</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>                <span class="n">decision</span><span class="o">.</span><span class="n">model_name</span> <span class="o">=</span> <span class="n">new_name</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>                <span class="n">decision</span><span class="o">.</span><span class="n">model_id</span> <span class="o">=</span> <span class="n">new_def</span><span class="o">.</span><span class="n">model</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="k">pass</span>  <span class="c1"># model not in ladder — leave as-is</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    <span class="k">return</span> <span class="n">decision</span>
+</code></pre></div>
+<p>The result: Opus work silently moves to Sonnet, Sonnet work moves to Haiku, and you never exceed budget. The user gets a slightly less powerful model, but they still get an answer.</p>
+<hr />
+<h2 id="phase-4-the-single-biggest-lever-routing-cheap-tasks-to-cheap-models">Phase 4 — The Single Biggest Lever: Routing Cheap Tasks to Cheap Models<a class="headerlink" href="#phase-4-the-single-biggest-lever-routing-cheap-tasks-to-cheap-models" title="Permanent link">&para;</a></h2>
+<p>Here is the most important cost insight of this entire part:</p>
+<p><strong>Most agent tasks do not need your most expensive model.</strong></p>
+<p>Look at the task-type distribution in a typical day of coding work:</p>
+<table>
+<thead>
+<tr>
+<th>Task Type</th>
+<th>Frequency</th>
+<th>Needs Expensive Model?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quick_response</code> (greetings, clarifications)</td>
+<td>~30%</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>explanation</code> (how does X work?)</td>
+<td>~20%</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>documentation</code> (write a docstring)</td>
+<td>~10%</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>debugging</code> (find the bug)</td>
+<td>~20%</td>
+<td>Sometimes</td>
+</tr>
+<tr>
+<td><code>code_generation</code> (write new feature)</td>
+<td>~10%</td>
+<td>Sometimes</td>
+</tr>
+<tr>
+<td><code>architecture</code> (design a system)</td>
+<td>~5%</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>refactoring</code> (change across files)</td>
+<td>~5%</td>
+<td>Sometimes</td>
+</tr>
+</tbody>
+</table>
+<p>If you serve all of these with Claude Opus, you're using a $15/MTok model for "hello" messages and docstring generation. That's like hiring a principal engineer to alphabetise your email inbox.</p>
+<p>The Router Agent exists precisely to prevent this. Let's see the routing rules for <code>quick_response</code> and <code>explanation</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># models.yaml:176</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">task_type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">documentation</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">explanation</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="nt">prefer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">claude-haiku</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gemma4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gpt-4o-mini</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">task_type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">quick_response</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="nt">prefer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">claude-haiku</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gemma4</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">qwen-coder-7b</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p><code>claude-haiku</code> costs $0.25 / $1.25 per MTok (input/output). That's <strong>12x cheaper than Sonnet</strong> and <strong>60x cheaper than Opus</strong>. Routing 50% of your traffic to Haiku pays for itself almost immediately.</p>
+<p>The routing decision itself costs almost nothing — the router call is capped at <code>max_tokens=256</code> at Haiku rates:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># router.py:222</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">resp</span> <span class="o">=</span> <span class="k">await</span> <span class="n">litellm</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">model</span><span class="o">=</span><span class="n">model_def</span><span class="o">.</span><span class="n">model</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">messages</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">],</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>          <span class="c1"># tiny — we only need the JSON classification</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">timeout</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">)</span>
+</code></pre></div>
+<p>A 256-token routing call at Haiku prices costs $0.0000003. Even if you run routing on every single turn, a hundred turns a day costs $0.00003 in routing overhead. Rounding error.</p>
+<p>The ROI calculation for intelligent routing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Without routing (all Sonnet, 100 turns/day):
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  avg 5,000 tokens/turn × $3.00/MTok = $1.50/day
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>With routing (50% Haiku, 50% Sonnet):
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  50 turns × 5,000 × $0.25/MTok = $0.0625
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  50 turns × 5,000 × $3.00/MTok = $0.75
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>  Total: $0.8125/day
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>  Saving: 46%
+</code></pre></div>
+<p>Half the cost, same quality — because Haiku is genuinely good at explanations and documentation.</p>
+<hr />
+<h2 id="phase-5-minimum-tool-sets-as-a-token-efficiency-strategy">Phase 5 — Minimum Tool Sets as a Token Efficiency Strategy<a class="headerlink" href="#phase-5-minimum-tool-sets-as-a-token-efficiency-strategy" title="Permanent link">&para;</a></h2>
+<p>Tool schemas live in the messages sent to the model. Every tool you include in the <code>tools</code> parameter adds ~100–200 tokens of JSON schema to every LLM call in the ReAct loop.</p>
+<p>Look at the full default tool set:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># router.py:75</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">_DEFAULT_TOOLS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;read_lines&quot;</span><span class="p">,</span> <span class="s2">&quot;write_file&quot;</span><span class="p">,</span> <span class="s2">&quot;edit_file&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="s2">&quot;glob_files&quot;</span><span class="p">,</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span> <span class="s2">&quot;file_tree&quot;</span><span class="p">,</span> <span class="s2">&quot;run_bash&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="s2">&quot;git_status&quot;</span><span class="p">,</span> <span class="s2">&quot;git_diff&quot;</span><span class="p">,</span> <span class="s2">&quot;git_log&quot;</span><span class="p">,</span> <span class="s2">&quot;search_symbol&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="s2">&quot;git_commit&quot;</span><span class="p">,</span> <span class="s2">&quot;git_branch&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="s2">&quot;get_repo_map&quot;</span><span class="p">,</span> <span class="s2">&quot;find_symbol&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="p">]</span>
+</code></pre></div>
+<p>16 tools × ~150 tokens each = <strong>2,400 tokens of pure schema overhead per iteration</strong>. If the ReAct loop runs 5 iterations, that's 12,000 tokens of schema that the model must read every single time.</p>
+<p>Now compare to <code>quick_response</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># router.py:62</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s2">&quot;quick_response&quot;</span><span class="p">:</span> <span class="p">[],</span>   <span class="c1"># no tools — answer directly without reading files</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s2">&quot;explanation&quot;</span><span class="p">:</span>    <span class="p">[],</span>   <span class="c1"># same — conversational answers need no tools</span>
+</code></pre></div>
+<p>Zero tools. Zero schema tokens. A pure conversational turn costs almost nothing in schema overhead.</p>
+<p>This is the same principle that appears in <code>_TASK_TOOLS</code> throughout router.py:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="s2">&quot;research&quot;</span><span class="p">:</span> <span class="p">[</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;glob_files&quot;</span><span class="p">,</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span> <span class="s2">&quot;run_bash&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="s2">&quot;fetch_url&quot;</span><span class="p">,</span> <span class="s2">&quot;web_search&quot;</span><span class="p">,</span> <span class="s2">&quot;get_repo_map&quot;</span><span class="p">,</span> <span class="s2">&quot;find_symbol&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">],</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s2">&quot;web_search&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;fetch_url&quot;</span><span class="p">,</span> <span class="s2">&quot;web_search&quot;</span><span class="p">],</span>    <span class="c1"># ← only 2 tools</span>
+</code></pre></div>
+<p><code>web_search</code> needs exactly two tools. No <code>write_file</code>, no <code>git_commit</code>, no <code>run_bash</code>. Every tool you exclude is ~150 tokens you don't pay for, every iteration, every turn.</p>
+<p><strong>Design principle</strong>: give the model the minimum tool set that can complete the task. The router enforces this automatically. If you're adding tools, ask: "does this task type genuinely need this tool?"</p>
+<hr />
+<h2 id="phase-6-context-window-economics">Phase 6 — Context Window Economics<a class="headerlink" href="#phase-6-context-window-economics" title="Permanent link">&para;</a></h2>
+<p>Context growth is the silent cost killer. Let's trace what happens to a long session:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Turn 1:   system(500) + user(50)                    = 550 tokens
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Turn 2:   system(500) + user(50) + assistant(200)    = 750 tokens
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>          + user(50) + read_file result(2000)        = 2,800 tokens
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Turn 3:   everything above + new user(50)            = 2,850 tokens
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Turn 10:  cumulative context                         ≈ 15,000 tokens
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Turn 20:  cumulative context                         ≈ 35,000 tokens
+</code></pre></div>
+<p>Every LLM call reads the entire <code>messages</code> list. By turn 20, you're paying 35,000 input tokens per call even if you're only asking a one-line question.</p>
+<p>polycode has two defences against context explosion.</p>
+<p><strong>Defence 1: Tool Output Trimming</strong></p>
+<p>In <code>context.py:131</code>, the <code>trim_tool_output</code> function hard-caps any single tool result at 20,000 characters:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span> <span class="nf">trim_tool_output</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">max_tool_chars</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20_000</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="k">for</span> <span class="n">msg</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">:</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        <span class="k">if</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;role&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;tool&quot;</span><span class="p">:</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>            <span class="n">content</span> <span class="o">=</span> <span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;content&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_tool_chars</span><span class="p">:</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>                <span class="n">msg</span><span class="p">[</span><span class="s2">&quot;content&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>                    <span class="n">content</span><span class="p">[:</span><span class="n">max_tool_chars</span><span class="p">]</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>                    <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">… [truncated — </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">max_tool_chars</span><span class="si">}</span><span class="s2"> chars omitted]&quot;</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>                <span class="p">)</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    <span class="k">return</span> <span class="n">messages</span>
+</code></pre></div>
+<p>This is called at the top of every orchestrator iteration. A tool that returns 200K of raw text (like reading a large log file) won't silently inflate your context window.</p>
+<p><strong>Defence 2: Rolling Summarisation</strong></p>
+<p>When context utilisation hits 70% of the model's context window, the Summarizer Agent compresses the oldest 50% of conversation turns into a ~500-token summary, then replaces them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># context.py:119</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">def</span> <span class="nf">should_summarise</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">utilisation</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">summarise_threshold</span>  <span class="c1"># 0.70</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">def</span> <span class="nf">inject_summary</span><span class="p">(</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">summary</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">keep_recent</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">system_msgs</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s2">&quot;role&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;system&quot;</span><span class="p">]</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="n">conv_msgs</span>   <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">messages</span> <span class="k">if</span> <span class="n">m</span><span class="p">[</span><span class="s2">&quot;role&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;system&quot;</span><span class="p">]</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">recent</span> <span class="o">=</span> <span class="n">conv_msgs</span><span class="p">[</span><span class="o">-</span><span class="n">keep_recent</span><span class="p">:]</span>  <span class="c1"># keep the last 10 turns verbatim</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="n">summary_msg</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>        <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>        <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;## Previous conversation summary</span><span class="se">\n\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">summary</span> <span class="o">+</span> <span class="s2">&quot;...&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>    <span class="p">}</span>
+<a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>    <span class="k">return</span> <span class="n">system_msgs</span> <span class="o">+</span> <span class="p">[</span><span class="n">summary_msg</span><span class="p">]</span> <span class="o">+</span> <span class="n">recent</span>
+</code></pre></div>
+<p>The summarizer call itself has a cost. But it's a one-time spend that saves you from exponentially growing context costs for the rest of the session. At 70% utilisation, the math usually works out: one Haiku summarization call (~$0.002) saves ten or twenty future Sonnet calls from reading bloated context (~$0.05+ each).</p>
+<p>The <code>utilisation</code> method gives you visibility into this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># context.py:114</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">def</span> <span class="nf">utilisation</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">used</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">messages_token_count</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="k">return</span> <span class="n">used</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_window</span>
+</code></pre></div>
+<p>You can surface this in the <code>/cost</code> command to show users when they're approaching summarisation threshold.</p>
+<hr />
+<h2 id="phase-7-session-resume-the-free-lunch">Phase 7 — Session Resume: The Free Lunch<a class="headerlink" href="#phase-7-session-resume-the-free-lunch" title="Permanent link">&para;</a></h2>
+<p>One of the most underrated cost optimisations in polycode is already built in: <strong>structured session summaries replace replaying full history on resume</strong>.</p>
+<p>Without a summarizer, resuming a session means:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a># Naive resume
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>messages = load_all_messages()   # 200 turns = 80,000 tokens
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a># User asks a one-line question
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a># Model reads 80,000 tokens before answering
+</code></pre></div>
+<p>polycode's resume path injects a ~2,000-token briefing instead:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c1"># session.py:141</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">def</span> <span class="nf">build_resume_context</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        <span class="sa">f</span><span class="s2">&quot;## Resuming session </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">session_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        <span class="sa">f</span><span class="s2">&quot;Started: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">created_at</span><span class="p">[:</span><span class="mi">19</span><span class="p">]</span><span class="si">}</span><span class="s2">  |  Branch: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">git_branch</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;unknown&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="p">]</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary</span><span class="p">:</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>        <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">summary</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">narrative</span><span class="p">:</span>    <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;### What happened&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">narrative</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">current_state</span><span class="p">:</span> <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">&quot;### Current state&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">current_state</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">]</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>        <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">next_steps</span><span class="p">:</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;### Next steps&quot;</span><span class="p">)</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>            <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">. </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">next_steps</span><span class="p">)]</span>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>        <span class="c1"># ... files changed, open issues, git diff</span>
+<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</code></pre></div>
+<p>This 2,000-token context replaces 80,000 tokens of history. For a 200-turn session, that's a <strong>40x token reduction</strong> on the first turn of every resumed session.</p>
+<p>The token cost of producing the summary at session end (one Haiku call, ~2,000 tokens in, ~500 tokens out) is recovered within the first resumed message.</p>
+<hr />
+<h2 id="phase-8-prompt-caching-5090-cost-reduction">Phase 8 — Prompt Caching: 50–90% Cost Reduction<a class="headerlink" href="#phase-8-prompt-caching-5090-cost-reduction" title="Permanent link">&para;</a></h2>
+<p>This is the single biggest cost lever for production deployments, and it's available today on both Anthropic and OpenAI APIs.</p>
+<p><strong>The concept</strong>: if you send the same large block of text at the start of every API call (your system prompt, AGENT.md, the repo map), the API can cache it server-side. Cached tokens are charged at ~10% of the normal input rate.</p>
+<p>For polycode, the system prompt is sent on every single iteration of the ReAct loop. Look at the orchestrator:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c1"># orchestrator.py:147</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">if</span> <span class="ow">not</span> <span class="n">messages</span> <span class="ow">or</span> <span class="n">messages</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;role&quot;</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">&quot;system&quot;</span><span class="p">:</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">messages</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">system_content</span><span class="p">})</span>
+</code></pre></div>
+<p>The system prompt (<code>_SYSTEM_PROMPT</code> + optional <code>_PLAN_SUFFIX</code>) is at position 0 in every LLM call. It never changes within a session. This is the <strong>perfect candidate for prompt caching</strong>.</p>
+<p><strong>How to enable Anthropic prompt caching in polycode</strong>:</p>
+<p>LiteLLM supports Anthropic's caching API via the <code>cache_control</code> field on message content:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c1"># src/polycode/agent/orchestrator.py — enhanced system prompt injection</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">def</span> <span class="nf">_build_system_messages</span><span class="p">(</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>    <span class="n">system_content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>    <span class="n">context_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="sd">    Build system messages with cache_control markers for Anthropic prompt caching.</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="sd">    The system prompt and any large context (repo map, AGENT.md) are marked</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="sd">    as cacheable. Only dynamic content (session summary, user history) is left uncached.</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a>    <span class="c1"># Large static context — mark for caching (charged at 10% rate after first call)</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a>    <span class="k">if</span> <span class="n">context_prefix</span><span class="p">:</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a>        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a>            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a>            <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">context_prefix</span><span class="p">,</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a>            <span class="s2">&quot;cache_control&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ephemeral&quot;</span><span class="p">},</span>  <span class="c1"># Anthropic cache directive</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a>        <span class="p">})</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a>    <span class="c1"># System prompt — also static per session</span>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a>    <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a>        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-26" name="__codelineno-21-26" href="#__codelineno-21-26"></a>        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="n">system_content</span><span class="p">,</span>
+<a id="__codelineno-21-27" name="__codelineno-21-27" href="#__codelineno-21-27"></a>        <span class="s2">&quot;cache_control&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ephemeral&quot;</span><span class="p">},</span>
+<a id="__codelineno-21-28" name="__codelineno-21-28" href="#__codelineno-21-28"></a>    <span class="p">})</span>
+<a id="__codelineno-21-29" name="__codelineno-21-29" href="#__codelineno-21-29"></a>
+<a id="__codelineno-21-30" name="__codelineno-21-30" href="#__codelineno-21-30"></a>    <span class="k">return</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">parts</span><span class="p">}]</span>
+</code></pre></div>
+<p>The <code>cache_control: {"type": "ephemeral"}</code> field tells Anthropic: "keep this cached for 5 minutes". If the next API call sends the same content with the same cache marker, you pay only ~10% of the normal input cost for those tokens.</p>
+<p><strong>Real numbers on a typical session</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>System prompt:  ~500 tokens
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>AGENT.md:       ~800 tokens
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>Repo map:       ~3,000 tokens
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>Total cacheable: ~4,300 tokens per iteration
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>Without caching (10 iterations):
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>  4,300 × 10 × $3.00/MTok = $0.129
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>With caching (1 cache write + 9 reads at 10%):
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>  4,300 × 1  × $3.75/MTok = $0.016  (cache write is slightly more expensive)
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>  4,300 × 9  × $0.30/MTok = $0.012
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>  Total: $0.028
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>  Saving: 78%
+</code></pre></div>
+<p>78% reduction on the repeating context, just by adding <code>cache_control</code> markers.</p>
+<p><strong>OpenAI prompt caching</strong> is simpler — it happens automatically for prompts longer than 1,024 tokens that share the same prefix. You don't need to change any code, but you should ensure your static context always comes first in the messages list (which polycode already does).</p>
+<hr />
+<h2 id="phase-9-token-efficient-tool-design">Phase 9 — Token-Efficient Tool Design<a class="headerlink" href="#phase-9-token-efficient-tool-design" title="Permanent link">&para;</a></h2>
+<p>Tool results are injected into context as <code>role: tool</code> messages. Every byte you return from a tool becomes a token you pay for, every subsequent iteration.</p>
+<p>Three patterns for token-efficient tools:</p>
+<h3 id="pattern-1-return-summaries-not-full-content">Pattern 1: Return summaries, not full content<a class="headerlink" href="#pattern-1-return-summaries-not-full-content" title="Permanent link">&para;</a></h3>
+<p>Before:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Read a file&quot;</span><span class="p">)</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">def</span> <span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>  <span class="c1"># could be 50,000 chars</span>
+</code></pre></div></p>
+<p>After:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Read a file, optionally limiting line range&quot;</span><span class="p">)</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="k">def</span> <span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start_line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">end_line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="n">lines</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="n">subset</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">start_line</span> <span class="o">-</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">end_line</span><span class="p">]</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>    <span class="n">suffix</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>    <span class="k">if</span> <span class="n">end_line</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>        <span class="n">suffix</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">… [</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">end_line</span><span class="si">}</span><span class="s2"> more lines, use start_line/end_line to read more]&quot;</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">subset</span><span class="p">)</span> <span class="o">+</span> <span class="n">suffix</span>
+</code></pre></div></p>
+<p>The model learns to request specific line ranges rather than reading entire files. This turns a potential 50K-token read into a precise 200-line (~600 token) read.</p>
+<h3 id="pattern-2-structured-output-over-prose">Pattern 2: Structured output over prose<a class="headerlink" href="#pattern-2-structured-output-over-prose" title="Permanent link">&para;</a></h3>
+<p>Before (from a hypothetical <code>run_tests</code> tool):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Test suite started at 14:32:11
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>Running test_auth.py ... ✓ (0.23s)
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>Running test_models.py ... ✗ FAILED
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>[long traceback]
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>Running test_views.py ... ✓ (0.11s)
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>Ran 47 tests in 3.2s. 1 failed.
+</code></pre></div></p>
+<p>After (structured):
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="p">{</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="nt">&quot;passed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">46</span><span class="p">,</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span><span class="nt">&quot;failed&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">  </span><span class="nt">&quot;failures&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">      </span><span class="nt">&quot;test&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;test_models.py::test_user_create&quot;</span><span class="p">,</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">      </span><span class="nt">&quot;error&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;AssertionError: expected &#39;admin&#39; got &#39;user&#39;&quot;</span><span class="p">,</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">      </span><span class="nt">&quot;line&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="p">}</span>
+</code></pre></div></p>
+<p>The structured version is ~60% shorter and more actionable. The model doesn't need prose to understand what failed.</p>
+<h3 id="pattern-3-paginated-results-for-large-outputs">Pattern 3: Paginated results for large outputs<a class="headerlink" href="#pattern-3-paginated-results-for-large-outputs" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nd">@tool</span><span class="p">(</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Search files for a pattern. Returns up to 50 matches with file:line.&quot;</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="k">def</span> <span class="nf">grep_files</span><span class="p">(</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>    <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    <span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>    <span class="n">max_results</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>    <span class="c1"># ... search logic ...</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a>    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">==</span> <span class="n">max_results</span><span class="p">:</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a>        <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">results</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">… results capped at </span><span class="si">{</span><span class="n">max_results</span><span class="si">}</span><span class="s2">. Narrow your pattern.&quot;</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+</code></pre></div>
+<p>Cap results at a sensible limit (50 lines for grep, 200 lines for file reads). Include a hint that tells the model how to get more if needed. This keeps tool results predictable in size.</p>
+<hr />
+<h2 id="phase-10-the-complete-cost-optimisation-stack">Phase 10 — The Complete Cost Optimisation Stack<a class="headerlink" href="#phase-10-the-complete-cost-optimisation-stack" title="Permanent link">&para;</a></h2>
+<p>Pull all the levers together. Here's the full picture of where polycode saves money:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>┌────────────────────────────────────────────────────────────────────┐
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>│                    COST OPTIMISATION STACK                         │
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>│                                                                    │
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>│  Layer 1: Routing (biggest impact, already built)                  │
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>│  quick_response / explanation / documentation                      │
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>│  → routed to Haiku ($0.25/MTok) not Sonnet ($3.00/MTok)           │
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>│  → 12x cheaper for ~50% of traffic                                 │
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>│                                                                    │
+<a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>│  Layer 2: Minimum Tool Sets (saves schema tokens)                  │
+<a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a>│  quick_response: 0 tools    → saves ~2,400 tokens/iter             │
+<a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a>│  web_search: 2 tools        → saves ~2,100 tokens/iter             │
+<a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a>│  code_generation: 10 tools  → saves ~900 tokens/iter               │
+<a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a>│                                                                    │
+<a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a>│  Layer 3: Tool Output Trimming (caps context growth)               │
+<a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a>│  trim_tool_output: 20K char cap on all tool results                │
+<a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a>│  bash output: 20K cap in bash.py                                   │
+<a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>│  → prevents runaway context from large file reads / command output │
+<a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a>│                                                                    │
+<a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a>│  Layer 4: Rolling Summarisation (keeps long sessions cheap)        │
+<a id="__codelineno-28-23" name="__codelineno-28-23" href="#__codelineno-28-23"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a>│  At 70% context utilisation → summarise oldest 50% of turns        │
+<a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a>│  → trades one cheap summariser call for cheaper all future calls   │
+<a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a>│                                                                    │
+<a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a>│  Layer 5: Session Resume (avoids replaying history)                │
+<a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a>│  Structured JSON summary → 2K-token briefing replaces full history │
+<a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a>│  → 40x reduction on resumed-session first turn                     │
+<a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a>│                                                                    │
+<a id="__codelineno-28-32" name="__codelineno-28-32" href="#__codelineno-28-32"></a>│  Layer 6: Prompt Caching (reduces static context cost 78%)         │
+<a id="__codelineno-28-33" name="__codelineno-28-33" href="#__codelineno-28-33"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-34" name="__codelineno-28-34" href="#__codelineno-28-34"></a>│  cache_control on system prompt + AGENT.md + repo map              │
+<a id="__codelineno-28-35" name="__codelineno-28-35" href="#__codelineno-28-35"></a>│  → 10% rate after first call in any 5-minute window                │
+<a id="__codelineno-28-36" name="__codelineno-28-36" href="#__codelineno-28-36"></a>│                                                                    │
+<a id="__codelineno-28-37" name="__codelineno-28-37" href="#__codelineno-28-37"></a>│  Layer 7: Daily Budget Guard (safety net)                          │
+<a id="__codelineno-28-38" name="__codelineno-28-38" href="#__codelineno-28-38"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-39" name="__codelineno-28-39" href="#__codelineno-28-39"></a>│  80% utilisation → downgrade one tier                              │
+<a id="__codelineno-28-40" name="__codelineno-28-40" href="#__codelineno-28-40"></a>│  95% utilisation → local-only (Ollama, free)                       │
+<a id="__codelineno-28-41" name="__codelineno-28-41" href="#__codelineno-28-41"></a>│                                                                    │
+<a id="__codelineno-28-42" name="__codelineno-28-42" href="#__codelineno-28-42"></a>│  Layer 8: --local mode (zero cloud spend)                          │
+<a id="__codelineno-28-43" name="__codelineno-28-43" href="#__codelineno-28-43"></a>│  ─────────────────────────────────────────────────                 │
+<a id="__codelineno-28-44" name="__codelineno-28-44" href="#__codelineno-28-44"></a>│  Full routing to Ollama models                                     │
+<a id="__codelineno-28-45" name="__codelineno-28-45" href="#__codelineno-28-45"></a>│  → $0.00/day, hardware cost only                                   │
+<a id="__codelineno-28-46" name="__codelineno-28-46" href="#__codelineno-28-46"></a>└────────────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="realistic-cost-projection">Realistic Cost Projection<a class="headerlink" href="#realistic-cost-projection" title="Permanent link">&para;</a></h3>
+<p>Let's model a team of 5 developers using polycode throughout a work day (100 turns each, 500 turns total):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>Without any optimisations (all Sonnet, no caching):
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>  avg 8,000 tokens/turn × 500 × $3.00/MTok = $12.00/day
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>With all 8 layers active:
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>  Layer 1 (routing):      ~$5.50  (50% traffic to Haiku)
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>  Layer 2 (min tools):    savings folded into token count
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>  Layer 3 (trimming):     ~$4.80  (fewer oversize reads)
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>  Layer 4 (summarisation):~$3.50  (shorter contexts in long sessions)
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>  Layer 5 (resume):       ~$3.20  (no full-history reloads)
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a>  Layer 6 (caching):      ~$0.80  (80% of static tokens cached)
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>  ─────────────────────────────────────────────────────────────────
+<a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>  Final estimate:          ~$0.80/day
+<a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a>  Total saving:            ~93%
+</code></pre></div>
+<p>From $12 to $0.80 for the same 500 turns. That's not theoretical — each layer has a real, measurable impact on the API invoice.</p>
+<hr />
+<h2 id="phase-11-practical-workflow-monitoring-your-costs">Phase 11 — Practical Workflow: Monitoring Your Costs<a class="headerlink" href="#phase-11-practical-workflow-monitoring-your-costs" title="Permanent link">&para;</a></h2>
+<p><strong>Step 1: Check the <code>/cost</code> command output after a session</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>$ polycode
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>&gt; /cost
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>Session summary:
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>  Turns: 12
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>  Tokens: in 45,230 / out 4,800 / tool 8,100 = 58,130 total
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>  Model: claude-sonnet-4-6
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>  Est. cost: $0.2086
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>Daily budget: $10.00
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>Today&#39;s spend: $1.43  (14.3% utilised)
+</code></pre></div>
+<p>This shows you which sessions are expensive and why.</p>
+<p><strong>Step 2: Identify expensive turns in the audit log</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="c1"># Find turns with high tool call counts (more tools = more context growth)</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>grep<span class="w"> </span><span class="s1">&#39;&quot;tool_call&quot;&#39;</span><span class="w"> </span>.polycode/audit.log<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">  </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="s2">import json, sys, collections</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="s2">counts = collections.Counter()</span>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="s2">for line in sys.stdin:</span>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="s2">    d = json.loads(line)</span>
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="s2">    counts[d.get(&#39;tool&#39;, &#39;unknown&#39;)] += 1</span>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="s2">for tool, n in counts.most_common(10):</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="s2">    print(f&#39;{n:4d}  {tool}&#39;)</span>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="s2">&quot;</span>
+</code></pre></div>
+<p>If <code>read_file</code> appears 40 times in one session, the model is re-reading the same files. The fix is either read_lines with specific ranges, or injecting the file into context once and referring to it.</p>
+<p><strong>Step 3: Watch context utilisation in real time</strong></p>
+<p>Add a context utilisation indicator to the REPL status bar. In <code>repl.py</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># Add to the prompt prefix</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">util</span> <span class="o">=</span> <span class="n">context_mgr</span><span class="o">.</span><span class="n">utilisation</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="n">bar_fill</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">util</span> <span class="o">*</span> <span class="mi">10</span><span class="p">)</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="n">bar</span> <span class="o">=</span> <span class="s2">&quot;█&quot;</span> <span class="o">*</span> <span class="n">bar_fill</span> <span class="o">+</span> <span class="s2">&quot;░&quot;</span> <span class="o">*</span> <span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="n">bar_fill</span><span class="p">)</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="n">ctx_indicator</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;[ctx </span><span class="si">{</span><span class="n">bar</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">util</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">]&quot;</span>
+</code></pre></div>
+<p>Seeing "ctx ████░░░░░░ 40%" lets you know when you're approaching the summarisation trigger.</p>
+<p><strong>Step 4: Audit model selection after suspicious sessions</strong></p>
+<p>If a session was unexpectedly expensive, check which model was used:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c1"># The session JSON records model_used</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>cat<span class="w"> </span>.polycode/sessions/<span class="k">$(</span>ls<span class="w"> </span>-t<span class="w"> </span>.polycode/sessions/<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">  </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import json,sys; d=json.load(sys.stdin); print(d[&#39;model_used&#39;])&quot;</span>
+</code></pre></div>
+<p>If it shows <code>claude-opus-4-6</code> for a 50-turn debugging session, something bypassed the router (maybe a <code>/model</code> override was left set). The fix is <code>/model auto</code> to return control to the Router Agent.</p>
+<hr />
+<h2 id="phase-12-adding-a-new-model-on-a-budget">Phase 12 — Adding a New Model on a Budget<a class="headerlink" href="#phase-12-adding-a-new-model-on-a-budget" title="Permanent link">&para;</a></h2>
+<p>You can add a new model without writing any Python. Open <code>models.yaml</code> and add an entry:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="c1"># Add a budget cloud model — great for quick_response routing</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nt">gpt-4o-nano</span><span class="p">:</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gpt-4o-mini</span><span class="w">          </span><span class="c1"># the actual LiteLLM model string</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="w">  </span><span class="nt">context_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128000</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="w">  </span><span class="nt">strengths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">quick_response</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">documentation</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">summarization</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="w">  </span><span class="nt">cost_tier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">low</span><span class="w">              </span><span class="c1"># signals to the budget guard that this is cheap</span>
+</code></pre></div>
+<p>Then add it to the routing rules:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="nt">task_type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">quick_response</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">  </span><span class="nt">prefer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">claude-haiku</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gpt-4o-nano</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">qwen-coder-7b</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># ← added here</span>
+</code></pre></div>
+<p>And to the fallback chain:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nt">fallback_chain</span><span class="p">:</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">claude-sonnet</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gpt-4o-nano</span><span class="w">    </span><span class="c1"># ← added: if Sonnet fails, try this before the local model</span>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qwen-coder-7b</span>
+</code></pre></div>
+<p>That's it. The Router Agent, the budget guard, and the fallback chain all pick it up automatically on the next run. No code changes needed.</p>
+<hr />
+<h2 id="phase-13-cost-vs-quality-trade-offs-the-honest-truth">Phase 13 — Cost vs Quality Trade-offs (The Honest Truth)<a class="headerlink" href="#phase-13-cost-vs-quality-trade-offs-the-honest-truth" title="Permanent link">&para;</a></h2>
+<p>Not all cost savings are free. Here's the honest trade-off table:</p>
+<table>
+<thead>
+<tr>
+<th>Optimisation</th>
+<th>Cost Saving</th>
+<th>Quality Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Route <code>quick_response</code> to Haiku</td>
+<td>High</td>
+<td>None — Haiku is great at this</td>
+</tr>
+<tr>
+<td>Route <code>explanation</code> to Haiku</td>
+<td>High</td>
+<td>Minimal — slightly less depth</td>
+</tr>
+<tr>
+<td>Route <code>code_generation</code> to Haiku</td>
+<td>Medium</td>
+<td>Noticeable — use Haiku for simple tasks only</td>
+</tr>
+<tr>
+<td>Route <code>architecture</code> to Haiku</td>
+<td>High</td>
+<td>Significant — don't do this</td>
+</tr>
+<tr>
+<td>--local mode (Qwen 7B)</td>
+<td>Very high</td>
+<td>Moderate — local models are capable but slower</td>
+</tr>
+<tr>
+<td>Trim tool output at 20K chars</td>
+<td>Medium</td>
+<td>Low — the model rarely needs more</td>
+</tr>
+<tr>
+<td>Rolling summarisation</td>
+<td>Medium</td>
+<td>Slight loss of exact conversation details</td>
+</tr>
+<tr>
+<td>Prompt caching</td>
+<td>High</td>
+<td>None — identical content, just cached</td>
+</tr>
+</tbody>
+</table>
+<p>The key insight: <strong>quality impact correlates with task complexity</strong>. For simple tasks (greetings, documentation, explanations), cheap models are genuinely good enough. For complex tasks (architecture, multi-file refactors), you want the best model regardless of cost.</p>
+<p>The Router Agent knows this. Its routing rules map task type to quality tier, so simple tasks get cheap models and complex tasks get capable ones — automatically, every turn.</p>
+<hr />
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Cost management in agent systems comes down to a simple truth: <strong>most tokens go to waste</strong>. You're paying for the same system prompt over and over. You're paying for tool results nobody read after the first iteration. You're paying for full session history when a 2,000-token summary would do.</p>
+<p>polycode addresses all of this in layers:</p>
+<ol>
+<li><strong>Route cheap tasks to cheap models</strong> — the biggest lever, 12x cost difference</li>
+<li><strong>Use minimum tool sets</strong> — every unused tool schema is overhead</li>
+<li><strong>Cap tool output size</strong> — prevent runaway context from large reads</li>
+<li><strong>Summarise long sessions</strong> — rolling compression keeps costs flat</li>
+<li><strong>Compress session history on resume</strong> — structured summaries replace full replay</li>
+<li><strong>Cache the static context</strong> — 78% reduction on repeated prompt tokens</li>
+<li><strong>Enforce daily budget limits</strong> — automatic downgrade and local fallback</li>
+<li><strong>Local-only mode when zero cost matters</strong> — Ollama runs on your hardware</li>
+</ol>
+<p>None of this requires sacrificing quality where it counts. The expensive models still handle architecture, complex debugging, and multi-file refactors. The cheap models handle the 50% of traffic that's just conversation.</p>
+<p>That's the art of running AI agents at scale: spend the money where it buys something, and recover it everywhere else.</p>
+<hr />
+<p><em>Part 12 continues with Production Deployment: how to package polycode as a proper service — Docker containers, structured JSON logging, health checks, and the monitoring metrics that tell you when something is wrong before your users notice.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

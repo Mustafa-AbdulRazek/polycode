@@ -1,0 +1,3304 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A complete, head-first guide to building a model-agnostic coding agent from scratch.">
+      
+      
+        <meta name="author" content="Mustafa AbdulRazek">
+      
+      
+      
+        <link rel="prev" href="../part-04-ui/">
+      
+      
+        <link rel="next" href="../part-06-tools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 5: Subagents - polycode — Build a Production AI Coding Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-5-subagents-the-full-picture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-header__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            polycode — Build a Production AI Coding Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 5: Subagents
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-neg1-python-foundations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part -1: Python Foundations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00-agent-thinking/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0: How Agents Think
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0.5: Build Your First Agent
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-01-foundation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 1: The Foundation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-02-brain/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 2: The Brain (Router + Orchestrator)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-03-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 3: Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-04-ui/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 4: The UI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 5: Subagents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-06-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 6: Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-07-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 7: Prompt Engineering
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-08-testing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 8: Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-09-debugging/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 9: Debugging
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-10-security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 10: Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-11-cost/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 11: Cost Management
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-12-deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 12: Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-13-advanced-patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 13: Advanced Patterns
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-14-capstone/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 14: Capstone
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-15-vector-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 15: Vector Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-16-observability/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 16: Observability
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-17-evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 17: Evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-18-guardrails/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 18: Guardrails
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-19-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 19: Prompt Engineering (Advanced)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-20-long-context/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 20: Long Context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-21-distributed-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 21: Distributed Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-22-incident-response/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 22: Incident Response
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-23-fine-tuning/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 23: Fine-Tuning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-24-multimodal-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 24: Multimodal Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-25-security-redteaming/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 25: Security Red-Teaming
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-26-real-world-scenarios/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 26: Real-World Scenarios
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-nav__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    polycode — Build a Production AI Coding Agent
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-neg1-python-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part -1: Python Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00-agent-thinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0: How Agents Think
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0.5: Build Your First Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-01-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-02-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: The Brain (Router + Orchestrator)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-04-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: Subagents
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: Subagents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-the-problem-why-one-agent-is-never-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: The Problem — Why One Agent Is Never Enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-data-model-what-is-a-subagenttask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: The Data Model — What Is a SubagentTask?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2: The Data Model — What Is a SubagentTask?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-5-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 5-State Machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-the-pool-managing-all-agents-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: The Pool — Managing All Agents at Once
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-spawn-fire-and-forget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: spawn() — Fire and Forget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: spawn() — Fire and Forget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-subagent-tool-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Subagent Tool Allowlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-_run-the-full-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: _run() — The Full Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: _run() — The Full Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decision-1-private-tokenusage-then-roll-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 1: Private TokenUsage, then roll up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-2-_nullconsole-silence-is-golden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 2: _NullConsole — silence is golden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-3-auto_gate-every-tool-is-pre-approved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 3: auto_gate — every tool is pre-approved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-4-asynciocancellederror-must-be-re-raised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 4: asyncio.CancelledError must be re-raised
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-agent_toolspy-the-llms-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: agent_tools.py — The LLM's Interface
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 6: agent_tools.py — The LLM&#39;s Interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spawn_agent-start-a-background-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spawn_agent — Start a background task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_agent_result-collect-when-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_agent_result — Collect when ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list_agents-see-whats-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_agents — See what's running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-how-a-parallel-task-actually-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: How a Parallel Task Actually Runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-the-module-singleton-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: The Module Singleton Pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-the-full-architecture-everything-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: The Full Architecture — Everything Connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-extending-polycode-the-5-minute-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: Extending polycode — The 5-Minute Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10: Extending polycode — The 5-Minute Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-model-0-code-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Model (0 code changes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-tool-10-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Tool (10 lines)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-plugin-drop-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a Plugin (drop a file)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-command-3-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New /command (3 steps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-the-road-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11: The Road Ahead
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 11: The Road Ahead">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-semantic-code-search-chromadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Semantic Code Search (ChromaDB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-lsp-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: LSP Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-docker-sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Docker Sandbox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-github-gitlab-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: GitHub / GitLab Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-10-plugin-system-mcp-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: Plugin System + MCP Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youve-built-the-complete-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What You've Built — The Complete Picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-06-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-07-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-08-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8: Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-09-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9: Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-10-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 10: Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-11-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 11: Cost Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-12-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 12: Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-13-advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-14-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 14: Capstone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-15-vector-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 15: Vector Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 16: Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-17-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 17: Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-18-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 18: Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-19-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 19: Prompt Engineering (Advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-20-long-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 20: Long Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-21-distributed-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 21: Distributed Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-22-incident-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 22: Incident Response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 23: Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-24-multimodal-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 24: Multimodal Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-25-security-redteaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 25: Security Red-Teaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-26-real-world-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 26: Real-World Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-the-problem-why-one-agent-is-never-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: The Problem — Why One Agent Is Never Enough
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-data-model-what-is-a-subagenttask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: The Data Model — What Is a SubagentTask?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 2: The Data Model — What Is a SubagentTask?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-5-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 5-State Machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-the-pool-managing-all-agents-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: The Pool — Managing All Agents at Once
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-spawn-fire-and-forget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: spawn() — Fire and Forget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 4: spawn() — Fire and Forget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-subagent-tool-allowlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Subagent Tool Allowlist
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-_run-the-full-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: _run() — The Full Lifecycle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: _run() — The Full Lifecycle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decision-1-private-tokenusage-then-roll-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 1: Private TokenUsage, then roll up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-2-_nullconsole-silence-is-golden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 2: _NullConsole — silence is golden
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-3-auto_gate-every-tool-is-pre-approved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 3: auto_gate — every tool is pre-approved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-4-asynciocancellederror-must-be-re-raised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision 4: asyncio.CancelledError must be re-raised
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-agent_toolspy-the-llms-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: agent_tools.py — The LLM's Interface
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 6: agent_tools.py — The LLM&#39;s Interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#spawn_agent-start-a-background-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        spawn_agent — Start a background task
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_agent_result-collect-when-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_agent_result — Collect when ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#list_agents-see-whats-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        list_agents — See what's running
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-how-a-parallel-task-actually-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: How a Parallel Task Actually Runs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-the-module-singleton-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: The Module Singleton Pattern
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-the-full-architecture-everything-connected" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: The Full Architecture — Everything Connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-extending-polycode-the-5-minute-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: Extending polycode — The 5-Minute Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10: Extending polycode — The 5-Minute Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-model-0-code-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Model (0 code changes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-tool-10-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New Tool (10 lines)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-plugin-drop-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a Plugin (drop a file)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-command-3-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a New /command (3 steps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-the-road-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11: The Road Ahead
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 11: The Road Ahead">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-semantic-code-search-chromadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: Semantic Code Search (ChromaDB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-7-lsp-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: LSP Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-8-docker-sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Docker Sandbox
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-9-github-gitlab-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: GitHub / GitLab Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-10-plugin-system-mcp-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: Plugin System + MCP Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youve-built-the-complete-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What You've Built — The Complete Picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-5-subagents-the-full-picture">Part 5 — Subagents &amp; The Full Picture<a class="headerlink" href="#part-5-subagents-the-full-picture" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>The Head First polycode Series — Final Chapter</strong></p>
+<p>Parts 1–4 built your mental model of the foundation, the brain, memory, and the UI.
+This chapter zooms all the way out: parallel subagents, the complete architecture
+end-to-end, how to extend polycode in minutes, and what comes next.</p>
+</blockquote>
+<hr />
+<h2 id="phase-1-the-problem-why-one-agent-is-never-enough">Phase 1: The Problem — Why One Agent Is Never Enough<a class="headerlink" href="#phase-1-the-problem-why-one-agent-is-never-enough" title="Permanent link">&para;</a></h2>
+<p>Imagine you ask polycode:</p>
+<blockquote>
+<p><em>"Refactor the auth module, check every file that imports it, run the test suite,
+and look up whether the new approach has any known CVEs."</em></p>
+</blockquote>
+<p>A single agent working sequentially would:</p>
+<ol>
+<li>Refactor auth.py <em>(1 minute)</em></li>
+<li>Hunt for every import <em>(30 seconds)</em></li>
+<li>Run tests <em>(2 minutes)</em></li>
+<li>Search the web <em>(30 seconds)</em></li>
+</ol>
+<p><strong>Total: ~4 minutes. All blocking. You wait for each step before the next begins.</strong></p>
+<p>This is how Claude Code, Aider, and most other tools work — one brain, one thread,
+one task at a time.</p>
+<p>polycode does something different. It thinks the way a <strong>senior engineering team</strong> works:</p>
+<ul>
+<li>The tech lead handles the core refactor</li>
+<li>A junior dev scans for every import in parallel</li>
+<li>CI runs tests in the background</li>
+<li>Someone else googles the CVE while everyone else is busy</li>
+</ul>
+<p><strong>Total: ~2 minutes. All overlapping. Results collected at the end.</strong></p>
+<p>This is the subagent system — and it lives in two files:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/polycode/agent/subagents.py</code></td>
+<td>The engine: pool, tasks, lifecycle</td>
+</tr>
+<tr>
+<td><code>src/polycode/tools/agent_tools.py</code></td>
+<td>The interface: what the LLM calls</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="phase-2-the-data-model-what-is-a-subagenttask">Phase 2: The Data Model — What Is a SubagentTask?<a class="headerlink" href="#phase-2-the-data-model-what-is-a-subagenttask" title="Permanent link">&para;</a></h2>
+<p>Before we look at any running code, let's understand the data structure that represents
+one background agent. Open <code>subagents.py</code> and find the <code>SubagentTask</code> dataclass:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">class</span> <span class="nc">SubagentTask</span><span class="p">:</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">model_id</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">status</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;pending&quot;</span>           <span class="c1"># pending | running | done | failed | cancelled</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">error</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">output_buffer</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>  <span class="c1"># streamed tokens</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">started_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">finished_at</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">input_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">output_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">_asyncio_task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Task</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<p>Think of <code>SubagentTask</code> as the <strong>birth certificate + progress report + final transcript</strong>
+of one agent, all rolled into one object. Every field tells a story:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it tracks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>8-character random UUID — the agent's "name tag"</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>The task description, verbatim from the LLM's tool call</td>
+</tr>
+<tr>
+<td><code>model_name</code> / <code>model_id</code></td>
+<td>Which model is running this agent</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>A 5-state state machine (see below)</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>The agent's final answer, once done</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>What went wrong, if it failed</td>
+</tr>
+<tr>
+<td><code>output_buffer</code></td>
+<td>Streamed token-by-token output (not shown in UI, but available)</td>
+</tr>
+<tr>
+<td><code>started_at</code> / <code>finished_at</code></td>
+<td>Unix timestamps for elapsed time calculation</td>
+</tr>
+<tr>
+<td><code>input_tokens</code> / <code>output_tokens</code></td>
+<td>Used for rolling up cost to the parent session</td>
+</tr>
+<tr>
+<td><code>_asyncio_task</code></td>
+<td>The live <code>asyncio.Task</code> — how we await or cancel the agent</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>_asyncio_task</code> field has <code>repr=False</code> — it won't appear when you print the dataclass.
+That's intentional: asyncio tasks can't be serialised, and you don't want them cluttering
+your debug output.</p>
+<h3 id="the-5-state-machine">The 5-State Machine<a class="headerlink" href="#the-5-state-machine" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>           spawn()
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>              │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>              ▼
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>          [pending]
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              │  _run() starts
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>              ▼
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>          [running] ──────────────────── kill() ──► [cancelled]
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>              │
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>         ┌────┴────┐
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    success?    error/timeout?
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>         │              │
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>         ▼              ▼
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>       [done]        [failed]
+</code></pre></div>
+<p>Two computed properties make the status easy to query:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nd">@property</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">def</span> <span class="nf">elapsed_s</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">finished_at</span> <span class="ow">or</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>   <span class="c1"># still running → use now</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="k">return</span> <span class="n">end</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_at</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">started_at</span> <span class="k">else</span> <span class="mf">0.0</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nd">@property</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">def</span> <span class="nf">is_done</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">status</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;done&quot;</span><span class="p">,</span> <span class="s2">&quot;failed&quot;</span><span class="p">,</span> <span class="s2">&quot;cancelled&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p><code>elapsed_s</code> is clever — if <code>finished_at</code> is 0 (agent still running), it uses <code>time.time()</code>
+so you always get a live elapsed time, not 0. Once the agent finishes, <code>finished_at</code> is
+set permanently and the elapsed time freezes.</p>
+<hr />
+<h2 id="phase-3-the-pool-managing-all-agents-at-once">Phase 3: The Pool — Managing All Agents at Once<a class="headerlink" href="#phase-3-the-pool-managing-all-agents-at-once" title="Permanent link">&para;</a></h2>
+<p>The <code>SubagentPool</code> class is the manager — it holds every <code>SubagentTask</code> and exposes
+the public API that both the REPL and the LLM use.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span> <span class="nc">SubagentPool</span><span class="p">:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="n">settings</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="n">permission_gate</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="n">parent_usage</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>      <span class="c1"># ← TokenUsage from the parent session</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span> <span class="o">=</span> <span class="n">settings</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_gate</span> <span class="o">=</span> <span class="n">permission_gate</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_parent_usage</span> <span class="o">=</span> <span class="n">parent_usage</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_tasks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">SubagentTask</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</code></pre></div>
+<p>Three things to notice:</p>
+<ol>
+<li>
+<p><strong><code>settings</code></strong> — needed to resolve model names (e.g. <code>"qwen-coder-7b"</code>) to LiteLLM
+   model IDs (e.g. <code>"ollama/qwen2.5-coder:7b"</code>).</p>
+</li>
+<li>
+<p><strong><code>permission_gate</code></strong> — the <em>parent's</em> gate, passed in so subagents can inherit
+   the same security context. (Though in practice, subagents get their own auto-approving
+   gate — more on that in Phase 5.)</p>
+</li>
+<li>
+<p><strong><code>parent_usage</code></strong> — the session's <code>TokenUsage</code> object. When a subagent finishes,
+   its tokens are added <em>here</em>, so the cost meter in the bottom toolbar always shows
+   the true session total, including background work.</p>
+</li>
+</ol>
+<p>The pool is created once in <code>repl.py</code> and stored on <code>REPLState</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># repl.py</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">subagent_pool</span> <span class="o">=</span> <span class="n">SubagentPool</span><span class="p">(</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">permission_gate</span><span class="o">=</span><span class="n">gate</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">parent_usage</span><span class="o">=</span><span class="n">usage</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">set_pool</span><span class="p">(</span><span class="n">subagent_pool</span><span class="p">)</span>   <span class="c1"># makes it globally accessible to agent_tools</span>
+</code></pre></div>
+<hr />
+<h2 id="phase-4-spawn-fire-and-forget">Phase 4: <code>spawn()</code> — Fire and Forget<a class="headerlink" href="#phase-4-spawn-fire-and-forget" title="Permanent link">&para;</a></h2>
+<p>Here is the most important method — <code>spawn()</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">def</span> <span class="nf">spawn</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="bp">self</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_TIMEOUT</span><span class="p">,</span>   <span class="c1"># 300s = 5 minutes</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">agent_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid4</span><span class="p">())[:</span><span class="mi">8</span><span class="p">]</span>    <span class="c1"># short random ID</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="c1"># Resolve model — fall back to default if not specified</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">model_def</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="o">.</span><span class="n">get_model</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span> <span class="k">if</span> <span class="n">model_name</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="k">if</span> <span class="n">model_def</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">model_def</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="o">.</span><span class="n">default_model_def</span><span class="p">()</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="n">effective_tools</span> <span class="o">=</span> <span class="n">tools</span> <span class="ow">or</span> <span class="n">SUBAGENT_TOOLS</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="n">task_obj</span> <span class="o">=</span> <span class="n">SubagentTask</span><span class="p">(</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>        <span class="nb">id</span><span class="o">=</span><span class="n">agent_id</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>        <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="n">model_name</span><span class="o">=</span><span class="n">model_def</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>        <span class="n">model_id</span><span class="o">=</span><span class="n">model_def</span><span class="o">.</span><span class="n">model</span><span class="p">,</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>    <span class="p">)</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_tasks</span><span class="p">[</span><span class="n">agent_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">task_obj</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="c1"># Launch async task — does NOT block</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="n">asyncio_task</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span><span class="n">task_obj</span><span class="p">,</span> <span class="n">effective_tools</span><span class="p">,</span> <span class="n">timeout</span><span class="p">),</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>        <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;subagent-</span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    <span class="p">)</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="n">task_obj</span><span class="o">.</span><span class="n">_asyncio_task</span> <span class="o">=</span> <span class="n">asyncio_task</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>    <span class="k">return</span> <span class="n">agent_id</span>   <span class="c1"># returns immediately</span>
+</code></pre></div>
+<p>The key line is <code>asyncio.create_task(...)</code>. This is the Python asyncio way of saying:
+<em>"start this coroutine running in the background and give me back a handle to it."</em></p>
+<p>Think of it like starting a new browser tab. The tab opens and starts loading immediately,
+but your current tab doesn't wait for it. You keep working. The new tab is running
+concurrently.</p>
+<p><code>spawn()</code> returns the <code>agent_id</code> string — an 8-character ID like <code>"a3f2b1c9"</code> — 
+<strong>before the agent has done any work at all</strong>. The caller (the LLM, via <code>spawn_agent</code> tool)
+gets this ID immediately and can continue calling other tools while the agent runs.</p>
+<h3 id="the-subagent-tool-allowlist">The Subagent Tool Allowlist<a class="headerlink" href="#the-subagent-tool-allowlist" title="Permanent link">&para;</a></h3>
+<p>Subagents get a restricted set of tools — read-only operations only:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">SUBAGENT_TOOLS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;read_lines&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="s2">&quot;glob_files&quot;</span><span class="p">,</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span> <span class="s2">&quot;file_tree&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="s2">&quot;search_symbol&quot;</span><span class="p">,</span> <span class="s2">&quot;get_repo_map&quot;</span><span class="p">,</span> <span class="s2">&quot;find_symbol&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="s2">&quot;git_status&quot;</span><span class="p">,</span> <span class="s2">&quot;git_diff&quot;</span><span class="p">,</span> <span class="s2">&quot;git_log&quot;</span><span class="p">,</span> <span class="s2">&quot;git_blame&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="s2">&quot;run_bash&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="s2">&quot;fetch_url&quot;</span><span class="p">,</span> <span class="s2">&quot;web_search&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">]</span>
+</code></pre></div>
+<p>Notice what's missing: <code>write_file</code>, <code>edit_file</code>, <code>apply_patch</code>, <code>delete_file</code>,
+<code>git_commit</code>, <code>git_push</code>, <code>spawn_agent</code> (no nesting!), and all database/Docker tools.</p>
+<p>This is intentional safety design. Subagents are <strong>research workers</strong>, not executors.
+They gather information. The parent orchestrator — with the user watching — decides
+what to actually <em>do</em> with that information.</p>
+<hr />
+<h2 id="phase-5-_run-the-full-lifecycle">Phase 5: <code>_run()</code> — The Full Lifecycle<a class="headerlink" href="#phase-5-_run-the-full-lifecycle" title="Permanent link">&para;</a></h2>
+<p>When <code>asyncio.create_task(_run(...))</code> fires, here is what happens inside that background
+coroutine. This is the most complex piece in the file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">_run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task_obj</span><span class="p">:</span> <span class="n">SubagentTask</span><span class="p">,</span> <span class="n">tools</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;running&quot;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="n">task_obj</span><span class="o">.</span><span class="n">started_at</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">usage</span> <span class="o">=</span> <span class="n">TokenUsage</span><span class="p">()</span>     <span class="c1"># ← private usage counter, not the parent&#39;s</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">async</span> <span class="k">def</span> <span class="nf">_collect_token</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">output_buffer</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token</span><span class="p">)</span>   <span class="c1"># buffer tokens silently</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="c1"># Auto-approving permission gate — no prompts inside background agents</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">auto_gate</span> <span class="o">=</span> <span class="n">PermissionGate</span><span class="p">(</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        <span class="n">permissions</span><span class="o">=</span><span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="s2">&quot;auto&quot;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">},</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">path_rules</span><span class="o">=</span><span class="p">[],</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">console</span><span class="o">=</span><span class="n">_NullConsole</span><span class="p">(),</span>   <span class="c1"># ← discard all output</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    <span class="p">)</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="n">orchestrator</span> <span class="o">=</span> <span class="n">Orchestrator</span><span class="p">(</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>        <span class="n">permission_gate</span><span class="o">=</span><span class="n">auto_gate</span><span class="p">,</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>        <span class="n">context_mgr</span><span class="o">=</span><span class="n">ContextManager</span><span class="p">(</span><span class="n">context_window</span><span class="o">=</span><span class="mi">100_000</span><span class="p">),</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>        <span class="n">usage</span><span class="o">=</span><span class="n">usage</span><span class="p">,</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        <span class="n">token_stream_callback</span><span class="o">=</span><span class="n">_collect_token</span><span class="p">,</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>    <span class="p">)</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>    <span class="c1"># Minimal routing decision — skip the Router Agent</span>
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>    <span class="n">decision</span> <span class="o">=</span> <span class="n">RoutingDecision</span><span class="p">(</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>        <span class="n">model_name</span><span class="o">=</span><span class="n">task_obj</span><span class="o">.</span><span class="n">model_name</span><span class="p">,</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>        <span class="n">model_id</span><span class="o">=</span><span class="n">task_obj</span><span class="o">.</span><span class="n">model_id</span><span class="p">,</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>        <span class="n">task_type</span><span class="o">=</span><span class="s2">&quot;code_generation&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>        <span class="n">complexity</span><span class="o">=</span><span class="s2">&quot;medium&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>        <span class="n">tools</span><span class="o">=</span><span class="n">tools</span><span class="p">,</span>
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>        <span class="n">strategy</span><span class="o">=</span><span class="s2">&quot;direct&quot;</span><span class="p">,</span>    <span class="c1"># always direct — no plan mode in background agents</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>        <span class="n">reasoning</span><span class="o">=</span><span class="s2">&quot;subagent&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-33" name="__codelineno-7-33" href="#__codelineno-7-33"></a>    <span class="p">)</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34" href="#__codelineno-7-34"></a>
+<a id="__codelineno-7-35" name="__codelineno-7-35" href="#__codelineno-7-35"></a>    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-7-36" name="__codelineno-7-36" href="#__codelineno-7-36"></a>
+<a id="__codelineno-7-37" name="__codelineno-7-37" href="#__codelineno-7-37"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-7-38" name="__codelineno-7-38" href="#__codelineno-7-38"></a>        <span class="k">async</span> <span class="k">with</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">timeout</span><span class="p">(</span><span class="n">timeout</span><span class="p">):</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39" href="#__codelineno-7-39"></a>            <span class="n">result</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="k">await</span> <span class="n">orchestrator</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40" href="#__codelineno-7-40"></a>                <span class="n">user_message</span><span class="o">=</span><span class="n">task_obj</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+<a id="__codelineno-7-41" name="__codelineno-7-41" href="#__codelineno-7-41"></a>                <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
+<a id="__codelineno-7-42" name="__codelineno-7-42" href="#__codelineno-7-42"></a>                <span class="n">decision</span><span class="o">=</span><span class="n">decision</span><span class="p">,</span>
+<a id="__codelineno-7-43" name="__codelineno-7-43" href="#__codelineno-7-43"></a>                <span class="n">plan_mode</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-7-44" name="__codelineno-7-44" href="#__codelineno-7-44"></a>            <span class="p">)</span>
+<a id="__codelineno-7-45" name="__codelineno-7-45" href="#__codelineno-7-45"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="n">result</span>
+<a id="__codelineno-7-46" name="__codelineno-7-46" href="#__codelineno-7-46"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;done&quot;</span>
+<a id="__codelineno-7-47" name="__codelineno-7-47" href="#__codelineno-7-47"></a>
+<a id="__codelineno-7-48" name="__codelineno-7-48" href="#__codelineno-7-48"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">TimeoutError</span><span class="p">:</span>
+<a id="__codelineno-7-49" name="__codelineno-7-49" href="#__codelineno-7-49"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;[timeout after </span><span class="si">{</span><span class="n">timeout</span><span class="si">}</span><span class="s2">s]&quot;</span>
+<a id="__codelineno-7-50" name="__codelineno-7-50" href="#__codelineno-7-50"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;failed&quot;</span>
+<a id="__codelineno-7-51" name="__codelineno-7-51" href="#__codelineno-7-51"></a>
+<a id="__codelineno-7-52" name="__codelineno-7-52" href="#__codelineno-7-52"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-7-53" name="__codelineno-7-53" href="#__codelineno-7-53"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;cancelled&quot;</span>
+<a id="__codelineno-7-54" name="__codelineno-7-54" href="#__codelineno-7-54"></a>        <span class="k">raise</span>    <span class="c1"># ← must re-raise CancelledError for asyncio to work correctly</span>
+<a id="__codelineno-7-55" name="__codelineno-7-55" href="#__codelineno-7-55"></a>
+<a id="__codelineno-7-56" name="__codelineno-7-56" href="#__codelineno-7-56"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-7-57" name="__codelineno-7-57" href="#__codelineno-7-57"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">error</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-7-58" name="__codelineno-7-58" href="#__codelineno-7-58"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;failed&quot;</span>
+<a id="__codelineno-7-59" name="__codelineno-7-59" href="#__codelineno-7-59"></a>
+<a id="__codelineno-7-60" name="__codelineno-7-60" href="#__codelineno-7-60"></a>    <span class="k">finally</span><span class="p">:</span>
+<a id="__codelineno-7-61" name="__codelineno-7-61" href="#__codelineno-7-61"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">finished_at</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<a id="__codelineno-7-62" name="__codelineno-7-62" href="#__codelineno-7-62"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">input_tokens</span> <span class="o">=</span> <span class="n">usage</span><span class="o">.</span><span class="n">input_tokens</span>
+<a id="__codelineno-7-63" name="__codelineno-7-63" href="#__codelineno-7-63"></a>        <span class="n">task_obj</span><span class="o">.</span><span class="n">output_tokens</span> <span class="o">=</span> <span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span>
+<a id="__codelineno-7-64" name="__codelineno-7-64" href="#__codelineno-7-64"></a>        <span class="c1"># ↓ Roll up to the parent session&#39;s cost meter</span>
+<a id="__codelineno-7-65" name="__codelineno-7-65" href="#__codelineno-7-65"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_parent_usage</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+<a id="__codelineno-7-66" name="__codelineno-7-66" href="#__codelineno-7-66"></a>            <span class="n">input_tokens</span><span class="o">=</span><span class="n">usage</span><span class="o">.</span><span class="n">input_tokens</span><span class="p">,</span>
+<a id="__codelineno-7-67" name="__codelineno-7-67" href="#__codelineno-7-67"></a>            <span class="n">output_tokens</span><span class="o">=</span><span class="n">usage</span><span class="o">.</span><span class="n">output_tokens</span><span class="p">,</span>
+<a id="__codelineno-7-68" name="__codelineno-7-68" href="#__codelineno-7-68"></a>        <span class="p">)</span>
+</code></pre></div>
+<p>Let's break down the four clever design decisions here:</p>
+<h3 id="decision-1-private-tokenusage-then-roll-up">Decision 1: Private TokenUsage, then roll up<a class="headerlink" href="#decision-1-private-tokenusage-then-roll-up" title="Permanent link">&para;</a></h3>
+<p>Each subagent gets its own <code>TokenUsage()</code> — a fresh counter starting at zero. This lets
+you see per-agent costs. But in <code>finally</code>, those tokens are added to <code>self._parent_usage</code>
+— the session total. So the toolbar always shows the true cost of everything.</p>
+<h3 id="decision-2-_nullconsole-silence-is-golden">Decision 2: <code>_NullConsole</code> — silence is golden<a class="headerlink" href="#decision-2-_nullconsole-silence-is-golden" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">class</span> <span class="nc">_NullConsole</span><span class="p">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="k">def</span> <span class="nf">print</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>        <span class="k">pass</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="k">def</span> <span class="nf">log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>        <span class="k">pass</span>
+</code></pre></div>
+<p>This is a <strong>null object pattern</strong> — a minimal shim that satisfies the <code>console.print()</code>
+interface without printing anything. Without this, six background agents would be
+simultaneously spewing Rich output to your terminal, completely interleaved and unreadable.</p>
+<p>Instead, tokens go into <code>task_obj.output_buffer</code>. You could build a live monitoring panel
+from this if you wanted.</p>
+<h3 id="decision-3-auto_gate-every-tool-is-pre-approved">Decision 3: <code>auto_gate</code> — every tool is pre-approved<a class="headerlink" href="#decision-3-auto_gate-every-tool-is-pre-approved" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">auto_gate</span> <span class="o">=</span> <span class="n">PermissionGate</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">permissions</span><span class="o">=</span><span class="p">{</span><span class="n">t</span><span class="p">:</span> <span class="s2">&quot;auto&quot;</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tools</span><span class="p">},</span>  <span class="c1"># all tools = &quot;auto&quot;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="o">...</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>The parent gate asks the user before every destructive action. But a background agent
+can't ask — there's no interactive prompt. So it gets a fully auto-approving gate, but
+<em>only for tools in its allowlist</em>. The allowlist already excludes all destructive tools,
+so security is maintained at the tool selection level, not the permission level.</p>
+<h3 id="decision-4-asynciocancellederror-must-be-re-raised">Decision 4: <code>asyncio.CancelledError</code> must be re-raised<a class="headerlink" href="#decision-4-asynciocancellederror-must-be-re-raised" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">task_obj</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">&quot;cancelled&quot;</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="k">raise</span>    <span class="c1"># ← this line matters</span>
+</code></pre></div>
+<p>In Python's asyncio, <code>CancelledError</code> is special — if you catch it and don't re-raise it,
+the task looks like it completed normally. asyncio won't know it was cancelled. Always
+re-raise <code>CancelledError</code> when you catch it in a background task.</p>
+<hr />
+<h2 id="phase-6-agent_toolspy-the-llms-interface">Phase 6: <code>agent_tools.py</code> — The LLM's Interface<a class="headerlink" href="#phase-6-agent_toolspy-the-llms-interface" title="Permanent link">&para;</a></h2>
+<p>The pool is the engine. But how does the LLM <em>use</em> it? Through three tools registered in
+the global tool registry. These are the LLM-facing API.</p>
+<h3 id="spawn_agent-start-a-background-task"><code>spawn_agent</code> — Start a background task<a class="headerlink" href="#spawn_agent-start-a-background-task" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nd">@tool</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>        <span class="s2">&quot;Spawn a background subagent to work on an independent task concurrently. &quot;</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        <span class="s2">&quot;Returns an agent ID immediately — the agent runs in the background. &quot;</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="s2">&quot;Use get_agent_result(agent_id) later to collect its output. &quot;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>        <span class="s2">&quot;Subagents can read files, search code, run git commands, and browse the web &quot;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        <span class="s2">&quot;but cannot write files or commit changes.&quot;</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="p">),</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">tags</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;agent&quot;</span><span class="p">],</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">spawn_agent</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="kn">from</span> <span class="nn">polycode.agent.subagents</span> <span class="kn">import</span> <span class="n">get_pool</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>    <span class="n">pool</span> <span class="o">=</span> <span class="n">get_pool</span><span class="p">()</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>    <span class="k">if</span> <span class="n">pool</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>        <span class="k">return</span> <span class="s2">&quot;[error] SubagentPool is not initialised. This is a bug.&quot;</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>    <span class="n">agent_id</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="n">task</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="n">model</span><span class="p">)</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>    <span class="k">return</span> <span class="p">(</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a>        <span class="sa">f</span><span class="s2">&quot;Subagent </span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> started.</span><span class="se">\n</span><span class="s2">&quot;</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a>        <span class="sa">f</span><span class="s2">&quot;Task: </span><span class="si">{</span><span class="n">task</span><span class="p">[:</span><span class="mi">120</span><span class="p">]</span><span class="si">}{</span><span class="s1">&#39;…&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">task</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">120</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a>        <span class="sa">f</span><span class="s2">&quot;Call get_agent_result(&#39;</span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2">&#39;) to collect the result.&quot;</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a>    <span class="p">)</span>
+</code></pre></div>
+<p>The <code>description=</code> string in <code>@tool(...)</code> is exactly what gets injected into the LLM's
+system prompt as the tool's documentation. The model reads this and learns: <em>"returns an
+ID immediately, use get_agent_result() later."</em> This teaches the LLM the fire-and-forget
+pattern.</p>
+<p>The pool is accessed via <code>get_pool()</code> — a module-level singleton getter — rather than
+being passed as a parameter. This avoids threading the pool reference through every
+layer of the tool call stack.</p>
+<h3 id="get_agent_result-collect-when-ready"><code>get_agent_result</code> — Collect when ready<a class="headerlink" href="#get_agent_result-collect-when-ready" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nd">@tool</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>        <span class="s2">&quot;Wait for a subagent to finish and return its result. &quot;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>        <span class="s2">&quot;Blocks until the agent is done or wait_seconds elapses.&quot;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="p">),</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">get_agent_result</span><span class="p">(</span><span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">wait_seconds</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">120</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">pool</span> <span class="o">=</span> <span class="n">get_pool</span><span class="p">()</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">pool</span><span class="o">.</span><span class="n">wait</span><span class="p">(</span><span class="n">agent_id</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">wait_seconds</span><span class="p">))</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div>
+<p>This tool is <code>async</code> — it actually awaits the subagent's completion. The LLM calls this
+after spawning several agents, once it's done firing off all its parallel tasks. While
+the LLM is "waiting" on this tool, the event loop is free to run other coroutines —
+including the subagents themselves.</p>
+<p>Here is <code>pool.wait()</code> to complete the picture:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">wait</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">agent_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_TIMEOUT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">task_obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tasks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">agent_id</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="k">if</span> <span class="n">task_obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;[error] No subagent with id &#39;</span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2">&#39;.&quot;</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="k">if</span> <span class="n">task_obj</span><span class="o">.</span><span class="n">is_done</span><span class="p">:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>        <span class="k">return</span> <span class="n">task_obj</span><span class="o">.</span><span class="n">result</span> <span class="ow">or</span> <span class="n">task_obj</span><span class="o">.</span><span class="n">error</span>   <span class="c1"># already finished — return immediately</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>            <span class="n">asyncio</span><span class="o">.</span><span class="n">shield</span><span class="p">(</span><span class="n">task_obj</span><span class="o">.</span><span class="n">_asyncio_task</span><span class="p">),</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        <span class="p">)</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">TimeoutError</span><span class="p">:</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;[timeout] Subagent </span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> did not finish within </span><span class="si">{</span><span class="n">timeout</span><span class="si">}</span><span class="s2">s.&quot;</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>    <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;[cancelled] Subagent </span><span class="si">{</span><span class="n">agent_id</span><span class="si">}</span><span class="s2"> was cancelled.&quot;</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>    <span class="k">return</span> <span class="n">task_obj</span><span class="o">.</span><span class="n">result</span> <span class="ow">or</span> <span class="n">task_obj</span><span class="o">.</span><span class="n">error</span>
+</code></pre></div>
+<p><code>asyncio.shield()</code> is important here. Without it, if the <em>caller</em> is cancelled, the
+subagent would also be cancelled as a side effect. <code>shield()</code> says: <em>"cancel me if you
+want, but don't propagate that cancellation to the task I'm watching."</em></p>
+<h3 id="list_agents-see-whats-running"><code>list_agents</code> — See what's running<a class="headerlink" href="#list_agents-see-whats-running" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">def</span> <span class="nf">list_agents</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">tasks</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">list_all</span><span class="p">()</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;ID&#39;</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;STATUS&#39;</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;MODEL&#39;</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">&#39;ELAPSED&#39;</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">  TASK&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        <span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">80</span><span class="p">,</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="p">]</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tasks</span><span class="p">:</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        <span class="n">elapsed</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">elapsed_s</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s&quot;</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>        <span class="n">desc</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">description</span><span class="p">[:</span><span class="mi">45</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;…&quot;</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">description</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">45</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">id</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">status</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t</span><span class="o">.</span><span class="n">model_name</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">&gt;8</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">desc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="n">running</span> <span class="o">=</span> <span class="n">pool</span><span class="o">.</span><span class="n">running_count</span><span class="p">()</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span><span class="si">}</span><span class="s2"> agent(s) total, </span><span class="si">{</span><span class="n">running</span><span class="si">}</span><span class="s2"> running.&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</code></pre></div>
+<p>This is a <em>synchronous</em> tool — <code>def</code> not <code>async def</code>. It just reads the in-memory
+<code>_tasks</code> dict and formats it as a plain-text table. No waiting, no I/O. The same data
+is shown in the REPL's <code>/agent list</code> command (which uses Rich formatting) and in the
+bottom toolbar's <code>agents:N</code> counter.</p>
+<hr />
+<h2 id="phase-7-how-a-parallel-task-actually-runs">Phase 7: How a Parallel Task Actually Runs<a class="headerlink" href="#phase-7-how-a-parallel-task-actually-runs" title="Permanent link">&para;</a></h2>
+<p>Let's trace a full real-world example from the user's words to the parallel execution.</p>
+<p><strong>User types:</strong></p>
+<blockquote>
+<p><em>"Check which files import the <code>config</code> module, and simultaneously look up if
+there are any recent CVEs for PyYAML."</em></p>
+</blockquote>
+<p><strong>The orchestrator receives this as a user message and enters its ReAct loop:</strong></p>
+<p><strong>Turn 1 — The LLM reasons:</strong></p>
+<blockquote>
+<p>"These two tasks are independent. I'll spawn them in parallel."</p>
+</blockquote>
+<p><strong>Turn 1 — The LLM calls two tools in the same response:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">[</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tc_1&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;spawn_agent&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">      </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;task\&quot;: \&quot;Find all Python files that import the config module. Use grep_files to search for &#39;from polycode.config&#39; and &#39;import config&#39;.\&quot;}&quot;</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">  </span><span class="p">{</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tc_2&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;spawn_agent&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">      </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;task\&quot;: \&quot;Search the web for recent CVEs or security vulnerabilities in PyYAML. Focus on versions 5.x and 6.x.\&quot;}&quot;</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="p">]</span>
+</code></pre></div>
+<p><strong>The orchestrator dispatches both tool calls in parallel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">tool_results</span> <span class="o">=</span> <span class="k">await</span> <span class="n">registry</span><span class="o">.</span><span class="n">dispatch_parallel</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">gate</span><span class="p">)</span>
+</code></pre></div>
+<p>Both <code>spawn_agent</code> calls execute simultaneously. Each one calls <code>pool.spawn()</code> which
+calls <code>asyncio.create_task()</code>. Both background agents are now running. Both tool calls
+return their agent IDs instantly.</p>
+<p><strong>Turn 2 — Tool results arrive back to the LLM:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>tc_1 result: &quot;Subagent a3f2b1c9 started. Call get_agent_result(&#39;a3f2b1c9&#39;) to collect.&quot;
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>tc_2 result: &quot;Subagent d7e4a201 started. Call get_agent_result(&#39;d7e4a201&#39;) to collect.&quot;
+</code></pre></div>
+<p><strong>Turn 2 — The LLM calls both <code>get_agent_result</code> in parallel:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">[</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_agent_result&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;agent_id\&quot;: \&quot;a3f2b1c9\&quot;}&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;get_agent_result&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;agent_id\&quot;: \&quot;d7e4a201\&quot;}&quot;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">]</span>
+</code></pre></div>
+<p>Both <code>await pool.wait(agent_id)</code> run concurrently. While waiting, the agents are
+doing their actual work. When both finish, both results arrive back together.</p>
+<p><strong>Turn 3 — The LLM synthesises both results into a final answer.</strong></p>
+<p>The entire parallel execution is invisible to the user — they just see the bottom
+toolbar's <code>agents:2</code> counter briefly appear, then both results arrive at once.</p>
+<hr />
+<h2 id="phase-8-the-module-singleton-pattern">Phase 8: The Module Singleton Pattern<a class="headerlink" href="#phase-8-the-module-singleton-pattern" title="Permanent link">&para;</a></h2>
+<p>One design detail worth understanding: how <code>agent_tools.py</code> finds the pool without
+importing from <code>repl.py</code> (which would create a circular import).</p>
+<p><strong><code>subagents.py</code></strong> owns the singleton:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">_pool</span><span class="p">:</span> <span class="n">SubagentPool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="k">def</span> <span class="nf">get_pool</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">SubagentPool</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="k">return</span> <span class="n">_pool</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="k">def</span> <span class="nf">set_pool</span><span class="p">(</span><span class="n">pool</span><span class="p">:</span> <span class="n">SubagentPool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="k">global</span> <span class="n">_pool</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">_pool</span> <span class="o">=</span> <span class="n">pool</span>
+</code></pre></div>
+<p><strong><code>repl.py</code></strong> calls <code>set_pool()</code> at startup:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">subagent_pool</span> <span class="o">=</span> <span class="n">SubagentPool</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="n">set_pool</span><span class="p">(</span><span class="n">subagent_pool</span><span class="p">)</span>
+</code></pre></div>
+<p><strong><code>agent_tools.py</code></strong> calls <code>get_pool()</code> at call time (not at import time):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">spawn_agent</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    <span class="kn">from</span> <span class="nn">polycode.agent.subagents</span> <span class="kn">import</span> <span class="n">get_pool</span>   <span class="c1"># lazy import inside function</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>    <span class="n">pool</span> <span class="o">=</span> <span class="n">get_pool</span><span class="p">()</span>
+</code></pre></div>
+<p>The lazy import inside the function body avoids circular imports and ensures the pool
+is always fetched at call time, never cached as <code>None</code> from an early import.</p>
+<p>This is the same pattern used in Flask for <code>current_app</code>, in Django for database
+connections — a request-scoped or session-scoped object that can't be imported at
+module load time.</p>
+<hr />
+<h2 id="phase-9-the-full-architecture-everything-connected">Phase 9: The Full Architecture — Everything Connected<a class="headerlink" href="#phase-9-the-full-architecture-everything-connected" title="Permanent link">&para;</a></h2>
+<p>We have now built every layer. Here is the complete picture — from your keypress to
+the model response:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>┌─────────────────────────────────────────────────────────────────────┐
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>│                     YOUR TERMINAL (Part 4)                           │
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>│                                                                      │
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>│  prompt_toolkit PromptSession                                        │
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>│    ├─ PolycodeCompleter: @files, /commands, model names             │
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>│    ├─ FileHistory: Ctrl+R history search                            │
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>│    └─ bottom_toolbar: model | tokens | cost | ctx bar | agents:N   │
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>│                                                                      │
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>│  /commands → commands.py → REPLState                                │
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>│  @file → _expand_at_mentions()                                      │
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>└──────────────────────────────┬──────────────────────────────────────┘
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>                               │ raw user input
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>┌──────────────────────────────▼──────────────────────────────────────┐
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a>│                     ROUTER AGENT (Part 2)                            │
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>│                                                                      │
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>│  Input: user message                                                 │
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>│  Uses: fast cheap model (Haiku / qwen-coder-7b in --local mode)    │
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>│  Output: RoutingDecision {                                           │
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>│    model_name, model_id,       ← which model to use                │
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>│    task_type, complexity,      ← what kind of task                  │
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>│    tools: [...],               ← minimal toolset for this task      │
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>│    strategy: direct|plan,      ← execution mode                     │
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>│    fallback_model_id           ← if primary fails                   │
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>│  }                                                                   │
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>│                                                                      │
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>│  Config: models.yaml routing rules (first-match wins)               │
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>│  Override: /model &lt;name&gt;                                            │
+<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a>└──────────────────────────────┬──────────────────────────────────────┘
+<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a>                               │ routing decision
+<a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>┌──────────────────────────────▼──────────────────────────────────────┐
+<a id="__codelineno-22-31" name="__codelineno-22-31" href="#__codelineno-22-31"></a>│                   ORCHESTRATOR AGENT (Part 2)                        │
+<a id="__codelineno-22-32" name="__codelineno-22-32" href="#__codelineno-22-32"></a>│                                                                      │
+<a id="__codelineno-22-33" name="__codelineno-22-33" href="#__codelineno-22-33"></a>│  ReAct loop (up to 60 iterations):                                  │
+<a id="__codelineno-22-34" name="__codelineno-22-34" href="#__codelineno-22-34"></a>│    1. Build messages: system + context + history + user message     │
+<a id="__codelineno-22-35" name="__codelineno-22-35" href="#__codelineno-22-35"></a>│    2. litellm.acompletion(stream=True) → token stream              │
+<a id="__codelineno-22-36" name="__codelineno-22-36" href="#__codelineno-22-36"></a>│    3. Accumulate content + tool call chunks                         │
+<a id="__codelineno-22-37" name="__codelineno-22-37" href="#__codelineno-22-37"></a>│    4. Stream tokens → StreamRenderer → Rich Live panel             │
+<a id="__codelineno-22-38" name="__codelineno-22-38" href="#__codelineno-22-38"></a>│    5. If tool calls: dispatch_parallel() → all tools at once       │
+<a id="__codelineno-22-39" name="__codelineno-22-39" href="#__codelineno-22-39"></a>│    6. Append tool results → loop back to step 2                    │
+<a id="__codelineno-22-40" name="__codelineno-22-40" href="#__codelineno-22-40"></a>│    7. If no tool calls: final answer                                │
+<a id="__codelineno-22-41" name="__codelineno-22-41" href="#__codelineno-22-41"></a>│                                                                      │
+<a id="__codelineno-22-42" name="__codelineno-22-42" href="#__codelineno-22-42"></a>│  Plan mode: emit plan → pause → await user → continue              │
+<a id="__codelineno-22-43" name="__codelineno-22-43" href="#__codelineno-22-43"></a>│  Fallback: if primary model fails, retry with fallback_model_id    │
+<a id="__codelineno-22-44" name="__codelineno-22-44" href="#__codelineno-22-44"></a>└────────────────┬──────────────────────────────────┬────────────────┘
+<a id="__codelineno-22-45" name="__codelineno-22-45" href="#__codelineno-22-45"></a>                 │                                  │
+<a id="__codelineno-22-46" name="__codelineno-22-46" href="#__codelineno-22-46"></a>┌────────────────▼──────────────┐  ┌───────────────▼────────────────┐
+<a id="__codelineno-22-47" name="__codelineno-22-47" href="#__codelineno-22-47"></a>│      TOOL REGISTRY (Part 1)   │  │     SUBAGENT POOL (Part 5)     │
+<a id="__codelineno-22-48" name="__codelineno-22-48" href="#__codelineno-22-48"></a>│                               │  │                                 │
+<a id="__codelineno-22-49" name="__codelineno-22-49" href="#__codelineno-22-49"></a>│  @tool decorator registers:   │  │  SubagentPool._tasks dict      │
+<a id="__codelineno-22-50" name="__codelineno-22-50" href="#__codelineno-22-50"></a>│    description → LLM schema  │  │                                 │
+<a id="__codelineno-22-51" name="__codelineno-22-51" href="#__codelineno-22-51"></a>│    permission → gate check   │  │  spawn() → asyncio.create_task │
+<a id="__codelineno-22-52" name="__codelineno-22-52" href="#__codelineno-22-52"></a>│    async/sync → dispatch      │  │  wait()  → asyncio.wait_for   │
+<a id="__codelineno-22-53" name="__codelineno-22-53" href="#__codelineno-22-53"></a>│                               │  │  kill()  → task.cancel()      │
+<a id="__codelineno-22-54" name="__codelineno-22-54" href="#__codelineno-22-54"></a>│  Categories:                  │  │                                 │
+<a id="__codelineno-22-55" name="__codelineno-22-55" href="#__codelineno-22-55"></a>│    files, bash, git,          │  │  Each subagent is a full       │
+<a id="__codelineno-22-56" name="__codelineno-22-56" href="#__codelineno-22-56"></a>│    search, web, agent         │  │  Orchestrator with:            │
+<a id="__codelineno-22-57" name="__codelineno-22-57" href="#__codelineno-22-57"></a>│                               │  │    • own messages list         │
+<a id="__codelineno-22-58" name="__codelineno-22-58" href="#__codelineno-22-58"></a>│  dispatch_parallel():         │  │    • own TokenUsage            │
+<a id="__codelineno-22-59" name="__codelineno-22-59" href="#__codelineno-22-59"></a>│    asyncio.gather(*all_tools) │  │    • auto-approving gate       │
+<a id="__codelineno-22-60" name="__codelineno-22-60" href="#__codelineno-22-60"></a>│                               │  │    • _NullConsole              │
+<a id="__codelineno-22-61" name="__codelineno-22-61" href="#__codelineno-22-61"></a>│  PermissionGate:              │  │    • restricted tool set       │
+<a id="__codelineno-22-62" name="__codelineno-22-62" href="#__codelineno-22-62"></a>│    auto | ask_once |          │  │                                 │
+<a id="__codelineno-22-63" name="__codelineno-22-63" href="#__codelineno-22-63"></a>│    always_ask | deny          │  │  Costs roll up to parent usage │
+<a id="__codelineno-22-64" name="__codelineno-22-64" href="#__codelineno-22-64"></a>└───────────────────────────────┘  └────────────────────────────────┘
+<a id="__codelineno-22-65" name="__codelineno-22-65" href="#__codelineno-22-65"></a>                               │
+<a id="__codelineno-22-66" name="__codelineno-22-66" href="#__codelineno-22-66"></a>┌──────────────────────────────▼──────────────────────────────────────┐
+<a id="__codelineno-22-67" name="__codelineno-22-67" href="#__codelineno-22-67"></a>│                      MEMORY SYSTEM (Part 3)                          │
+<a id="__codelineno-22-68" name="__codelineno-22-68" href="#__codelineno-22-68"></a>│                                                                      │
+<a id="__codelineno-22-69" name="__codelineno-22-69" href="#__codelineno-22-69"></a>│  Layer 1 (always): AGENT.md + RepoMap (regex, mtime cache)         │
+<a id="__codelineno-22-70" name="__codelineno-22-70" href="#__codelineno-22-70"></a>│  Layer 2 (on resume): session summary + git diff since last session │
+<a id="__codelineno-22-71" name="__codelineno-22-71" href="#__codelineno-22-71"></a>│  Layer 3 (on demand): file contents, grep results                   │
+<a id="__codelineno-22-72" name="__codelineno-22-72" href="#__codelineno-22-72"></a>│  Layer 4 (rolling): conversation window, summarised at 70% usage   │
+<a id="__codelineno-22-73" name="__codelineno-22-73" href="#__codelineno-22-73"></a>│                                                                      │
+<a id="__codelineno-22-74" name="__codelineno-22-74" href="#__codelineno-22-74"></a>│  Rolling summariser: oldest 50% → ~200 token summary               │
+<a id="__codelineno-22-75" name="__codelineno-22-75" href="#__codelineno-22-75"></a>│  Full summariser (on exit/resume): structured JSON                  │
+<a id="__codelineno-22-76" name="__codelineno-22-76" href="#__codelineno-22-76"></a>│  Session files: .polycode/sessions/&lt;id&gt;.json                       │
+<a id="__codelineno-22-77" name="__codelineno-22-77" href="#__codelineno-22-77"></a>└──────────────────────────────┬──────────────────────────────────────┘
+<a id="__codelineno-22-78" name="__codelineno-22-78" href="#__codelineno-22-78"></a>                               │
+<a id="__codelineno-22-79" name="__codelineno-22-79" href="#__codelineno-22-79"></a>┌──────────────────────────────▼──────────────────────────────────────┐
+<a id="__codelineno-22-80" name="__codelineno-22-80" href="#__codelineno-22-80"></a>│                      LITELLM UNIFIED API                             │
+<a id="__codelineno-22-81" name="__codelineno-22-81" href="#__codelineno-22-81"></a>│                                                                      │
+<a id="__codelineno-22-82" name="__codelineno-22-82" href="#__codelineno-22-82"></a>│  One call to litellm.acompletion() works for:                       │
+<a id="__codelineno-22-83" name="__codelineno-22-83" href="#__codelineno-22-83"></a>│    Claude:    anthropic/claude-sonnet-4-6                           │
+<a id="__codelineno-22-84" name="__codelineno-22-84" href="#__codelineno-22-84"></a>│    OpenAI:    gpt-4o, gpt-4o-mini                                   │
+<a id="__codelineno-22-85" name="__codelineno-22-85" href="#__codelineno-22-85"></a>│    Google:    gemini/gemini-2.0-flash                               │
+<a id="__codelineno-22-86" name="__codelineno-22-86" href="#__codelineno-22-86"></a>│    DeepSeek:  deepseek/deepseek-r1                                  │
+<a id="__codelineno-22-87" name="__codelineno-22-87" href="#__codelineno-22-87"></a>│    Local:     ollama/qwen2.5-coder:7b                               │
+<a id="__codelineno-22-88" name="__codelineno-22-88" href="#__codelineno-22-88"></a>│                                                                      │
+<a id="__codelineno-22-89" name="__codelineno-22-89" href="#__codelineno-22-89"></a>│  All routing, fallback, and model switching happens above this line │
+<a id="__codelineno-22-90" name="__codelineno-22-90" href="#__codelineno-22-90"></a>└─────────────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<hr />
+<h2 id="phase-10-extending-polycode-the-5-minute-guide">Phase 10: Extending polycode — The 5-Minute Guide<a class="headerlink" href="#phase-10-extending-polycode-the-5-minute-guide" title="Permanent link">&para;</a></h2>
+<p>The architecture was designed so that extending polycode never requires understanding
+the whole system. Here are the three most common extension points.</p>
+<h3 id="adding-a-new-model-0-code-changes">Adding a New Model (0 code changes)<a class="headerlink" href="#adding-a-new-model-0-code-changes" title="Permanent link">&para;</a></h3>
+<p>Open <code>models.yaml</code> and add a block under <code>models:</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nt">models</span><span class="p">:</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nt">my-llama</span><span class="p">:</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ollama/llama3.2:3b</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ollama</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span><span class="nt">context_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">131072</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="nt">strengths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">quick_response</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">explanation</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span><span class="nt">cost_tier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">free</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">    </span><span class="nt">local</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p>That's it. The Router Agent reads this at startup. Add routing rules if you want
+this model to be preferred for certain task types:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nt">routing</span><span class="p">:</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="nt">rules</span><span class="p">:</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">match</span><span class="p">:</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">        </span><span class="nt">task_type</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">quick_response</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">explanation</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">        </span><span class="nt">local</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">      </span><span class="nt">prefer</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">my-llama</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">qwen-coder-7b</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>No Python changes required. No restarts.</p>
+<h3 id="adding-a-new-tool-10-lines">Adding a New Tool (10 lines)<a class="headerlink" href="#adding-a-new-tool-10-lines" title="Permanent link">&para;</a></h3>
+<p>Create (or open) any file in <code>src/polycode/tools/</code> and add:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kn">from</span> <span class="nn">polycode.tools.registry</span> <span class="kn">import</span> <span class="n">tool</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="nd">@tool</span><span class="p">(</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="n">permission</span><span class="o">=</span><span class="s2">&quot;ask_once&quot;</span><span class="p">,</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Run mypy type checking on a Python file and return the output.&quot;</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="p">)</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="k">def</span> <span class="nf">run_mypy</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>    <span class="kn">import</span> <span class="nn">subprocess</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>    <span class="n">result</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>        <span class="p">[</span><span class="s2">&quot;mypy&quot;</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="s2">&quot;--no-error-summary&quot;</span><span class="p">],</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>        <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>    <span class="p">)</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">stdout</span> <span class="o">+</span> <span class="n">result</span><span class="o">.</span><span class="n">stderr</span>
+</code></pre></div>
+<p>The decorator does everything:
+- Generates the JSON schema from the type hints (<code>path: str</code>)
+- Registers the tool in the global registry
+- Wires the <code>ask_once</code> permission gate</p>
+<p>The tool is available to all agents on the next startup. The Router Agent will include
+it in tool sets where appropriate.</p>
+<h3 id="adding-a-plugin-drop-a-file">Adding a Plugin (drop a file)<a class="headerlink" href="#adding-a-plugin-drop-a-file" title="Permanent link">&para;</a></h3>
+<p>Create <code>plugins/my_plugin.py</code> with the same <code>@tool</code> pattern. polycode auto-loads all
+<code>.py</code> files from <code>plugins/</code> at startup. No config changes. No imports to update.
+Useful for project-specific tools that shouldn't be in the core library.</p>
+<h3 id="adding-a-new-command-3-steps">Adding a New <code>/command</code> (3 steps)<a class="headerlink" href="#adding-a-new-command-3-steps" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Add a handler function in <code>src/polycode/cli/commands.py</code>:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">_cmd_mycommand</span><span class="p">(</span><span class="n">args</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">REPLState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">state</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[cyan]My command with args: </span><span class="si">{</span><span class="n">args</span><span class="si">}</span><span class="s2">[/cyan]&quot;</span><span class="p">)</span>
+</code></pre></div>
+<ol>
+<li>Register it in the <code>_HANDLERS</code> dict:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">_HANDLERS</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    <span class="o">...</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>    <span class="s2">&quot;mycommand&quot;</span><span class="p">:</span> <span class="n">_cmd_mycommand</span><span class="p">,</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Add it to <code>_COMMANDS</code> in <code>src/polycode/cli/completer.py</code> for tab completion:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">_COMMANDS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    <span class="o">...</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    <span class="p">(</span><span class="s2">&quot;/mycommand&quot;</span><span class="p">,</span> <span class="s2">&quot;Description shown in tab completion&quot;</span><span class="p">),</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">]</span>
+</code></pre></div>
+<hr />
+<h2 id="phase-11-the-road-ahead">Phase 11: The Road Ahead<a class="headerlink" href="#phase-11-the-road-ahead" title="Permanent link">&para;</a></h2>
+<p>polycode is currently at the end of Phase 6. Here is what the remaining phases
+will add — each one is a layer on top of what already exists.</p>
+<h3 id="phase-5-semantic-code-search-chromadb">Phase 5: Semantic Code Search (ChromaDB)<a class="headerlink" href="#phase-5-semantic-code-search-chromadb" title="Permanent link">&para;</a></h3>
+<p>Right now, <code>grep_files</code> and <code>search_symbol</code> do exact-text and regex matching. Semantic
+search will understand <em>meaning</em> — "find code that handles authentication" even if the
+words "auth" or "authentication" don't appear.</p>
+<p>Implementation: On startup, embed every function and class with a local embedding model
+(e.g. <code>nomic-embed-text</code>), store in ChromaDB. Add a <code>semantic_search(query)</code> tool that
+does vector cosine similarity lookup. No internet required.</p>
+<h3 id="phase-7-lsp-integration">Phase 7: LSP Integration<a class="headerlink" href="#phase-7-lsp-integration" title="Permanent link">&para;</a></h3>
+<p>Connect to any running language server (rust-analyzer, pylsp, typescript-language-server)
+via the LSP protocol. Adds tools like:
+- <code>get_diagnostics(file)</code> — live compiler errors, not just syntax
+- <code>go_to_definition(file, line, col)</code> — precise cross-file navigation
+- <code>find_references(symbol)</code> — every call site, not regex matches</p>
+<h3 id="phase-8-docker-sandbox">Phase 8: Docker Sandbox<a class="headerlink" href="#phase-8-docker-sandbox" title="Permanent link">&para;</a></h3>
+<p>Right now, <code>--sandbox</code> routes bash commands into a container, but there are no
+container lifecycle tools. Phase 8 adds <code>docker_run</code>, <code>docker_build</code>, <code>docker_ps</code>,
+and <code>db_execute</code> (connects to PostgreSQL, MySQL, SQLite inside containers or remote).
+The agent will be able to spin up a database, run migrations, and verify results —
+all without touching your local system.</p>
+<h3 id="phase-9-github-gitlab-integration">Phase 9: GitHub / GitLab Integration<a class="headerlink" href="#phase-9-github-gitlab-integration" title="Permanent link">&para;</a></h3>
+<p><code>gh_create_pr</code> — creates a pull request with AI-generated title, description, and
+change summary. <code>gh_post_review</code> — reviews an existing PR and posts inline comments.
+<code>gh_create_issue</code> — files a bug report from a stack trace. All gated behind
+<code>always_ask</code> permissions.</p>
+<h3 id="phase-10-plugin-system-mcp-client">Phase 10: Plugin System + MCP Client<a class="headerlink" href="#phase-10-plugin-system-mcp-client" title="Permanent link">&para;</a></h3>
+<p>Drop a <code>.py</code> file into <code>plugins/</code> — already works. Phase 10 adds the MCP client side:
+polycode as an MCP <em>client</em> that can connect to any MCP server (Figma, databases,
+GitHub Actions, etc.) and expose their tools to the agent automatically.</p>
+<hr />
+<h2 id="what-youve-built-the-complete-picture">What You've Built — The Complete Picture<a class="headerlink" href="#what-youve-built-the-complete-picture" title="Permanent link">&para;</a></h2>
+<p>Across five parts, you've traced every layer of a production-grade coding agent:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What You Learned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part 1</strong></td>
+<td>How a Python package bootstraps: entry point → settings → tool registry → permissions</td>
+</tr>
+<tr>
+<td><strong>Part 2</strong></td>
+<td>The intelligence layer: Router Agent classifies tasks, Orchestrator runs ReAct loops with streaming</td>
+</tr>
+<tr>
+<td><strong>Part 3</strong></td>
+<td>The memory layer: repo maps, session persistence, rolling summarisation, resume context</td>
+</tr>
+<tr>
+<td><strong>Part 4</strong></td>
+<td>The UI layer: Rich console, StreamRenderer, diff viewer, tab completion, REPL loop</td>
+</tr>
+<tr>
+<td><strong>Part 5</strong></td>
+<td>The parallelism layer: SubagentPool, fire-and-forget tasks, cost rollup, the complete architecture</td>
+</tr>
+</tbody>
+</table>
+<p>The architecture decisions that make polycode different from a simple chatbot wrapper:</p>
+<ol>
+<li><strong>LiteLLM as the model abstraction</strong> — swap any model without touching agent code</li>
+<li><strong>@tool decorator with JSON schema generation</strong> — tools are just Python functions</li>
+<li><strong>PermissionGate at the registry level</strong> — security is structural, not ad-hoc</li>
+<li><strong>Router Agent before every turn</strong> — intelligence about which model to use costs &lt;$0.001</li>
+<li><strong>asyncio.create_task for subagents</strong> — true parallelism within the event loop</li>
+<li><strong>Token rollup from subagents to parent</strong> — accurate cost tracking across all agents</li>
+<li><strong>_NullConsole + output_buffer</strong> — background agents don't pollute the terminal</li>
+<li><strong>Summarizer at 70% context</strong> — sessions never hit the limit wall silently</li>
+<li><strong>models.yaml as the single routing config</strong> — no code changes to add/route models</li>
+<li><strong>state_ref list trick</strong> — toolbar closure stays in sync with mutable session state</li>
+</ol>
+<p>Every one of these was a deliberate choice made to solve a real problem. You now
+understand not just <em>what</em> polycode does, but <em>why</em> it was built this way.</p>
+<hr />
+<p><em>This concludes the Head First polycode series.</em>
+<em>Parts 1–5 cover the complete codebase as implemented through Phase 6.</em>
+<em>Future chapters will cover Phases 7–10 as they are built.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

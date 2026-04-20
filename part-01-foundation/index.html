@@ -1,0 +1,3468 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A complete, head-first guide to building a model-agnostic coding agent from scratch.">
+      
+      
+        <meta name="author" content="Mustafa AbdulRazek">
+      
+      
+      
+        <link rel="prev" href="../part-00half-build-your-first-agent/">
+      
+      
+        <link rel="next" href="../part-02-brain/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 1: The Foundation - polycode — Build a Production AI Coding Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-1-the-foundation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-header__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            polycode — Build a Production AI Coding Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 1: The Foundation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-neg1-python-foundations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part -1: Python Foundations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00-agent-thinking/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0: How Agents Think
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0.5: Build Your First Agent
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 1: The Foundation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-02-brain/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 2: The Brain (Router + Orchestrator)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-03-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 3: Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-04-ui/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 4: The UI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-05-subagents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 5: Subagents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-06-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 6: Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-07-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 7: Prompt Engineering
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-08-testing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 8: Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-09-debugging/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 9: Debugging
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-10-security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 10: Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-11-cost/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 11: Cost Management
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-12-deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 12: Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-13-advanced-patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 13: Advanced Patterns
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-14-capstone/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 14: Capstone
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-15-vector-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 15: Vector Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-16-observability/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 16: Observability
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-17-evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 17: Evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-18-guardrails/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 18: Guardrails
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-19-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 19: Prompt Engineering (Advanced)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-20-long-context/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 20: Long Context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-21-distributed-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 21: Distributed Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-22-incident-response/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 22: Incident Response
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-23-fine-tuning/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 23: Fine-Tuning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-24-multimodal-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 24: Multimodal Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-25-security-redteaming/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 25: Security Red-Teaming
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-26-real-world-scenarios/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 26: Real-World Scenarios
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-nav__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    polycode — Build a Production AI Coding Agent
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-neg1-python-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part -1: Python Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00-agent-thinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0: How Agents Think
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0.5: Build Your First Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The Foundation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-brain-hands-and-conscience-for-your-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a Brain, Hands, and Conscience for Your Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-0-the-big-idea-read-this-first-seriously" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 0 — The Big Idea (Read this first, seriously)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 0 — The Big Idea (Read this first, seriously)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-problem-are-we-solving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What problem are we solving?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-1-python-packaging-how-the-project-is-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 1 — Python Packaging (How the project is installed)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 1 — Python Packaging (How the project is installed)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-what-is-a-python-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: What is a Python package?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: pyproject.toml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-2-the-configuration-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 2 — The Configuration System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 2 — The Configuration System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-not-just-use-environment-variables-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why not just use environment variables directly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodeconfigsettingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/config/settings.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-model-registry-modeldef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Model Registry: ModelDef
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-singleton-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Singleton Pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-3-the-tool-registry-the-hands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 3 — The Tool Registry (The Hands)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 3 — The Tool Registry (The Hands)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-how-does-an-ai-model-use-a-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: How does an AI model "use a tool"?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolsregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-4-the-permission-gate-the-conscience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 4 — The Permission Gate (The Conscience)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 4 — The Permission Gate (The Conscience)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-do-we-need-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why do we need permissions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-four-permission-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The four permission levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolspermissionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/permissions.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-5-the-file-tools-the-hands-in-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 5 — The File Tools (The Hands in Action)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 5 — The File Tools (The Hands in Action)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-not-just-let-the-model-run-open-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why not just let the model run open() directly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolsfilespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/files.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-6-putting-it-all-together-the-full-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 6 — Putting It All Together (The Full Data Flow)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-7-the-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 7 — The Entry Point
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 7 — The Entry Point">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodemainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/main.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-8-part-1-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 8 — Part 1 Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 8 — Part 1 Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-patterns-you-can-reuse-in-any-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The patterns you can reuse in any project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-next-part-2-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's Next — Part 2 Preview
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-02-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: The Brain (Router + Orchestrator)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-04-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-05-subagents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: Subagents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-06-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-07-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-08-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8: Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-09-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9: Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-10-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 10: Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-11-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 11: Cost Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-12-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 12: Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-13-advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-14-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 14: Capstone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-15-vector-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 15: Vector Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 16: Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-17-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 17: Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-18-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 18: Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-19-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 19: Prompt Engineering (Advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-20-long-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 20: Long Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-21-distributed-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 21: Distributed Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-22-incident-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 22: Incident Response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 23: Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-24-multimodal-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 24: Multimodal Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-25-security-redteaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 25: Security Red-Teaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-26-real-world-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 26: Real-World Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#building-a-brain-hands-and-conscience-for-your-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building a Brain, Hands, and Conscience for Your Agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-0-the-big-idea-read-this-first-seriously" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 0 — The Big Idea (Read this first, seriously)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 0 — The Big Idea (Read this first, seriously)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-problem-are-we-solving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What problem are we solving?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-1-python-packaging-how-the-project-is-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 1 — Python Packaging (How the project is installed)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 1 — Python Packaging (How the project is installed)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-what-is-a-python-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: What is a Python package?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: pyproject.toml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-2-the-configuration-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 2 — The Configuration System
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 2 — The Configuration System">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-not-just-use-environment-variables-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why not just use environment variables directly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodeconfigsettingspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/config/settings.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-model-registry-modeldef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Model Registry: ModelDef
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-singleton-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Singleton Pattern
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-3-the-tool-registry-the-hands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 3 — The Tool Registry (The Hands)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 3 — The Tool Registry (The Hands)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-how-does-an-ai-model-use-a-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: How does an AI model "use a tool"?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolsregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-turn-experiment-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your Turn — Experiment #3
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-4-the-permission-gate-the-conscience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 4 — The Permission Gate (The Conscience)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 4 — The Permission Gate (The Conscience)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-do-we-need-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why do we need permissions?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-four-permission-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The four permission levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolspermissionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/permissions.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#there-are-no-dumb-questions_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        There Are No Dumb Questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-5-the-file-tools-the-hands-in-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 5 — The File Tools (The Hands in Action)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 5 — The File Tools (The Hands in Action)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theory-why-not-just-let-the-model-run-open-directly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Theory: Why not just let the model run open() directly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodetoolsfilespy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/tools/files.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-6-putting-it-all-together-the-full-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 6 — Putting It All Together (The Full Data Flow)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-7-the-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 7 — The Entry Point
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 7 — The Entry Point">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-file-srcpolycodemainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file: src/polycode/main.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chapter-8-part-1-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chapter 8 — Part 1 Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Chapter 8 — Part 1 Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-patterns-you-can-reuse-in-any-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The patterns you can reuse in any project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-next-part-2-preview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What's Next — Part 2 Preview
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-1-the-foundation">Part 1 — The Foundation<a class="headerlink" href="#part-1-the-foundation" title="Permanent link">&para;</a></h1>
+<h2 id="building-a-brain-hands-and-conscience-for-your-agent">Building a Brain, Hands, and Conscience for Your Agent<a class="headerlink" href="#building-a-brain-hands-and-conscience-for-your-agent" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>Head First style guide to polycode — for absolute beginners</strong>
+Read this before touching any other file in the project.</p>
+</blockquote>
+<hr />
+<h2 id="chapter-0-the-big-idea-read-this-first-seriously">Chapter 0 — The Big Idea (Read this first, seriously)<a class="headerlink" href="#chapter-0-the-big-idea-read-this-first-seriously" title="Permanent link">&para;</a></h2>
+<h3 id="what-problem-are-we-solving">What problem are we solving?<a class="headerlink" href="#what-problem-are-we-solving" title="Permanent link">&para;</a></h3>
+<p>Imagine you are a surgeon. You are brilliant at surgery. But every time you need to
+check a patient's file, someone must hand it to you. Every time you need a tool,
+a nurse must place it in your hand. Every time you want to write a note, a secretary
+must sit next to you and type it.</p>
+<p>Now imagine an AI model (like Claude or GPT-4). It is brilliant at reasoning. But on
+its own it <strong>cannot</strong>:</p>
+<ul>
+<li>Read your files</li>
+<li>Run code</li>
+<li>Search the web</li>
+<li>Remember what happened last week</li>
+<li>Ask you "are you sure?" before deleting something</li>
+</ul>
+<p>A <strong>coding agent</strong> is the infrastructure around the model that gives it all of that.
+polycode is that infrastructure — done right.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>                 ┌─────────────────────────────────┐
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                 │    You type a message             │
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                 └──────────────┬──────────────────┘
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                │
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                 ┌──────────────▼──────────────────┐
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                 │   Router Agent                   │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>                 │   &quot;What kind of task is this?    │
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                 │    Which model is best for it?&quot;  │
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                 └──────────────┬──────────────────┘
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                                │
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                 ┌──────────────▼──────────────────┐
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                 │   Orchestrator Agent             │
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                 │   (the main brain)               │
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>                 │                                  │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                 │   THINK → USE TOOL → OBSERVE     │
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                 │   THINK → USE TOOL → OBSERVE     │
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                 │   THINK → &quot;I&#39;m done&quot;             │
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                 └──────────────┬──────────────────┘
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>                                │
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>              ┌─────────────────┼─────────────────┐
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>              │                 │                 │
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        ┌─────▼───┐      ┌──────▼──┐      ┌──────▼──┐
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>        │  Files  │      │   Git   │      │  Bash   │
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>        │  Tools  │      │  Tools  │      │  Tools  │
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>        └─────────┘      └─────────┘      └─────────┘
+</code></pre></div>
+<blockquote>
+<p><strong>Brain Power:</strong> Why does the router exist as a <em>separate</em> agent instead of just
+letting the main model decide what model to use?
+Answer: Because running a full powerful model (Claude Opus, $15/million tokens)
+just to figure out "this is a simple question, use Haiku" would be wasteful and
+slow. The router is a tiny, fast, cheap model that makes that decision in &lt;200ms.</p>
+</blockquote>
+<hr />
+<h2 id="chapter-1-python-packaging-how-the-project-is-installed">Chapter 1 — Python Packaging (How the project is installed)<a class="headerlink" href="#chapter-1-python-packaging-how-the-project-is-installed" title="Permanent link">&para;</a></h2>
+<h3 id="theory-what-is-a-python-package">Theory: What is a Python package?<a class="headerlink" href="#theory-what-is-a-python-package" title="Permanent link">&para;</a></h3>
+<p>Before we look at any agent code, we need to understand how Python finds and runs
+polycode. This is handled by <code>pyproject.toml</code>.</p>
+<p>Think of <code>pyproject.toml</code> as the <strong>passport</strong> of your project. It tells Python:
+- My name is <code>polycode</code>
+- My version is <code>0.1.0</code>
+- I need these libraries to work
+- When someone types <code>polycode</code> in a terminal, run this function</p>
+<h3 id="the-file-pyprojecttoml">The file: <code>pyproject.toml</code><a class="headerlink" href="#the-file-pyprojecttoml" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[build-system]</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;setuptools&gt;=42&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;wheel&quot;</span><span class="p">]</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;setuptools.build_meta&quot;</span>
+</code></pre></div>
+<p><strong>What this means:</strong>
+- <code>build-system</code> = "when someone runs <code>pip install</code>, use these tools to build me"
+- <code>setuptools</code> is the most common Python build tool
+- <code>build-backend = "setuptools.build_meta"</code> — this exact string matters.
+  (We once had <code>setuptools.backends.legacy:build</code> which broke on Python 3.12 — lesson learned.)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">[project]</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;polycode&quot;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;&gt;=3.11&quot;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="s2">&quot;litellm&gt;=1.40.0&quot;</span><span class="p">,</span><span class="w">     </span><span class="c1"># talks to ALL AI models (Claude, GPT, Ollama...)</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="s2">&quot;rich&gt;=13.7.0&quot;</span><span class="p">,</span><span class="w">         </span><span class="c1"># beautiful terminal output</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="s2">&quot;prompt-toolkit&gt;=3.0.43&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1"># the interactive prompt (tab completion, history)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="s2">&quot;pydantic&gt;=2.5.0&quot;</span><span class="p">,</span><span class="w">      </span><span class="c1"># data validation</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="s2">&quot;pydantic-settings&gt;=2.1.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1"># load settings from .env files</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="s2">&quot;pyyaml&gt;=6.0.1&quot;</span><span class="p">,</span><span class="w">        </span><span class="c1"># read models.yaml</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="s2">&quot;python-dotenv&gt;=1.0.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="c1"># read .env file</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="s2">&quot;httpx&gt;=0.26.0&quot;</span><span class="p">,</span><span class="w">        </span><span class="c1"># HTTP requests (web search, fetch URL)</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="s2">&quot;pygments&gt;=2.17.0&quot;</span><span class="p">,</span><span class="w">     </span><span class="c1"># syntax highlighting in the terminal</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="s2">&quot;gitpython&gt;=3.1.40&quot;</span><span class="p">,</span><span class="w">    </span><span class="c1"># git operations</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="s2">&quot;click&gt;=8.1.7&quot;</span><span class="p">,</span><span class="w">         </span><span class="c1"># command-line argument parsing</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="p">]</span>
+</code></pre></div>
+<p><strong>The most important dependency:</strong> <code>litellm</code></p>
+<p>LiteLLM is the secret weapon. Instead of writing:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Without LiteLLM — you&#39;d need different code for every provider:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">import</span> <span class="nn">anthropic</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">client</span><span class="o">.</span><span class="n">messages</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-3-opus&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kn">import</span> <span class="nn">openai</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">client</span> <span class="o">=</span> <span class="n">openai</span><span class="o">.</span><span class="n">OpenAI</span><span class="p">()</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">client</span><span class="o">.</span><span class="n">chat</span><span class="o">.</span><span class="n">completions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="kn">import</span> <span class="nn">ollama</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">ollama</span><span class="o">.</span><span class="n">chat</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;qwen2.5-coder&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">)</span>
+</code></pre></div></p>
+<p>With LiteLLM, one function works for ALL of them:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span> <span class="nn">litellm</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">litellm</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-opus-4-6&quot;</span><span class="p">,</span>          <span class="n">messages</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">])</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">litellm</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;gpt-4o&quot;</span><span class="p">,</span>                   <span class="n">messages</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">])</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">litellm</span><span class="o">.</span><span class="n">acompletion</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;ollama/qwen2.5-coder:7b&quot;</span><span class="p">,</span>  <span class="n">messages</span><span class="o">=</span><span class="p">[</span><span class="o">...</span><span class="p">])</span>
+</code></pre></div></p>
+<p>Same interface. Any model. That is why polycode is "model-agnostic."</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">[project.scripts]</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">polycode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;polycode.main:main&quot;</span>
+</code></pre></div>
+<p><strong>This line is magic.</strong> It tells pip: "create a file called <code>polycode.exe</code> (on
+Windows) that, when double-clicked or typed in a terminal, runs the <code>main</code> function
+inside <code>polycode/main.py</code>."</p>
+<p>This is why after <code>pip install -e .</code> you can type <code>polycode</code> from anywhere.</p>
+<h3 id="installation-modes">Installation modes<a class="headerlink" href="#installation-modes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Editable install — changes to your code take effect IMMEDIATELY</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># No reinstall needed after editing files</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Normal install — copies files, edits don&#39;t reflect until reinstall</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>pip<span class="w"> </span>install<span class="w"> </span>.
+</code></pre></div>
+<p>Always use <code>-e</code> during development. It's like putting a shortcut to your source code
+instead of copying it.</p>
+<hr />
+<h3 id="your-turn-experiment-1">Your Turn — Experiment #1<a class="headerlink" href="#your-turn-experiment-1" title="Permanent link">&para;</a></h3>
+<p>Open a terminal and try:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># See where polycode is installed</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>py<span class="w"> </span>-3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>show<span class="w"> </span>polycode
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># See the actual .exe file</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>ls<span class="w"> </span><span class="s2">&quot;C:\Users\&lt;YourName&gt;\AppData\Local\Programs\Python\Python312\Scripts&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>polycode
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># See the entry point in action</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>polycode<span class="w"> </span>--help
+</code></pre></div>
+<p><strong>Build another like this:</strong> Any Python project that needs a terminal command follows
+exactly this pattern. The key parts: <code>[project.scripts]</code>, <code>pip install -e .</code>.</p>
+<hr />
+<h2 id="chapter-2-the-configuration-system">Chapter 2 — The Configuration System<a class="headerlink" href="#chapter-2-the-configuration-system" title="Permanent link">&para;</a></h2>
+<h3 id="theory-why-not-just-use-environment-variables-directly">Theory: Why not just use environment variables directly?<a class="headerlink" href="#theory-why-not-just-use-environment-variables-directly" title="Permanent link">&para;</a></h3>
+<p>You could write:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span> <span class="nn">os</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">api_key</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+</code></pre></div></p>
+<p>But then:
+- No validation — what if it's empty?
+- No type conversion — everything is a string
+- No defaults
+- No documentation of what variables exist
+- No layering (env var overrides .env file overrides default)</p>
+<p><strong>pydantic-settings</strong> solves all of this at once.</p>
+<h3 id="the-file-srcpolycodeconfigsettingspy">The file: <code>src/polycode/config/settings.py</code><a class="headerlink" href="#the-file-srcpolycodeconfigsettingspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span> <span class="nn">pydantic_settings</span> <span class="kn">import</span> <span class="n">BaseSettings</span><span class="p">,</span> <span class="n">SettingsConfigDict</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span> <span class="nn">pydantic</span> <span class="kn">import</span> <span class="n">Field</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">class</span> <span class="nc">Settings</span><span class="p">(</span><span class="n">BaseSettings</span><span class="p">):</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">model_config</span> <span class="o">=</span> <span class="n">SettingsConfigDict</span><span class="p">(</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">env_file</span><span class="o">=</span><span class="s2">&quot;.env&quot;</span><span class="p">,</span>          <span class="c1"># read from .env file</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">env_prefix</span><span class="o">=</span><span class="s2">&quot;POLYCODE_&quot;</span><span class="p">,</span>   <span class="c1"># POLYCODE_LOCAL_MODE → local_mode</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="n">env_file_encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        <span class="n">extra</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span>           <span class="c1"># ignore unknown env vars</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="n">populate_by_name</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>    <span class="c1"># allow field name OR alias</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="c1"># API keys — note the alias: no POLYCODE_ prefix for standard names</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">anthropic_api_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    <span class="n">openai_api_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    <span class="n">ollama_api_base</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">default</span><span class="o">=</span><span class="s2">&quot;http://localhost:11434&quot;</span><span class="p">,</span> <span class="n">alias</span><span class="o">=</span><span class="s2">&quot;OLLAMA_API_BASE&quot;</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>    <span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="c1"># polycode-specific settings — these DO get the POLYCODE_ prefix</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="n">daily_budget</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>   <span class="c1"># reads POLYCODE_DAILY_BUDGET</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="n">local_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>      <span class="c1"># reads POLYCODE_LOCAL_MODE</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="n">sandbox_mode</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>    <span class="c1"># reads POLYCODE_SANDBOX_MODE</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>    <span class="n">default_model</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>       <span class="c1"># reads POLYCODE_DEFAULT_MODEL</span>
+</code></pre></div>
+<p><strong>How pydantic-settings reads values (priority order):</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>1. Actual environment variable (highest priority)
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>   $ export POLYCODE_LOCAL_MODE=true
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>         ↓ if not set...
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>2. .env file
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>   POLYCODE_LOCAL_MODE=false
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>         ↓ if not set...
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>3. Default value in code
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>   local_mode: bool = Field(default=False)   ← lowest priority
+</code></pre></div>
+<p>This means you can always override from the terminal without touching your .env file.</p>
+<h3 id="the-model-registry-modeldef">The Model Registry: <code>ModelDef</code><a class="headerlink" href="#the-model-registry-modeldef" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span> <span class="nc">ModelDef</span><span class="p">:</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;One entry in models.yaml — describes a single AI model.&quot;&quot;&quot;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>               <span class="c1"># &quot;qwen-coder-7b&quot;</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;model&quot;</span><span class="p">]</span>     <span class="c1"># &quot;ollama/qwen2.5-coder:7b&quot;  ← LiteLLM string</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">provider</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;provider&quot;</span><span class="p">,</span> <span class="s2">&quot;unknown&quot;</span><span class="p">)</span>   <span class="c1"># &quot;ollama&quot;</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">context_window</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;context_window&quot;</span><span class="p">,</span> <span class="mi">8192</span><span class="p">)</span>   <span class="c1"># max tokens</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">strengths</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;strengths&quot;</span><span class="p">,</span> <span class="p">[])</span>  <span class="c1"># [&quot;code_generation&quot;, &quot;local&quot;]</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">cost_tier</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;cost_tier&quot;</span><span class="p">,</span> <span class="s2">&quot;medium&quot;</span><span class="p">)</span>  <span class="c1"># &quot;free&quot;, &quot;low&quot;, &quot;high&quot;</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">local</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;local&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>   <span class="c1"># True = runs on your machine</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">is_default</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</code></pre></div>
+<p>And the corresponding entry in <code>models.yaml</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">qwen-coder-7b</span><span class="p">:</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ollama/qwen2.5-coder:7b</span><span class="w">   </span><span class="c1"># ← this is the LiteLLM model string</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="nt">provider</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ollama</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="nt">context_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32768</span><span class="w">             </span><span class="c1"># 32K tokens ≈ ~24,000 words</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">  </span><span class="nt">strengths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">code_generation</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">refactoring</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">local</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">  </span><span class="nt">cost_tier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">free</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="nt">local</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</code></pre></div>
+<p><strong>The key insight:</strong> <code>models.yaml</code> is a configuration file, not code. To add a new
+AI model, you edit the YAML — no Python changes needed at all.</p>
+<h3 id="the-singleton-pattern">The Singleton Pattern<a class="headerlink" href="#the-singleton-pattern" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">_settings</span><span class="p">:</span> <span class="n">Settings</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># module-level variable, starts as None</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">def</span> <span class="nf">get_settings</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Settings</span><span class="p">:</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="k">global</span> <span class="n">_settings</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="k">if</span> <span class="n">_settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>                  <span class="c1"># first call: create it</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>        <span class="n">_settings</span> <span class="o">=</span> <span class="n">Settings</span><span class="p">()</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>        <span class="n">_settings</span><span class="o">.</span><span class="n">load_models_yaml</span><span class="p">()</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>        <span class="n">_settings</span><span class="o">.</span><span class="n">export_env_vars</span><span class="p">()</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">return</span> <span class="n">_settings</span>                       <span class="c1"># all subsequent calls: return cached</span>
+</code></pre></div>
+<p><strong>Why a singleton?</strong> Settings are expensive to load (reads files, validates data).
+We only want to do it once. Every part of the codebase calls <code>get_settings()</code> and
+gets the same object back.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>First call:           Second call:          Hundredth call:
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>get_settings()        get_settings()        get_settings()
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>      ↓                     ↓                     ↓
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>   _settings is None     _settings exists      _settings exists
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>   → create it           → return it           → return it
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>   → load yaml
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>   → return it
+</code></pre></div>
+<hr />
+<h3 id="there-are-no-dumb-questions">There Are No Dumb Questions<a class="headerlink" href="#there-are-no-dumb-questions" title="Permanent link">&para;</a></h3>
+<p><strong>Q: What is <code>export_env_vars()</code> doing?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">def</span> <span class="nf">export_env_vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="kn">import</span> <span class="nn">os</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">mapping</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>        <span class="s2">&quot;ANTHROPIC_API_KEY&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">anthropic_api_key</span><span class="p">,</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        <span class="s2">&quot;OPENAI_API_KEY&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">openai_api_key</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="s2">&quot;OLLAMA_API_BASE&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ollama_api_base</span><span class="p">,</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="c1"># ...</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="p">}</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">mapping</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>        <span class="k">if</span> <span class="n">val</span><span class="p">:</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>            <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+</code></pre></div>
+<p>LiteLLM reads API keys from environment variables. But we load them from <code>.env</code>
+into pydantic. This function copies them back to <code>os.environ</code> so LiteLLM can
+find them. It's a bridge between two systems.</p>
+<p><strong>Q: Why not just call <code>load_dotenv()</code> directly and let LiteLLM read the env?</strong></p>
+<p>We could. But using pydantic-settings gives us type validation, default values,
+and a typed Python object to pass around — much cleaner than raw <code>os.environ.get()</code>.</p>
+<hr />
+<h3 id="your-turn-experiment-2">Your Turn — Experiment #2<a class="headerlink" href="#your-turn-experiment-2" title="Permanent link">&para;</a></h3>
+<p>Create a tiny test script to see how settings load:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># test_settings.py  (in the project root)</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kn">import</span> <span class="nn">sys</span><span class="o">,</span> <span class="nn">os</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;src&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="kn">from</span> <span class="nn">polycode.config.settings</span> <span class="kn">import</span> <span class="n">get_settings</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="n">s</span> <span class="o">=</span> <span class="n">get_settings</span><span class="p">()</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Models loaded:&quot;</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">models</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Local mode:&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">local_mode</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Default model:&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">default_model_def</span><span class="p">()</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">default_model_def</span><span class="p">()</span> <span class="k">else</span> <span class="s2">&quot;none&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Ollama base:&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">ollama_api_base</span><span class="p">)</span>
+</code></pre></div>
+<p>Run it:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>py<span class="w"> </span>-3<span class="w"> </span>test_settings.py
+</code></pre></div></p>
+<p><strong>Build another like this:</strong> Copy this exact pattern for any Python project with
+config: <code>BaseSettings</code> class + <code>.env</code> file + <code>get_settings()</code> singleton.
+Works in web apps, CLI tools, data pipelines — anywhere.</p>
+<hr />
+<h2 id="chapter-3-the-tool-registry-the-hands">Chapter 3 — The Tool Registry (The Hands)<a class="headerlink" href="#chapter-3-the-tool-registry-the-hands" title="Permanent link">&para;</a></h2>
+<h3 id="theory-how-does-an-ai-model-use-a-tool">Theory: How does an AI model "use a tool"?<a class="headerlink" href="#theory-how-does-an-ai-model-use-a-tool" title="Permanent link">&para;</a></h3>
+<p>When you send a message to an AI model, you can also send a list of <em>available
+tools</em> — each described in JSON. The model doesn't execute the tool itself.
+It just says "I want to call this tool with these arguments." Your code then
+actually runs the function.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>YOU:      &quot;Read the file src/main.py&quot;          ← user message
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>MODEL:    I need to read a file. I&#39;ll call     ← model&#39;s reasoning (hidden)
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>          read_file(path=&quot;src/main.py&quot;)         ← model&#39;s tool call request
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>YOUR CODE: &quot;OK, I see you want read_file.&quot;      ← orchestrator sees tool call
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>           → actually opens the file            ← tool runs
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>           → sends content back to model        ← tool result
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>MODEL:    The file contains: [shows content]    ← model continues
+</code></pre></div>
+<p>The JSON schema that describes a tool to the model looks like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">{</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;read_file&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">  </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Read the full contents of a file.&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">  </span><span class="nt">&quot;parameters&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">    </span><span class="nt">&quot;properties&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">      </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">        </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Absolute or relative path to the file.&quot;</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">    </span><span class="nt">&quot;required&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">]</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="p">}</span>
+</code></pre></div>
+<p>Writing this JSON by hand for every function would be tedious and error-prone.
+That is why we have the Tool Registry.</p>
+<h3 id="the-file-srcpolycodetoolsregistrypy">The file: <code>src/polycode/tools/registry.py</code><a class="headerlink" href="#the-file-srcpolycodetoolsregistrypy" title="Permanent link">&para;</a></h3>
+<p>The registry uses a <strong>decorator</strong> to automatically generate the JSON schema from
+your Python function's type hints.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span> <span class="nn">polycode.tools.registry</span> <span class="kn">import</span> <span class="n">tool</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Read a file&#39;s contents.&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="k">def</span> <span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>        <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</code></pre></div>
+<p><strong>What <code>@tool</code> does:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>1. Reads the function&#39;s type hints:  path: str  → &quot;type&quot;: &quot;string&quot;
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>2. Reads the description parameter   → &quot;description&quot;: &quot;Read a file&#39;s contents.&quot;
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>3. Builds the JSON schema automatically
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>4. Adds the function to a global registry dictionary
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>5. Wraps the function (it still works exactly as before)
+</code></pre></div>
+<p><strong>The decorator in detail:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c1"># From src/polycode/tools/registry.py</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="n">_registry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">ToolDef</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>    <span class="c1"># global: name → ToolDef</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">class</span> <span class="nc">ToolDef</span><span class="p">:</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>    <span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span>               <span class="c1"># the actual Python function</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>    <span class="n">schema</span><span class="p">:</span> <span class="nb">dict</span>               <span class="c1"># the JSON schema sent to the model</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>    <span class="n">permission_level</span><span class="p">:</span> <span class="nb">str</span>      <span class="c1"># &quot;auto&quot; | &quot;ask_once&quot; | &quot;always_ask&quot; | &quot;deny&quot;</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>    <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="k">def</span> <span class="nf">tool</span><span class="p">(</span><span class="n">permission</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;ask_once&quot;</span><span class="p">,</span> <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">tags</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]):</span>
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;The @tool decorator factory.&quot;&quot;&quot;</span>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">:</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>        <span class="n">schema</span> <span class="o">=</span> <span class="n">_build_schema</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span>   <span class="c1"># inspect → JSON</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a>        <span class="n">td</span> <span class="o">=</span> <span class="n">ToolDef</span><span class="p">(</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a>            <span class="n">name</span><span class="o">=</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a>            <span class="n">fn</span><span class="o">=</span><span class="n">fn</span><span class="p">,</span>
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>            <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">,</span>
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a>            <span class="n">permission_level</span><span class="o">=</span><span class="n">permission</span><span class="p">,</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>            <span class="n">description</span><span class="o">=</span><span class="n">description</span><span class="p">,</span>
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a>            <span class="n">tags</span><span class="o">=</span><span class="n">tags</span><span class="p">,</span>
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a>        <span class="p">)</span>
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>        <span class="n">_registry</span><span class="p">[</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="p">]</span> <span class="o">=</span> <span class="n">td</span>   <span class="c1"># register globally</span>
+<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a>        <span class="k">return</span> <span class="n">fn</span>                      <span class="c1"># return unchanged function</span>
+<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a>
+<a id="__codelineno-22-30" name="__codelineno-22-30" href="#__codelineno-22-30"></a>    <span class="k">return</span> <span class="n">decorator</span>
+</code></pre></div>
+<p><strong>How <code>_build_schema</code> works:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">import</span> <span class="nn">inspect</span><span class="o">,</span> <span class="nn">typing</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="k">def</span> <span class="nf">_build_schema</span><span class="p">(</span><span class="n">fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">description</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="n">hints</span> <span class="o">=</span> <span class="n">typing</span><span class="o">.</span><span class="n">get_type_hints</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>   <span class="c1"># {&quot;path&quot;: str, &quot;return&quot;: str}</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>    <span class="n">sig</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>          <span class="c1"># full signature with defaults</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>    <span class="n">properties</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>    <span class="n">required</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>    <span class="k">for</span> <span class="n">param_name</span><span class="p">,</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">sig</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>        <span class="k">if</span> <span class="n">param_name</span> <span class="o">==</span> <span class="s2">&quot;return&quot;</span><span class="p">:</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>            <span class="k">continue</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>        <span class="n">py_type</span> <span class="o">=</span> <span class="n">hints</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">param_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>        <span class="n">json_type</span> <span class="o">=</span> <span class="n">_py_to_json_type</span><span class="p">(</span><span class="n">py_type</span><span class="p">)</span>   <span class="c1"># str→&quot;string&quot;, int→&quot;integer&quot;, etc.</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a>        <span class="n">properties</span><span class="p">[</span><span class="n">param_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="n">json_type</span><span class="p">}</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a>        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>   <span class="c1"># no default = required</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a>            <span class="n">required</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">param_name</span><span class="p">)</span>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a>
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a>    <span class="k">return</span> <span class="p">{</span>
+<a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a>        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span>
+<a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a>        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="n">description</span><span class="p">,</span>
+<a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a>        <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a>            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-26" name="__codelineno-23-26" href="#__codelineno-23-26"></a>            <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="n">properties</span><span class="p">,</span>
+<a id="__codelineno-23-27" name="__codelineno-23-27" href="#__codelineno-23-27"></a>            <span class="s2">&quot;required&quot;</span><span class="p">:</span> <span class="n">required</span><span class="p">,</span>
+<a id="__codelineno-23-28" name="__codelineno-23-28" href="#__codelineno-23-28"></a>        <span class="p">}</span>
+<a id="__codelineno-23-29" name="__codelineno-23-29" href="#__codelineno-23-29"></a>    <span class="p">}</span>
+</code></pre></div>
+<p><strong>The parallel dispatch — why it matters:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="c1"># From orchestrator: the model asks for TWO tools at once</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">tool_calls</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;read_file&quot;</span><span class="p">,</span>   <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;src/auth.py&quot;</span><span class="p">}},</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span>  <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;pattern&quot;</span><span class="p">:</span> <span class="s2">&quot;def login&quot;</span><span class="p">}},</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="p">]</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="c1"># WITHOUT parallel dispatch (slow):</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="n">result1</span> <span class="o">=</span> <span class="k">await</span> <span class="n">read_file</span><span class="p">(</span><span class="s2">&quot;src/auth.py&quot;</span><span class="p">)</span>    <span class="c1"># wait 50ms</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="n">result2</span> <span class="o">=</span> <span class="k">await</span> <span class="n">grep_files</span><span class="p">(</span><span class="s2">&quot;def login&quot;</span><span class="p">)</span>     <span class="c1"># wait 30ms</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="c1"># Total: 80ms</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="c1"># WITH parallel dispatch (fast):</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="n">results</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>    <span class="n">dispatch</span><span class="p">(</span><span class="s2">&quot;read_file&quot;</span><span class="p">,</span>  <span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;src/auth.py&quot;</span><span class="p">}),</span>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>    <span class="n">dispatch</span><span class="p">(</span><span class="s2">&quot;grep_files&quot;</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;pattern&quot;</span><span class="p">:</span> <span class="s2">&quot;def login&quot;</span><span class="p">}),</span>
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="p">)</span>
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="c1"># Total: 50ms  (the longer one — they run at the same time)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">dispatch_parallel</span><span class="p">(</span><span class="n">calls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Run all tool calls concurrently. Return results in same order.&quot;&quot;&quot;</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="n">dispatch</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;args&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">calls</span><span class="p">]</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    <span class="k">return</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="o">*</span><span class="n">tasks</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="there-are-no-dumb-questions_1">There Are No Dumb Questions<a class="headerlink" href="#there-are-no-dumb-questions_1" title="Permanent link">&para;</a></h3>
+<p><strong>Q: Why is <code>_registry</code> a module-level dictionary?</strong></p>
+<p>Because it needs to be accessible from anywhere in the codebase without passing
+it around. When <code>orchestrator.py</code> needs the list of tools, it calls
+<code>get_registry()</code>. When <code>files.py</code> registers <code>read_file</code>, it writes to the same
+dictionary. This "global but controlled" pattern is called a <strong>module singleton</strong>.</p>
+<p><strong>Q: Why separate <code>dispatch</code> from the actual function?</strong></p>
+<p>Because dispatch does three things the raw function doesn't:
+1. Looks up the function by name (string → callable)
+2. Checks permissions (calls <code>PermissionGate.check()</code>)
+3. Runs sync functions in a thread pool so they don't block the async event loop</p>
+<hr />
+<h3 id="your-turn-experiment-3">Your Turn — Experiment #3<a class="headerlink" href="#your-turn-experiment-3" title="Permanent link">&para;</a></h3>
+<p>Write your own tool from scratch:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c1"># my_tools.py (anywhere in the project)</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="kn">from</span> <span class="nn">polycode.tools.registry</span> <span class="kn">import</span> <span class="n">tool</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="nd">@tool</span><span class="p">(</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>    <span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Count the number of lines in a file.&quot;</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="p">)</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="k">def</span> <span class="nf">count_lines</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns the line count of a file as a string.&quot;&quot;&quot;</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a>        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a>            <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">f</span><span class="p">)</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> lines&quot;</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a>    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Error: file not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a>
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="c1"># Test it directly (no agent needed):</span>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="n">result</span> <span class="o">=</span> <span class="n">count_lines</span><span class="p">(</span><span class="s2">&quot;src/polycode/main.py&quot;</span><span class="p">)</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre></div>
+<p>Then check it was registered:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kn">from</span> <span class="nn">polycode.tools.registry</span> <span class="kn">import</span> <span class="n">get_registry</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">reg</span> <span class="o">=</span> <span class="n">get_registry</span><span class="p">()</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;count_lines&quot;</span> <span class="ow">in</span> <span class="n">reg</span><span class="p">)</span>           <span class="c1"># True</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">reg</span><span class="p">[</span><span class="s2">&quot;count_lines&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">schema</span><span class="p">)</span>      <span class="c1"># the JSON schema</span>
+</code></pre></div></p>
+<p><strong>Build another like this:</strong> The <code>@tool</code> decorator pattern is the same pattern
+used by FastAPI for web routes (<code>@app.get("/path")</code>), by Click for CLI commands
+(<code>@cli.command()</code>), and by many test frameworks. Decorators that register things
+into a global dictionary are everywhere in Python.</p>
+<hr />
+<h2 id="chapter-4-the-permission-gate-the-conscience">Chapter 4 — The Permission Gate (The Conscience)<a class="headerlink" href="#chapter-4-the-permission-gate-the-conscience" title="Permanent link">&para;</a></h2>
+<h3 id="theory-why-do-we-need-permissions">Theory: Why do we need permissions?<a class="headerlink" href="#theory-why-do-we-need-permissions" title="Permanent link">&para;</a></h3>
+<p>An AI model can make mistakes. It might try to delete a file it shouldn't, run a
+dangerous bash command, or commit half-finished code. The Permission Gate is the
+safety layer that sits between the model's request and the actual execution.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>MODEL SAYS:              &quot;call delete_file(path=&#39;important_data.csv&#39;)&quot;
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>                                          ↓
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>PERMISSION GATE:         &quot;delete_file has level=always_ask&quot;
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>                         → shows preview to user
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>                         → asks: &quot;Allow? [y/n]&quot;
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>                                          ↓
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>USER SAYS:               &quot;n&quot;
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>                                          ↓
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>RESULT:                  Tool blocked. Model told: &quot;User denied this action.&quot;
+</code></pre></div>
+<h3 id="the-four-permission-levels">The four permission levels<a class="headerlink" href="#the-four-permission-levels" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>auto         → Execute silently. Used for safe read-only tools.
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>              Example: read_file, grep_files, git_status
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>ask_once     → Ask the first time. If user says yes, remember it for this
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>              session. Second call: auto-approve. Example: write_file, run_bash
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>always_ask   → Ask EVERY time, no memory. For scary actions.
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>              Example: delete_file, git_commit, git_push
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a>deny         → Never execute. Blocked entirely. Example: rm -rf, format_disk
+</code></pre></div>
+<h3 id="the-file-srcpolycodetoolspermissionspy">The file: <code>src/polycode/tools/permissions.py</code><a class="headerlink" href="#the-file-srcpolycodetoolspermissionspy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nd">@dataclass</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">class</span> <span class="nc">PermissionGate</span><span class="p">:</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>    <span class="n">permissions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>        <span class="c1"># {&quot;read_file&quot;: &quot;auto&quot;, &quot;delete_file&quot;: &quot;always_ask&quot;}</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>    <span class="n">path_rules</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span>   <span class="c1"># path-based overrides</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>    <span class="n">console</span><span class="p">:</span> <span class="n">Console</span>                   <span class="c1"># Rich console for displaying prompts</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>    <span class="n">_session_grants</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span>   <span class="c1"># cache: tool → True/False (ask_once memory)</span>
+</code></pre></div>
+<p><strong>The <code>check()</code> method — the core logic:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">async</span> <span class="k">def</span> <span class="nf">check</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">td</span><span class="p">:</span> <span class="n">ToolDef</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    <span class="n">level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_level</span><span class="p">(</span><span class="n">td</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">&quot;deny&quot;</span><span class="p">:</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✗ </span><span class="si">{</span><span class="n">td</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is blocked by policy.&quot;</span><span class="p">)</span>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>        <span class="k">return</span> <span class="kc">False</span>          <span class="c1"># ← don&#39;t run</span>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">&quot;auto&quot;</span><span class="p">:</span>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>        <span class="k">return</span> <span class="kc">True</span>           <span class="c1"># ← run immediately, no prompt</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a>    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">&quot;ask_once&quot;</span> <span class="ow">and</span> <span class="n">td</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_grants</span><span class="p">:</span>
+<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_session_grants</span><span class="p">[</span><span class="n">td</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>   <span class="c1"># ← use cached answer</span>
+<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a>
+<a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a>    <span class="c1"># Need to ask the user</span>
+<a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a>    <span class="n">approved</span> <span class="o">=</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prompt</span><span class="p">(</span><span class="n">td</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+<a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a>
+<a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a>    <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">&quot;ask_once&quot;</span><span class="p">:</span>
+<a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_session_grants</span><span class="p">[</span><span class="n">td</span><span class="o">.</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">approved</span>   <span class="c1"># ← remember for session</span>
+<a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a>
+<a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a>    <span class="k">return</span> <span class="n">approved</span>
+</code></pre></div>
+<p><strong>The path-based rules</strong> — more fine-grained control:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c1"># In project settings.yaml — protect production config</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="nt">permission_path_rules</span><span class="p">:</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;config/production/*&quot;</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="w">    </span><span class="nt">edit_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always_ask</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="nt">delete_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deny</span>
+<a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;tests/*&quot;</span>
+<a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="nt">run_bash</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span><span class="w">      </span><span class="c1"># tests directory: auto-approve running tests</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">def</span> <span class="nf">_resolve_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>    <span class="c1"># Extract path from tool arguments (whatever it&#39;s called)</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>    <span class="n">path_arg</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;path&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;file&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;cwd&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>
+<a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>    <span class="k">if</span> <span class="n">path_arg</span><span class="p">:</span>
+<a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>        <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">path_rules</span><span class="p">:</span>
+<a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>            <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">path_arg</span><span class="p">))</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;path&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)):</span>
+<a id="__codelineno-33-8" name="__codelineno-33-8" href="#__codelineno-33-8"></a>                <span class="k">if</span> <span class="n">tool_name</span> <span class="ow">in</span> <span class="n">rule</span><span class="p">:</span>
+<a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a>                    <span class="k">return</span> <span class="n">rule</span><span class="p">[</span><span class="n">tool_name</span><span class="p">]</span>   <span class="c1"># path rule wins</span>
+<a id="__codelineno-33-10" name="__codelineno-33-10" href="#__codelineno-33-10"></a>
+<a id="__codelineno-33-11" name="__codelineno-33-11" href="#__codelineno-33-11"></a>    <span class="c1"># Fall back to tool-level default</span>
+<a id="__codelineno-33-12" name="__codelineno-33-12" href="#__codelineno-33-12"></a>    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">permissions</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tool_name</span><span class="p">,</span> <span class="s2">&quot;ask_once&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p><strong>The diff preview — user experience detail:</strong></p>
+<p>When the model wants to edit a file, instead of showing the raw JSON arguments
+(confusing), we show a colored diff:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">def</span> <span class="nf">_show_preview</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">td</span><span class="p">:</span> <span class="n">ToolDef</span><span class="p">,</span> <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>    <span class="k">if</span> <span class="n">td</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;edit_file&quot;</span><span class="p">:</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>        <span class="c1"># Show:  old content (red) → new content (green)</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a>        <span class="n">render_edit_diff</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">],</span> <span class="n">args</span><span class="p">[</span><span class="s2">&quot;old_str&quot;</span><span class="p">],</span> <span class="n">args</span><span class="p">[</span><span class="s2">&quot;new_str&quot;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="p">)</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a>        <span class="k">return</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a>    <span class="k">if</span> <span class="n">td</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;apply_patch&quot;</span><span class="p">:</span>
+<a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a>        <span class="n">render_patch_diff</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">],</span> <span class="n">args</span><span class="p">[</span><span class="s2">&quot;unified_diff&quot;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="p">)</span>
+<a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a>        <span class="k">return</span>
+<a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a>
+<a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a>    <span class="c1"># Generic: show JSON args in a panel</span>
+<a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a>    <span class="n">args_text</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">console</span><span class="o">.</span><span class="n">print</span><span class="p">(</span><span class="n">Panel</span><span class="p">(</span><span class="n">Syntax</span><span class="p">(</span><span class="n">args_text</span><span class="p">,</span> <span class="s2">&quot;json&quot;</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="n">td</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+</code></pre></div>
+<hr />
+<h3 id="there-are-no-dumb-questions_2">There Are No Dumb Questions<a class="headerlink" href="#there-are-no-dumb-questions_2" title="Permanent link">&para;</a></h3>
+<p><strong>Q: Why is <code>_session_grants</code> not saved to disk?</strong></p>
+<p>It's intentional. When you start a new polycode session, the permission gate starts
+fresh. <code>ask_once</code> means "once per session" — not "once forever". If it were saved
+to disk, a rogue model could exploit previously granted permissions.</p>
+<p><strong>Q: What if the user's terminal doesn't support async input?</strong></p>
+<p>The prompt uses <code>asyncio.to_thread(input, "")</code> — it runs the blocking <code>input()</code>
+call in a thread pool so it doesn't freeze the async event loop.</p>
+<hr />
+<h2 id="chapter-5-the-file-tools-the-hands-in-action">Chapter 5 — The File Tools (The Hands in Action)<a class="headerlink" href="#chapter-5-the-file-tools-the-hands-in-action" title="Permanent link">&para;</a></h2>
+<h3 id="theory-why-not-just-let-the-model-run-open-directly">Theory: Why not just let the model run <code>open()</code> directly?<a class="headerlink" href="#theory-why-not-just-let-the-model-run-open-directly" title="Permanent link">&para;</a></h3>
+<p>Because:
+1. The model doesn't execute Python. It calls tools.
+2. We need undo/redo — if the model edits a file wrong, you can revert.
+3. We need audit logging — every change is tracked.
+4. Surgical edits (old_str → new_str) are more token-efficient than full rewrites.</p>
+<h3 id="the-file-srcpolycodetoolsfilespy">The file: <code>src/polycode/tools/files.py</code><a class="headerlink" href="#the-file-srcpolycodetoolsfilespy" title="Permanent link">&para;</a></h3>
+<p><strong>The undo stack:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1"># Module-level — one stack for the whole session</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="n">_undo_stack</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="c1">#                    ^path    ^original content before edit</span>
+</code></pre></div>
+<p><strong><code>edit_file</code> — the most important tool:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;ask_once&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">)</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="k">def</span> <span class="nf">edit_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">old_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">new_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="sd">    Replace EXACTLY old_str with new_str in the file.</span>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="sd">    Fails if old_str appears 0 or 2+ times (ambiguous).</span>
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a><span class="sd">    &quot;&quot;&quot;</span>
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>    <span class="n">p</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>    <span class="n">original</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a>    <span class="n">count</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">old_str</span><span class="p">)</span>
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Error: old_str not found in </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a>    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Error: old_str appears </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> times — make it unique&quot;</span>
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a>    <span class="c1"># Save original to undo stack BEFORE modifying</span>
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a>    <span class="n">_undo_stack</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">original</span><span class="p">))</span>
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a>    <span class="c1"># Do the replacement</span>
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a>    <span class="n">new_content</span> <span class="o">=</span> <span class="n">original</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">old_str</span><span class="p">,</span> <span class="n">new_str</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a>    <span class="n">p</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">new_content</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a>
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a>    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Edited </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">new_content</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">original</span><span class="p">)</span><span class="si">:</span><span class="s2">+d</span><span class="si">}</span><span class="s2"> chars&quot;</span>
+</code></pre></div>
+<p><strong>Why <code>edit_file</code> instead of <code>write_file</code> for changes?</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>write_file(path, full_content)
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>  → model must repeat the ENTIRE file in new_content
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>  → a 500-line file costs 500 lines of tokens every edit
+<a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>  → expensive and slow
+<a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a>edit_file(path, old_str, new_str)
+<a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>  → model only sends the changed section
+<a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>  → a 3-line change costs 3 lines of tokens
+<a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a>  → 100x more efficient
+</code></pre></div>
+<p><strong><code>undo_last</code>:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">def</span> <span class="nf">undo_last</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">_undo_stack</span><span class="p">:</span>
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>            <span class="k">break</span>
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>        <span class="n">path</span><span class="p">,</span> <span class="n">original</span> <span class="o">=</span> <span class="n">_undo_stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>      <span class="c1"># take from top of stack</span>
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a>        <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">original</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>  <span class="c1"># restore</span>
+<a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>        <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Reverted: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>    <span class="k">return</span> <span class="n">results</span>
+</code></pre></div>
+<p>This is a <strong>stack</strong> data structure — Last In, First Out. The most recent edit
+is undone first. Same pattern as Ctrl+Z in any text editor.</p>
+<p><strong><code>file_tree</code> — giving the model a map:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Show a directory tree.&quot;</span><span class="p">)</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="k">def</span> <span class="nf">file_tree</span><span class="p">(</span><span class="n">directory</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Returns a tree like the `tree` command.&quot;&quot;&quot;</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">directory</span><span class="p">):</span>
+<a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a>        <span class="c1"># Skip hidden/cache directories</span>
+<a id="__codelineno-39-7" name="__codelineno-39-7" href="#__codelineno-39-7"></a>        <span class="n">dirs</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dirs</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">d</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">&quot;.&quot;</span><span class="p">,</span><span class="s2">&quot;__&quot;</span><span class="p">))]</span>
+<a id="__codelineno-39-8" name="__codelineno-39-8" href="#__codelineno-39-8"></a>
+<a id="__codelineno-39-9" name="__codelineno-39-9" href="#__codelineno-39-9"></a>        <span class="n">depth</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">directory</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">sep</span><span class="p">)</span>
+<a id="__codelineno-39-10" name="__codelineno-39-10" href="#__codelineno-39-10"></a>        <span class="k">if</span> <span class="n">depth</span> <span class="o">&gt;=</span> <span class="n">max_depth</span><span class="p">:</span>
+<a id="__codelineno-39-11" name="__codelineno-39-11" href="#__codelineno-39-11"></a>            <span class="k">continue</span>
+<a id="__codelineno-39-12" name="__codelineno-39-12" href="#__codelineno-39-12"></a>
+<a id="__codelineno-39-13" name="__codelineno-39-13" href="#__codelineno-39-13"></a>        <span class="n">indent</span> <span class="o">=</span> <span class="s2">&quot;  &quot;</span> <span class="o">*</span> <span class="n">depth</span>
+<a id="__codelineno-39-14" name="__codelineno-39-14" href="#__codelineno-39-14"></a>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">indent</span><span class="si">}{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="si">}</span><span class="s2">/&quot;</span><span class="p">)</span>
+<a id="__codelineno-39-15" name="__codelineno-39-15" href="#__codelineno-39-15"></a>        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+<a id="__codelineno-39-16" name="__codelineno-39-16" href="#__codelineno-39-16"></a>            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">indent</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-39-17" name="__codelineno-39-17" href="#__codelineno-39-17"></a>
+<a id="__codelineno-39-18" name="__codelineno-39-18" href="#__codelineno-39-18"></a>    <span class="k">return</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="chapter-6-putting-it-all-together-the-full-data-flow">Chapter 6 — Putting It All Together (The Full Data Flow)<a class="headerlink" href="#chapter-6-putting-it-all-together-the-full-data-flow" title="Permanent link">&para;</a></h2>
+<p>Here is exactly what happens when you type a message and press Enter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>YOU TYPE:  &quot;read the main.py file and explain what it does&quot;
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>                          │
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>                          ▼
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>         ┌─────────────────────────────────┐
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>         │  _expand_at_mentions(text)       │
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a>         │  (no @-mentions here, pass thru) │
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a>         └──────────────┬──────────────────┘
+<a id="__codelineno-40-8" name="__codelineno-40-8" href="#__codelineno-40-8"></a>                        │
+<a id="__codelineno-40-9" name="__codelineno-40-9" href="#__codelineno-40-9"></a>                        ▼
+<a id="__codelineno-40-10" name="__codelineno-40-10" href="#__codelineno-40-10"></a>         ┌─────────────────────────────────┐
+<a id="__codelineno-40-11" name="__codelineno-40-11" href="#__codelineno-40-11"></a>         │  route(user_message, settings)  │
+<a id="__codelineno-40-12" name="__codelineno-40-12" href="#__codelineno-40-12"></a>         │                                 │
+<a id="__codelineno-40-13" name="__codelineno-40-13" href="#__codelineno-40-13"></a>         │  Router LLM classifies it:      │
+<a id="__codelineno-40-14" name="__codelineno-40-14" href="#__codelineno-40-14"></a>         │  task_type = &quot;explanation&quot;      │
+<a id="__codelineno-40-15" name="__codelineno-40-15" href="#__codelineno-40-15"></a>         │  complexity = &quot;low&quot;             │
+<a id="__codelineno-40-16" name="__codelineno-40-16" href="#__codelineno-40-16"></a>         │  → picks claude-haiku (cheap)   │
+<a id="__codelineno-40-17" name="__codelineno-40-17" href="#__codelineno-40-17"></a>         └──────────────┬──────────────────┘
+<a id="__codelineno-40-18" name="__codelineno-40-18" href="#__codelineno-40-18"></a>                        │ RoutingDecision
+<a id="__codelineno-40-19" name="__codelineno-40-19" href="#__codelineno-40-19"></a>                        ▼
+<a id="__codelineno-40-20" name="__codelineno-40-20" href="#__codelineno-40-20"></a>         ┌─────────────────────────────────┐
+<a id="__codelineno-40-21" name="__codelineno-40-21" href="#__codelineno-40-21"></a>         │  orchestrator.run(              │
+<a id="__codelineno-40-22" name="__codelineno-40-22" href="#__codelineno-40-22"></a>         │    user_message=...,            │
+<a id="__codelineno-40-23" name="__codelineno-40-23" href="#__codelineno-40-23"></a>         │    decision=...,               │
+<a id="__codelineno-40-24" name="__codelineno-40-24" href="#__codelineno-40-24"></a>         │    messages=[...],             │
+<a id="__codelineno-40-25" name="__codelineno-40-25" href="#__codelineno-40-25"></a>         │  )                              │
+<a id="__codelineno-40-26" name="__codelineno-40-26" href="#__codelineno-40-26"></a>         │                                 │
+<a id="__codelineno-40-27" name="__codelineno-40-27" href="#__codelineno-40-27"></a>         │  ┌───────────────────────────┐  │
+<a id="__codelineno-40-28" name="__codelineno-40-28" href="#__codelineno-40-28"></a>         │  │  ITERATION 1              │  │
+<a id="__codelineno-40-29" name="__codelineno-40-29" href="#__codelineno-40-29"></a>         │  │                           │  │
+<a id="__codelineno-40-30" name="__codelineno-40-30" href="#__codelineno-40-30"></a>         │  │  Model thinks:            │  │
+<a id="__codelineno-40-31" name="__codelineno-40-31" href="#__codelineno-40-31"></a>         │  │  &quot;I need to read the      │  │
+<a id="__codelineno-40-32" name="__codelineno-40-32" href="#__codelineno-40-32"></a>         │  │   file first&quot;             │  │
+<a id="__codelineno-40-33" name="__codelineno-40-33" href="#__codelineno-40-33"></a>         │  │                           │  │
+<a id="__codelineno-40-34" name="__codelineno-40-34" href="#__codelineno-40-34"></a>         │  │  Model calls:             │  │
+<a id="__codelineno-40-35" name="__codelineno-40-35" href="#__codelineno-40-35"></a>         │  │  read_file(&quot;main.py&quot;)     │  │
+<a id="__codelineno-40-36" name="__codelineno-40-36" href="#__codelineno-40-36"></a>         │  └──────────┬────────────────┘  │
+<a id="__codelineno-40-37" name="__codelineno-40-37" href="#__codelineno-40-37"></a>         │             │                   │
+<a id="__codelineno-40-38" name="__codelineno-40-38" href="#__codelineno-40-38"></a>         │  PermissionGate.check():        │
+<a id="__codelineno-40-39" name="__codelineno-40-39" href="#__codelineno-40-39"></a>         │  read_file → &quot;auto&quot; → OK        │
+<a id="__codelineno-40-40" name="__codelineno-40-40" href="#__codelineno-40-40"></a>         │             │                   │
+<a id="__codelineno-40-41" name="__codelineno-40-41" href="#__codelineno-40-41"></a>         │  files.read_file(&quot;main.py&quot;)     │
+<a id="__codelineno-40-42" name="__codelineno-40-42" href="#__codelineno-40-42"></a>         │  → returns file contents        │
+<a id="__codelineno-40-43" name="__codelineno-40-43" href="#__codelineno-40-43"></a>         │             │                   │
+<a id="__codelineno-40-44" name="__codelineno-40-44" href="#__codelineno-40-44"></a>         │  ┌──────────▼────────────────┐  │
+<a id="__codelineno-40-45" name="__codelineno-40-45" href="#__codelineno-40-45"></a>         │  │  ITERATION 2              │  │
+<a id="__codelineno-40-46" name="__codelineno-40-46" href="#__codelineno-40-46"></a>         │  │                           │  │
+<a id="__codelineno-40-47" name="__codelineno-40-47" href="#__codelineno-40-47"></a>         │  │  Model has file content.  │  │
+<a id="__codelineno-40-48" name="__codelineno-40-48" href="#__codelineno-40-48"></a>         │  │  Model writes explanation.│  │
+<a id="__codelineno-40-49" name="__codelineno-40-49" href="#__codelineno-40-49"></a>         │  │  No more tool calls.      │  │
+<a id="__codelineno-40-50" name="__codelineno-40-50" href="#__codelineno-40-50"></a>         │  │  → DONE                   │  │
+<a id="__codelineno-40-51" name="__codelineno-40-51" href="#__codelineno-40-51"></a>         │  └───────────────────────────┘  │
+<a id="__codelineno-40-52" name="__codelineno-40-52" href="#__codelineno-40-52"></a>         └──────────────┬──────────────────┘
+<a id="__codelineno-40-53" name="__codelineno-40-53" href="#__codelineno-40-53"></a>                        │
+<a id="__codelineno-40-54" name="__codelineno-40-54" href="#__codelineno-40-54"></a>                        ▼
+<a id="__codelineno-40-55" name="__codelineno-40-55" href="#__codelineno-40-55"></a>         ┌─────────────────────────────────┐
+<a id="__codelineno-40-56" name="__codelineno-40-56" href="#__codelineno-40-56"></a>         │  StreamRenderer displays output  │
+<a id="__codelineno-40-57" name="__codelineno-40-57" href="#__codelineno-40-57"></a>         │  (token by token as it arrives) │
+<a id="__codelineno-40-58" name="__codelineno-40-58" href="#__codelineno-40-58"></a>         └─────────────────────────────────┘
+</code></pre></div>
+<p><strong>The message list that flows through:</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">messages</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;system&quot;</span><span class="p">,</span>    <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;You are polycode, a coding agent...&quot;</span><span class="p">},</span>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span>      <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;read the main.py file and explain what it does&quot;</span><span class="p">},</span>
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>    <span class="c1"># ↑ sent to model</span>
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">:</span> <span class="p">[</span>
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>        <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;main.py&quot;</span><span class="p">}}</span>
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>    <span class="p">]},</span>
+<a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>    <span class="c1"># ↑ model&#39;s response with tool call</span>
+<a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;tool&quot;</span><span class="p">,</span>      <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;# main.py</span><span class="se">\n</span><span class="s2">import click</span><span class="se">\n</span><span class="s2">...&quot;</span><span class="p">},</span>
+<a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>    <span class="c1"># ↑ our tool&#39;s result, sent back to model</span>
+<a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a>    <span class="p">{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;assistant&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="s2">&quot;The main.py file sets up the CLI entry point...&quot;</span><span class="p">},</span>
+<a id="__codelineno-41-12" name="__codelineno-41-12" href="#__codelineno-41-12"></a>    <span class="c1"># ↑ model&#39;s final answer</span>
+<a id="__codelineno-41-13" name="__codelineno-41-13" href="#__codelineno-41-13"></a><span class="p">]</span>
+</code></pre></div>
+<p>Every turn appends to this list. The model always sees the full conversation history.</p>
+<hr />
+<h2 id="chapter-7-the-entry-point">Chapter 7 — The Entry Point<a class="headerlink" href="#chapter-7-the-entry-point" title="Permanent link">&para;</a></h2>
+<h3 id="the-file-srcpolycodemainpy">The file: <code>src/polycode/main.py</code><a class="headerlink" href="#the-file-srcpolycodemainpy" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kn">import</span> <span class="nn">click</span>
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="kn">from</span> <span class="nn">polycode.config.settings</span> <span class="kn">import</span> <span class="n">get_settings</span>
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="kn">from</span> <span class="nn">polycode.cli.repl</span> <span class="kn">import</span> <span class="n">run</span>
+<a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>
+<a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
+<a id="__codelineno-42-6" name="__codelineno-42-6" href="#__codelineno-42-6"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--model&quot;</span><span class="p">,</span>   <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Force a specific model name.&quot;</span><span class="p">)</span>
+<a id="__codelineno-42-7" name="__codelineno-42-7" href="#__codelineno-42-7"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--local&quot;</span><span class="p">,</span>   <span class="n">is_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Local models only (Ollama).&quot;</span><span class="p">)</span>
+<a id="__codelineno-42-8" name="__codelineno-42-8" href="#__codelineno-42-8"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--sandbox&quot;</span><span class="p">,</span> <span class="n">is_flag</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Route bash through Docker.&quot;</span><span class="p">)</span>
+<a id="__codelineno-42-9" name="__codelineno-42-9" href="#__codelineno-42-9"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--resume&quot;</span><span class="p">,</span>  <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Resume session ID.&quot;</span><span class="p">)</span>
+<a id="__codelineno-42-10" name="__codelineno-42-10" href="#__codelineno-42-10"></a><span class="nd">@click</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;--prompt&quot;</span><span class="p">,</span>  <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;One-shot mode: run and exit.&quot;</span><span class="p">)</span>
+<a id="__codelineno-42-11" name="__codelineno-42-11" href="#__codelineno-42-11"></a><span class="k">def</span> <span class="nf">main</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">local</span><span class="p">,</span> <span class="n">sandbox</span><span class="p">,</span> <span class="n">resume</span><span class="p">,</span> <span class="n">prompt</span><span class="p">):</span>
+<a id="__codelineno-42-12" name="__codelineno-42-12" href="#__codelineno-42-12"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;polycode — model-agnostic coding agent.&quot;&quot;&quot;</span>
+<a id="__codelineno-42-13" name="__codelineno-42-13" href="#__codelineno-42-13"></a>
+<a id="__codelineno-42-14" name="__codelineno-42-14" href="#__codelineno-42-14"></a>    <span class="n">settings</span> <span class="o">=</span> <span class="n">get_settings</span><span class="p">()</span>
+<a id="__codelineno-42-15" name="__codelineno-42-15" href="#__codelineno-42-15"></a>
+<a id="__codelineno-42-16" name="__codelineno-42-16" href="#__codelineno-42-16"></a>    <span class="k">if</span> <span class="n">local</span><span class="p">:</span>
+<a id="__codelineno-42-17" name="__codelineno-42-17" href="#__codelineno-42-17"></a>        <span class="n">settings</span><span class="o">.</span><span class="n">local_mode</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-42-18" name="__codelineno-42-18" href="#__codelineno-42-18"></a>    <span class="k">if</span> <span class="n">sandbox</span><span class="p">:</span>
+<a id="__codelineno-42-19" name="__codelineno-42-19" href="#__codelineno-42-19"></a>        <span class="n">settings</span><span class="o">.</span><span class="n">sandbox_mode</span> <span class="o">=</span> <span class="kc">True</span>
+<a id="__codelineno-42-20" name="__codelineno-42-20" href="#__codelineno-42-20"></a>    <span class="k">if</span> <span class="n">model</span><span class="p">:</span>
+<a id="__codelineno-42-21" name="__codelineno-42-21" href="#__codelineno-42-21"></a>        <span class="n">settings</span><span class="o">.</span><span class="n">default_model</span> <span class="o">=</span> <span class="n">model</span>
+<a id="__codelineno-42-22" name="__codelineno-42-22" href="#__codelineno-42-22"></a>
+<a id="__codelineno-42-23" name="__codelineno-42-23" href="#__codelineno-42-23"></a>    <span class="kn">import</span> <span class="nn">asyncio</span>
+<a id="__codelineno-42-24" name="__codelineno-42-24" href="#__codelineno-42-24"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+<a id="__codelineno-42-25" name="__codelineno-42-25" href="#__codelineno-42-25"></a>        <span class="n">run</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">resume_id</span><span class="o">=</span><span class="n">resume</span><span class="p">,</span> <span class="n">one_shot</span><span class="o">=</span><span class="n">prompt</span><span class="p">)</span>
+<a id="__codelineno-42-26" name="__codelineno-42-26" href="#__codelineno-42-26"></a>    <span class="p">)</span>
+</code></pre></div>
+<p><strong>Click decorators:</strong>
+- <code>@click.command()</code> — makes this function a CLI command
+- <code>@click.option(...)</code> — defines <code>--flag</code> arguments
+- <code>is_flag=True</code> — means <code>--local</code> sets a boolean (no value needed)</p>
+<p><strong><code>asyncio.run()</code></strong> — this is the bridge between sync code (Click) and async code
+(everything else). The entire agent system is <code>async</code> because:
+- LLM API calls are I/O-bound (waiting for network)
+- File reads can be slow
+- Multiple tools run in parallel with <code>asyncio.gather()</code></p>
+<p>All of that requires an async event loop, which <code>asyncio.run()</code> creates.</p>
+<hr />
+<h2 id="chapter-8-part-1-summary">Chapter 8 — Part 1 Summary<a class="headerlink" href="#chapter-8-part-1-summary" title="Permanent link">&para;</a></h2>
+<p>You now understand the <strong>complete foundation</strong> of polycode:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>pyproject.toml          → packaging + entry point (polycode command)
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>settings.py             → layered config (env → .env → defaults)
+<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>models.yaml             → model registry (no-code model adding)
+<a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a>registry.py             → @tool decorator (auto-generates JSON schemas)
+<a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>permissions.py          → PermissionGate (4 levels + path rules + audit log)
+<a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a>files.py                → file tools with undo stack + surgical edits
+<a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>main.py                 → Click CLI entry point → asyncio.run() → REPL
+</code></pre></div>
+<h3 id="the-patterns-you-can-reuse-in-any-project">The patterns you can reuse in any project<a class="headerlink" href="#the-patterns-you-can-reuse-in-any-project" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where</th>
+<th>Reuse it when...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pip install -e .</code> + <code>[project.scripts]</code></td>
+<td><code>pyproject.toml</code></td>
+<td>Any Python CLI tool</td>
+</tr>
+<tr>
+<td><code>BaseSettings</code> + <code>.env</code> + singleton</td>
+<td><code>settings.py</code></td>
+<td>Any app with config</td>
+</tr>
+<tr>
+<td><code>@decorator</code> that registers to a dict</td>
+<td><code>registry.py</code></td>
+<td>Plugin systems, route handlers</td>
+</tr>
+<tr>
+<td><code>_undo_stack: list[tuple[Path, str]]</code></td>
+<td><code>files.py</code></td>
+<td>Any editor with undo</td>
+</tr>
+<tr>
+<td><code>asyncio.gather()</code> for parallel I/O</td>
+<td><code>registry.py</code></td>
+<td>Any async code with independent tasks</td>
+</tr>
+<tr>
+<td><code>asyncio.to_thread()</code> for sync in async</td>
+<td><code>permissions.py</code></td>
+<td>Running blocking code without freezing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="whats-next-part-2-preview">What's Next — Part 2 Preview<a class="headerlink" href="#whats-next-part-2-preview" title="Permanent link">&para;</a></h2>
+<p>Part 2 covers the <strong>Router Agent</strong> and <strong>Orchestrator</strong> — the actual brains of the
+system. You will learn:</p>
+<ul>
+<li>How the ReAct (Reason + Act) loop works</li>
+<li>How to stream tokens from an LLM and display them live</li>
+<li>How the Router Agent classifies tasks and selects models</li>
+<li>How the Orchestrator merges parallel tool call responses</li>
+<li>How context window management works (and why it matters)</li>
+</ul>
+<hr />
+<p><em>Part 1 complete. Questions? Read the code in <code>src/polycode/config/</code> and
+<code>src/polycode/tools/</code> — everything described here is exactly what's there.</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

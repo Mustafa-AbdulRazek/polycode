@@ -1,0 +1,3492 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A complete, head-first guide to building a model-agnostic coding agent from scratch.">
+      
+      
+        <meta name="author" content="Mustafa AbdulRazek">
+      
+      
+      
+        <link rel="prev" href="../part-neg1-python-foundations/">
+      
+      
+        <link rel="next" href="../part-00half-build-your-first-agent/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Part 0: How Agents Think - polycode — Build a Production AI Coding Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#part-0-how-to-think-in-agents" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-header__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            polycode — Build a Production AI Coding Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Part 0: How Agents Think
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-neg1-python-foundations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part -1: Python Foundations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0: How Agents Think
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 0.5: Build Your First Agent
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-01-foundation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 1: The Foundation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-02-brain/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 2: The Brain (Router + Orchestrator)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-03-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 3: Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-04-ui/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 4: The UI
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-05-subagents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 5: Subagents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-06-tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 6: Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-07-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 7: Prompt Engineering
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-08-testing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 8: Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-09-debugging/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 9: Debugging
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-10-security/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 10: Security
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-11-cost/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 11: Cost Management
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-12-deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 12: Deployment
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-13-advanced-patterns/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 13: Advanced Patterns
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-14-capstone/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 14: Capstone
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-15-vector-memory/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 15: Vector Memory
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-16-observability/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 16: Observability
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-17-evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 17: Evaluation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-18-guardrails/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 18: Guardrails
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-19-prompt-engineering/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 19: Prompt Engineering (Advanced)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-20-long-context/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 20: Long Context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-21-distributed-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 21: Distributed Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-22-incident-response/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 22: Incident Response
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-23-fine-tuning/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 23: Fine-Tuning
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-24-multimodal-agents/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 24: Multimodal Agents
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-25-security-redteaming/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 25: Security Red-Teaming
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../part-26-real-world-scenarios/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Part 26: Real-World Scenarios
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="polycode — Build a Production AI Coding Agent" class="md-nav__button md-logo" aria-label="polycode — Build a Production AI Coding Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    polycode — Build a Production AI Coding Agent
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-neg1-python-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part -1: Python Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0: How Agents Think
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0: How Agents Think
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-what-is-an-ai-agent-really" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: What Is an AI Agent, Really?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-simplest-possible-agent-40-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: The Simplest Possible Agent (40 Lines)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-how-tool-calling-actually-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: How Tool Calling Actually Works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3: How Tool Calling Actually Works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-json-schema-is-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The JSON Schema Is the Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-the-react-pattern-how-agents-think" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: The ReAct Pattern — How Agents Think
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-the-four-questions-to-ask-before-building-any-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: The Four Questions to Ask Before Building Any Agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: The Four Questions to Ask Before Building Any Agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-1-what-can-the-agent-perceive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 1: What Can the Agent Perceive?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-2-what-can-the-agent-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 2: What Can the Agent Do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-3-what-is-the-agents-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 3: What Is the Agent's Memory?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-4-how-does-the-agent-know-when-its-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 4: How Does the Agent Know When It's Done?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-the-mental-model-agent-as-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: The Mental Model — Agent as Employee
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-designing-the-tool-set-less-is-more" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: Designing the Tool Set — Less Is More
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-multi-agent-thinking-when-one-brain-isnt-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Multi-Agent Thinking — When One Brain Isn't Enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 8: Multi-Agent Thinking — When One Brain Isn&#39;t Enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dimension-1-specialisation-router-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimension 1: Specialisation (Router Agent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dimension-2-parallelism-subagentpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimension 2: Parallelism (SubagentPool)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-memory-architecture-the-four-timescales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: Memory Architecture — The Four Timescales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-how-polycode-was-actually-designed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: How polycode Was Actually Designed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10: How polycode Was Actually Designed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-1-which-model-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 1: "Which model should I use?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-2-the-agent-keeps-forgetting-what-we-were-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 2: "The agent keeps forgetting what we were doing."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-3-i-want-to-verify-changes-before-theyre-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 3: "I want to verify changes before they're applied."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-4-some-tasks-take-forever-and-block-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 4: "Some tasks take forever and block everything."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-5-local-models-behave-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 5: "Local models behave differently."
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-from-concept-to-code-the-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11: From Concept to Code — The Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-12-three-agent-patterns-youll-use-forever" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 12: Three Agent Patterns You'll Use Forever
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 12: Three Agent Patterns You&#39;ll Use Forever">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pattern-1-the-simple-react-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 1: The Simple ReAct Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-2-the-router-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 2: The Router + Worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-3-the-coordinator-parallel-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 3: The Coordinator + Parallel Workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-13-building-your-first-real-agent-a-step-by-step-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 13: Building Your First Real Agent — A Step-by-Step Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 13: Building Your First Real Agent — A Step-by-Step Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-start-with-no-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Start with No Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-add-one-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Add One Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-add-a-system-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Add a System Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-add-error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Add Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-add-a-permission-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Add a Permission Gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-add-more-tools-measure-cut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Add More Tools, Measure, Cut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-add-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Add Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-add-routing-when-you-have-multiple-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Add Routing (When You Have Multiple Models)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-9-add-parallelism-when-tasks-decompose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Add Parallelism (When Tasks Decompose)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-the-10-principles-of-agent-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary — The 10 Principles of Agent Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-read-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to Read Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-00half-build-your-first-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0.5: Build Your First Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-01-foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1: The Foundation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-02-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2: The Brain (Router + Orchestrator)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-03-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3: Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-04-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 4: The UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-05-subagents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 5: Subagents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-06-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 6: Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-07-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 7: Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-08-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 8: Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-09-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 9: Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-10-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 10: Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-11-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 11: Cost Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-12-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 12: Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-13-advanced-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 13: Advanced Patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-14-capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 14: Capstone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-15-vector-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 15: Vector Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-16-observability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 16: Observability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-17-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 17: Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-18-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 18: Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-19-prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 19: Prompt Engineering (Advanced)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-20-long-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 20: Long Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-21-distributed-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 21: Distributed Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-22-incident-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 22: Incident Response
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-23-fine-tuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 23: Fine-Tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-24-multimodal-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 24: Multimodal Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-25-security-redteaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 25: Security Red-Teaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part-26-real-world-scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 26: Real-World Scenarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#phase-1-what-is-an-ai-agent-really" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: What Is an AI Agent, Really?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-2-the-simplest-possible-agent-40-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: The Simplest Possible Agent (40 Lines)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-3-how-tool-calling-actually-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: How Tool Calling Actually Works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 3: How Tool Calling Actually Works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-json-schema-is-the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The JSON Schema Is the Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-4-the-react-pattern-how-agents-think" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: The ReAct Pattern — How Agents Think
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-5-the-four-questions-to-ask-before-building-any-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: The Four Questions to Ask Before Building Any Agent
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 5: The Four Questions to Ask Before Building Any Agent">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-1-what-can-the-agent-perceive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 1: What Can the Agent Perceive?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-2-what-can-the-agent-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 2: What Can the Agent Do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-3-what-is-the-agents-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 3: What Is the Agent's Memory?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-4-how-does-the-agent-know-when-its-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Question 4: How Does the Agent Know When It's Done?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-6-the-mental-model-agent-as-employee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: The Mental Model — Agent as Employee
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-7-designing-the-tool-set-less-is-more" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 7: Designing the Tool Set — Less Is More
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-8-multi-agent-thinking-when-one-brain-isnt-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 8: Multi-Agent Thinking — When One Brain Isn't Enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 8: Multi-Agent Thinking — When One Brain Isn&#39;t Enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dimension-1-specialisation-router-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimension 1: Specialisation (Router Agent)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dimension-2-parallelism-subagentpool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dimension 2: Parallelism (SubagentPool)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-9-memory-architecture-the-four-timescales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 9: Memory Architecture — The Four Timescales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-10-how-polycode-was-actually-designed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 10: How polycode Was Actually Designed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 10: How polycode Was Actually Designed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-1-which-model-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 1: "Which model should I use?"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-2-the-agent-keeps-forgetting-what-we-were-doing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 2: "The agent keeps forgetting what we were doing."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-3-i-want-to-verify-changes-before-theyre-applied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 3: "I want to verify changes before they're applied."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-4-some-tasks-take-forever-and-block-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 4: "Some tasks take forever and block everything."
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-5-local-models-behave-differently" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 5: "Local models behave differently."
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-11-from-concept-to-code-the-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 11: From Concept to Code — The Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-12-three-agent-patterns-youll-use-forever" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 12: Three Agent Patterns You'll Use Forever
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 12: Three Agent Patterns You&#39;ll Use Forever">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pattern-1-the-simple-react-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 1: The Simple ReAct Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-2-the-router-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 2: The Router + Worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pattern-3-the-coordinator-parallel-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pattern 3: The Coordinator + Parallel Workers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phase-13-building-your-first-real-agent-a-step-by-step-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 13: Building Your First Real Agent — A Step-by-Step Guide
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Phase 13: Building Your First Real Agent — A Step-by-Step Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-start-with-no-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Start with No Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-add-one-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Add One Tool
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-add-a-system-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Add a System Prompt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-add-error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Add Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-add-a-permission-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Add a Permission Gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-add-more-tools-measure-cut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Add More Tools, Measure, Cut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-add-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Add Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-add-routing-when-you-have-multiple-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Add Routing (When You Have Multiple Models)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-9-add-parallelism-when-tasks-decompose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Add Parallelism (When Tasks Decompose)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-the-10-principles-of-agent-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary — The 10 Principles of Agent Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-to-read-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to Read Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="part-0-how-to-think-in-agents">Part 0 — How to Think in Agents<a class="headerlink" href="#part-0-how-to-think-in-agents" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>The Head First polycode Series — Part 0 (Read This First)</strong></p>
+<p>This is not a code walkthrough. This is a thinking walkthrough.</p>
+<p>Before we look at a single line of polycode, we need to understand <em>how AI agents
+work</em>, <em>why they exist</em>, and most importantly — <em>how to think when you're designing
+one</em>. Every architectural decision in polycode came from first principles. This
+chapter is about those principles.</p>
+<p>Read this before Parts 1–6. Come back to it whenever something in the codebase
+feels arbitrary.</p>
+</blockquote>
+<hr />
+<h2 id="phase-1-what-is-an-ai-agent-really">Phase 1: What Is an AI Agent, Really?<a class="headerlink" href="#phase-1-what-is-an-ai-agent-really" title="Permanent link">&para;</a></h2>
+<p>Before there were "agents," there were <strong>chatbots</strong>.</p>
+<p>A chatbot works like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>User  →  [LLM]  →  Text response
+</code></pre></div>
+<p>You give it words. It gives you words back. That's it.</p>
+<p>The LLM is a very sophisticated autocomplete machine. It takes a sequence of tokens
+(words, essentially) and predicts what tokens should come next. It's extraordinarily
+good at this — good enough to produce code, explain concepts, write essays. But it
+cannot <em>do</em> anything. It can only <em>say</em> things.</p>
+<p>Here is the crucial insight that everything else builds on:</p>
+<blockquote>
+<p><strong>An agent is a loop that lets an LLM's words become actions.</strong></p>
+</blockquote>
+<p>Not a different kind of AI. Not a different model. The same LLM, but now embedded in
+a loop where its outputs can trigger real operations — reading files, running commands,
+searching the web — and the results of those operations come back as inputs.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>User
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  │
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  ▼
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[LLM] → &quot;I should read auth.py first&quot;
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  │
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  ▼
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>read_file(&quot;auth.py&quot;)        ← a real Python function
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  │
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>  ▼
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>&quot;def login(user, password):   ← actual file contents
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    ...&quot;
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>  │
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>  ▼
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>[LLM] → &quot;I see a bug on line 12...&quot;
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>  │
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>  ▼
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>edit_file(...)               ← another real Python function
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>  │
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>  ▼
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>&quot;File updated.&quot;
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>  │
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>  ▼
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>[LLM] → &quot;Done. Here&#39;s what I changed.&quot;
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>  │
+<a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>  ▼
+<a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>User sees the answer
+</code></pre></div>
+<p>The loop makes all the difference. The LLM is no longer just talking — it's <em>doing</em>.</p>
+<hr />
+<h2 id="phase-2-the-simplest-possible-agent-40-lines">Phase 2: The Simplest Possible Agent (40 Lines)<a class="headerlink" href="#phase-2-the-simplest-possible-agent-40-lines" title="Permanent link">&para;</a></h2>
+<p>Let's build the world's simplest agent from scratch. No frameworks. No abstractions.
+Just the core idea.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span> <span class="nn">json</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span> <span class="nn">litellm</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># One tool: a calculator</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">def</span> <span class="nf">calculate</span><span class="p">(</span><span class="n">expression</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">expression</span><span class="p">))</span>   <span class="c1"># simplified — don&#39;t do this in production</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="c1"># Describe the tool in the format LLMs understand</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">TOOLS</span> <span class="o">=</span> <span class="p">[</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="p">{</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;function&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>        <span class="s2">&quot;function&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;calculate&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;Evaluate a mathematical expression and return the result.&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>            <span class="s2">&quot;parameters&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;object&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>                <span class="s2">&quot;properties&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>                    <span class="s2">&quot;expression&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>                        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;string&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>                        <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="s2">&quot;The math expression to evaluate, e.g. &#39;2 + 2&#39;&quot;</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>                    <span class="p">}</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>                <span class="p">},</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>                <span class="s2">&quot;required&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;expression&quot;</span><span class="p">]</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>            <span class="p">}</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>        <span class="p">}</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="p">}</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="p">]</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>
+<a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="k">def</span> <span class="nf">run_agent</span><span class="p">(</span><span class="n">user_message</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="n">messages</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">user_message</span><span class="p">}]</span>
+<a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+<a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a>    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+<a id="__codelineno-2-36" name="__codelineno-2-36" href="#__codelineno-2-36"></a>        <span class="c1"># Ask the LLM what to do</span>
+<a id="__codelineno-2-37" name="__codelineno-2-37" href="#__codelineno-2-37"></a>        <span class="n">response</span> <span class="o">=</span> <span class="n">litellm</span><span class="o">.</span><span class="n">completion</span><span class="p">(</span>
+<a id="__codelineno-2-38" name="__codelineno-2-38" href="#__codelineno-2-38"></a>            <span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-haiku-4-5-20251001&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>            <span class="n">messages</span><span class="o">=</span><span class="n">messages</span><span class="p">,</span>
+<a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a>            <span class="n">tools</span><span class="o">=</span><span class="n">TOOLS</span><span class="p">,</span>
+<a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>        <span class="p">)</span>
+<a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a>
+<a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a>        <span class="n">choice</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a>
+<a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>        <span class="c1"># Case 1: LLM wants to call a tool</span>
+<a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>        <span class="k">if</span> <span class="n">choice</span><span class="o">.</span><span class="n">finish_reason</span> <span class="o">==</span> <span class="s2">&quot;tool_calls&quot;</span><span class="p">:</span>
+<a id="__codelineno-2-47" name="__codelineno-2-47" href="#__codelineno-2-47"></a>            <span class="n">tool_call</span> <span class="o">=</span> <span class="n">choice</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">tool_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-2-48" name="__codelineno-2-48" href="#__codelineno-2-48"></a>            <span class="n">args</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">tool_call</span><span class="o">.</span><span class="n">function</span><span class="o">.</span><span class="n">arguments</span><span class="p">)</span>
+<a id="__codelineno-2-49" name="__codelineno-2-49" href="#__codelineno-2-49"></a>
+<a id="__codelineno-2-50" name="__codelineno-2-50" href="#__codelineno-2-50"></a>            <span class="c1"># Execute the tool</span>
+<a id="__codelineno-2-51" name="__codelineno-2-51" href="#__codelineno-2-51"></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">calculate</span><span class="p">(</span><span class="o">**</span><span class="n">args</span><span class="p">)</span>
+<a id="__codelineno-2-52" name="__codelineno-2-52" href="#__codelineno-2-52"></a>
+<a id="__codelineno-2-53" name="__codelineno-2-53" href="#__codelineno-2-53"></a>            <span class="c1"># Add both the tool call and result to history</span>
+<a id="__codelineno-2-54" name="__codelineno-2-54" href="#__codelineno-2-54"></a>            <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">choice</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+<a id="__codelineno-2-55" name="__codelineno-2-55" href="#__codelineno-2-55"></a>            <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+<a id="__codelineno-2-56" name="__codelineno-2-56" href="#__codelineno-2-56"></a>                <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;tool&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-57" name="__codelineno-2-57" href="#__codelineno-2-57"></a>                <span class="s2">&quot;tool_call_id&quot;</span><span class="p">:</span> <span class="n">tool_call</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>                <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">result</span><span class="p">,</span>
+<a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a>            <span class="p">})</span>
+<a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>            <span class="c1"># Loop back — LLM will see the result and continue</span>
+<a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a>
+<a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a>        <span class="c1"># Case 2: LLM is done, gives a final answer</span>
+<a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a>        <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a>            <span class="k">return</span> <span class="n">choice</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+<a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a>
+<a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="c1"># Try it</span>
+<a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="nb">print</span><span class="p">(</span><span class="n">run_agent</span><span class="p">(</span><span class="s2">&quot;What is 1234 * 5678?&quot;</span><span class="p">))</span>
+<a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a><span class="c1"># → &quot;1234 × 5678 = 7,006,652&quot;</span>
+</code></pre></div>
+<p>Run this. Understand this. Everything else — every framework, every abstraction, every
+feature in polycode — is an elaboration of this 40-line loop.</p>
+<p>Let's trace what happens when you ask <em>"What is 1234 * 5678?"</em>:</p>
+<p><strong>Round 1:</strong>
+- LLM receives: user message + tool definitions
+- LLM thinks: <em>"I need to calculate this."</em>
+- LLM outputs: <code>tool_call → calculate(expression="1234 * 5678")</code>
+- Your code runs <code>calculate("1234 * 5678")</code> → <code>"7006652"</code>
+- You add the result to messages</p>
+<p><strong>Round 2:</strong>
+- LLM receives: everything from round 1 + the tool result <code>"7006652"</code>
+- LLM thinks: <em>"I have the answer now."</em>
+- LLM outputs: <code>"1234 × 5678 = 7,006,652"</code>
+- <code>finish_reason != "tool_calls"</code> → return the final answer</p>
+<p>Two LLM calls. One tool call. One loop iteration. That's it.</p>
+<hr />
+<h2 id="phase-3-how-tool-calling-actually-works">Phase 3: How Tool Calling Actually Works<a class="headerlink" href="#phase-3-how-tool-calling-actually-works" title="Permanent link">&para;</a></h2>
+<p>The tool calling mechanism deserves a deeper look because it's not magic — it's a
+specific protocol that the LLM has been trained to follow.</p>
+<p>When you include <code>tools=[...]</code> in your API call, you're giving the LLM a menu of
+available actions. The LLM has been trained to respond in a special format when it
+decides to use one:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;role&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;assistant&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">&quot;content&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">&quot;tool_calls&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;tc_abc123&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;function&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">&quot;function&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;calculate&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nt">&quot;arguments&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{\&quot;expression\&quot;: \&quot;1234 * 5678\&quot;}&quot;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">}</span>
+</code></pre></div>
+<p>This is not the LLM "doing" anything. It's the LLM <em>asking</em> to do something by
+outputting a structured JSON object. The actual execution happens in <em>your code</em> —
+the agent loop. The LLM is the brain; your code is the body.</p>
+<p>Think of it like a surgeon giving instructions: <em>"Scalpel."</em> The surgeon doesn't
+pick up the scalpel — the assistant does. The surgeon directs. You execute.</p>
+<p>This is also why safety is possible. The LLM can <em>request</em> to delete a file. Your
+code decides whether to actually do it — and can ask the user first.</p>
+<h3 id="the-json-schema-is-the-contract">The JSON Schema Is the Contract<a class="headerlink" href="#the-json-schema-is-the-contract" title="Permanent link">&para;</a></h3>
+<p>The <code>"parameters"</code> block in the tool definition is a <strong>JSON Schema</strong>. It tells the
+LLM:
+- What arguments the function accepts
+- What type each argument should be
+- Which arguments are required
+- What each argument means (via <code>description</code>)</p>
+<p>The LLM has been trained to generate valid JSON matching this schema. That's why your
+<code>json.loads(tool_call.function.arguments)</code> almost always succeeds — the model is
+remarkably good at producing valid, correctly-typed JSON.</p>
+<p>This is the contract between the LLM and your code. Describe the tools clearly and
+accurately in the schema, and the model will use them correctly. Describe them poorly,
+and the model will guess wrong.</p>
+<hr />
+<h2 id="phase-4-the-react-pattern-how-agents-think">Phase 4: The ReAct Pattern — How Agents Think<a class="headerlink" href="#phase-4-the-react-pattern-how-agents-think" title="Permanent link">&para;</a></h2>
+<p>The loop we built in Phase 2 is powerful, but it's a black box. The model just... 
+calls tools. We don't see its reasoning. We don't know <em>why</em> it chose <code>calculate</code>
+over just answering from memory.</p>
+<p>In 2022, researchers at Google published a paper called <strong>ReAct</strong> (Reasoning + Acting).
+The insight was simple: if you ask the model to <em>think out loud</em> before calling tools,
+it makes dramatically better decisions.</p>
+<p>The ReAct pattern looks like this in the system prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">SYSTEM</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s2">You are a helpful assistant with access to tools.</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s2">Before calling any tool, write one sentence explaining your reasoning.</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s2">Format: &quot;I need to [reason]. Let me call [tool].&quot;</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="s2">After receiving tool results, reason about them before continuing.</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="s2">&quot;&quot;&quot;</span>
+</code></pre></div>
+<p>With this prompt, the model's output changes from:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>→ tool_call: calculate(&quot;1234 * 5678&quot;)
+</code></pre></div>
+<p>To:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>I need to multiply these two numbers precisely. Let me use the calculator.
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>→ tool_call: calculate(&quot;1234 * 5678&quot;)
+</code></pre></div>
+<p>This seems cosmetic. It's not. The explicit reasoning:</p>
+<ol>
+<li><strong>Reduces errors</strong> — writing the reasoning forces the model to commit to a plan
+   before acting, catching many "why did I call this?" mistakes</li>
+<li><strong>Improves tool selection</strong> — the model considers which tool is most appropriate
+   before calling one</li>
+<li><strong>Makes the agent debuggable</strong> — you can read the reasoning and understand why
+   the agent did what it did</li>
+</ol>
+<p>In polycode, the system prompt says:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">_SYSTEM_PROMPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s2">Rules:</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="s2">  1. Think out loud before calling tools — one sentence of reasoning.</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s2">  ...</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s2">&quot;&quot;&quot;</span>
+</code></pre></div>
+<p>Every agent you build should include this rule. It costs nothing and improves quality
+noticeably.</p>
+<hr />
+<h2 id="phase-5-the-four-questions-to-ask-before-building-any-agent">Phase 5: The Four Questions to Ask Before Building Any Agent<a class="headerlink" href="#phase-5-the-four-questions-to-ask-before-building-any-agent" title="Permanent link">&para;</a></h2>
+<p>When I sat down to design polycode, I started with four questions. These apply to
+any agent you'll ever build. Internalize them.</p>
+<h3 id="question-1-what-can-the-agent-perceive">Question 1: What Can the Agent Perceive?<a class="headerlink" href="#question-1-what-can-the-agent-perceive" title="Permanent link">&para;</a></h3>
+<p>An agent's world is defined by what it can <em>see</em>. Without tools, the model only sees
+the conversation history. With tools, it can see:
+- Files on disk
+- Command output
+- Database rows
+- Web pages
+- API responses
+- Git history</p>
+<p>For polycode, the answer was: <strong>everything a professional engineer needs to see</strong>.
+Files, code, tests, git, web, documentation. The agent's world should be as rich as
+the engineer's world.</p>
+<p><strong>The design principle:</strong> An agent is only as capable as its perceptions. Be generous
+with read access, careful with write access.</p>
+<h3 id="question-2-what-can-the-agent-do">Question 2: What Can the Agent Do?<a class="headerlink" href="#question-2-what-can-the-agent-do" title="Permanent link">&para;</a></h3>
+<p>This is the inverse — what actions are allowed? For every action, ask:
+- Is it reversible? (file edits: yes with undo. git push: no)
+- What's the blast radius if it goes wrong? (read file: zero. delete database: catastrophic)
+- Does the user need to stay in the loop? (rename a variable: probably no. commit code: yes)</p>
+<p>For polycode, we mapped every action to a permission level:
+- <code>auto</code> → safe, fast, read-only
+- <code>ask_once</code> → potentially consequential, probably what the user wants
+- <code>always_ask</code> → irreversible or externally visible</p>
+<p><strong>The design principle:</strong> Permission levels are a spectrum, not a binary. Map each
+action to the level of human oversight it genuinely needs.</p>
+<h3 id="question-3-what-is-the-agents-memory">Question 3: What Is the Agent's Memory?<a class="headerlink" href="#question-3-what-is-the-agents-memory" title="Permanent link">&para;</a></h3>
+<p>An LLM has no persistent memory between API calls. Everything it "knows" during a
+conversation is in the messages list. When the conversation ends, it forgets everything.</p>
+<p>But real tasks require memory:
+- <em>"Earlier you mentioned auth.py was the problem..."</em> → conversation history
+- <em>"Last session we were refactoring the database layer..."</em> → session persistence
+- <em>"This project uses Django REST Framework..."</em> → project context (AGENT.md)
+- <em>"The <code>authenticate()</code> function is at line 45..."</em> → code structure (repo map)</p>
+<p>For polycode, we built four memory layers (Part 3). Each layer serves a different
+timescale:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Timescale</th>
+<th>What it stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation history</td>
+<td>Current turn</td>
+<td>What we've said this session</td>
+</tr>
+<tr>
+<td>Session summary</td>
+<td>Multiple sessions</td>
+<td>What we accomplished before</td>
+</tr>
+<tr>
+<td>Project context</td>
+<td>All sessions</td>
+<td>How this project works</td>
+</tr>
+<tr>
+<td>Repo map</td>
+<td>Real-time</td>
+<td>Where every function lives</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The design principle:</strong> Match memory layers to timescales. Don't try to do
+everything with one mechanism.</p>
+<h3 id="question-4-how-does-the-agent-know-when-its-done">Question 4: How Does the Agent Know When It's Done?<a class="headerlink" href="#question-4-how-does-the-agent-know-when-its-done" title="Permanent link">&para;</a></h3>
+<p>Agents can get stuck in loops. They can over-engineer simple tasks. They can stop
+too early and leave tasks half-finished. The termination condition is not trivial.</p>
+<p>For polycode's ReAct loop, termination is:
+- <code>finish_reason != "tool_calls"</code> — the model gave a final answer without calling tools
+- <code>iteration &gt;= MAX_ITERATIONS</code> (60) — safety escape hatch, never loop forever</p>
+<p>For most tasks, the model naturally stops when it has completed the task. But the
+safety cap prevents pathological cases — a model that keeps calling tools in circles,
+burning tokens and never finishing.</p>
+<p><strong>The design principle:</strong> Always have a maximum iteration count. Always have a
+fallback answer when you hit it. Trust the model to self-terminate, but verify.</p>
+<hr />
+<h2 id="phase-6-the-mental-model-agent-as-employee">Phase 6: The Mental Model — Agent as Employee<a class="headerlink" href="#phase-6-the-mental-model-agent-as-employee" title="Permanent link">&para;</a></h2>
+<p>The most useful mental model for agent design is to think of the agent as a <strong>new
+employee</strong> you're onboarding.</p>
+<p>A new employee needs:</p>
+<ol>
+<li><strong>A job description</strong> → the system prompt</li>
+<li><strong>Access to tools and resources</strong> → the tool list</li>
+<li><strong>Company context</strong> → project docs, AGENT.md, repo map</li>
+<li><strong>Clear escalation rules</strong> → permission levels (when to ask before acting)</li>
+<li><strong>A way to hand off work to colleagues</strong> → subagents</li>
+</ol>
+<p>When you write a system prompt, you're writing a job description. When you give the
+agent tools, you're giving it access to systems. When you set permission levels, you're
+defining what requires manager approval.</p>
+<p>Now here's the powerful question:</p>
+<blockquote>
+<p><strong>If you were hiring a human engineer for this task, what would you tell them
+on their first day?</strong></p>
+</blockquote>
+<p>That is your system prompt. That is your tool list. That is your permission policy.</p>
+<p>Let's apply this to polycode's system prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">_SYSTEM_PROMPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s2">You are polycode, a professional software engineering assistant.</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s2">Your capabilities:</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s2">  • Read, write, and surgically edit files (always use edit_file, never rewrite).</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s2">  • Execute shell commands (run_bash) to build, test, and run code.</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="s2">  • Search the codebase with grep_files, glob_files, and search_symbol.</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s2">  • Inspect git history with git_status, git_diff, git_log, git_blame.</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="s2">  • Create commits with git_commit after completing a task.</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="s2">Rules:</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="s2">  1. Think out loud before calling tools — one sentence of reasoning.</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="s2">  2. For file edits, use edit_file with the most specific old_str possible.</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="s2">  3. Run tests after making changes when a test command is available.</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="s2">  4. Never guess — read the file first, then edit.</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="s2">  5. Prefer parallel tool calls when the calls are independent.</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="s2">  6. After completing a task, give a concise summary of what you did.</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="s2">&quot;&quot;&quot;</span>
+</code></pre></div>
+<p>Read this as an onboarding document. Rule 4 — <em>"never guess, read the file first"</em> —
+is exactly what you'd tell a junior engineer before they touch a production codebase.
+Rule 3 — <em>"run tests after making changes"</em> — is standard engineering discipline.</p>
+<p>The system prompt is not a magic incantation. It's professional guidance.</p>
+<hr />
+<h2 id="phase-7-designing-the-tool-set-less-is-more">Phase 7: Designing the Tool Set — Less Is More<a class="headerlink" href="#phase-7-designing-the-tool-set-less-is-more" title="Permanent link">&para;</a></h2>
+<p>One of the most common mistakes in agent design is <strong>giving the agent too many tools</strong>.</p>
+<p>It seems counterintuitive. More tools = more capability, right?</p>
+<p>Wrong. More tools = more confusion. Here's why.</p>
+<p>Every tool in the LLM's context takes up tokens in the system prompt (the tool
+schemas). More tokens means less space for actual conversation. But more importantly:
+<strong>a large tool list makes it harder for the model to choose the right tool</strong>.</p>
+<p>Imagine you ask someone to fix a bug. If they have 3 tools (read file, edit file, run
+tests), the choice is obvious. If they have 50 tools (read file, read lines, read
+binary, read remote file, read zip file, read PDF, ...), they might pick the wrong
+one, or spend time reasoning about which one is most appropriate.</p>
+<p>The solution polycode uses: <strong>task-specific tool sets</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># router.py</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">_TASK_TOOLS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="s2">&quot;code_generation&quot;</span><span class="p">:</span> <span class="p">[</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;read_lines&quot;</span><span class="p">,</span> <span class="s2">&quot;write_file&quot;</span><span class="p">,</span> <span class="s2">&quot;edit_file&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="s2">&quot;glob_files&quot;</span><span class="p">,</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span> <span class="s2">&quot;file_tree&quot;</span><span class="p">,</span> <span class="s2">&quot;run_bash&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="s2">&quot;git_status&quot;</span><span class="p">,</span> <span class="s2">&quot;git_diff&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="p">],</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="s2">&quot;quick_response&quot;</span><span class="p">:</span> <span class="p">[],</span>    <span class="c1"># ← no tools at all!</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="s2">&quot;web_search&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;fetch_url&quot;</span><span class="p">,</span> <span class="s2">&quot;web_search&quot;</span><span class="p">],</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="s2">&quot;architecture&quot;</span><span class="p">:</span> <span class="p">[</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="s2">&quot;read_file&quot;</span><span class="p">,</span> <span class="s2">&quot;file_tree&quot;</span><span class="p">,</span> <span class="s2">&quot;glob_files&quot;</span><span class="p">,</span> <span class="s2">&quot;grep_files&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="s2">&quot;search_symbol&quot;</span><span class="p">,</span> <span class="s2">&quot;get_repo_map&quot;</span><span class="p">,</span> <span class="s2">&quot;find_symbol&quot;</span><span class="p">,</span> <span class="s2">&quot;git_log&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="p">],</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="o">...</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
+</code></pre></div>
+<p>For a greeting ("hello, what can you do?"), the agent gets <strong>zero tools</strong>. There's
+nothing to call — it should just answer conversationally. Giving it tools for a
+greeting is how you get the model outputting raw JSON tool calls in response to "hi."</p>
+<p>For a web search, the agent gets exactly two tools. For code generation, it gets ten.
+For architecture analysis, it gets eight (with heavier analysis tools).</p>
+<p><strong>The design principle:</strong> The right tool set is the <em>minimum</em> set that lets the model
+do the job well. Cut ruthlessly. You can always add tools back if needed.</p>
+<hr />
+<h2 id="phase-8-multi-agent-thinking-when-one-brain-isnt-enough">Phase 8: Multi-Agent Thinking — When One Brain Isn't Enough<a class="headerlink" href="#phase-8-multi-agent-thinking-when-one-brain-isnt-enough" title="Permanent link">&para;</a></h2>
+<p>Single agents are powerful. But some tasks have a fundamental structure that's better
+served by multiple agents working together.</p>
+<p>Ask yourself: <strong>can this task be broken into independent subtasks?</strong></p>
+<p>If yes, multiple agents working in parallel will always be faster than one agent
+working serially. And often, different subtasks benefit from different models.</p>
+<p>For polycode, the multi-agent design has two dimensions:</p>
+<h3 id="dimension-1-specialisation-router-agent">Dimension 1: Specialisation (Router Agent)<a class="headerlink" href="#dimension-1-specialisation-router-agent" title="Permanent link">&para;</a></h3>
+<p>Different tasks are better suited to different models:
+- Greeting / quick answer → fast cheap model (Haiku, gemma-4)
+- Complex code generation → powerful model (Claude Sonnet, GPT-4o)
+- Research + web → capable model with web tools (Claude Sonnet)
+- Local / private → local model (qwen-coder-7b)</p>
+<p>The Router Agent is a tiny LLM call that makes this decision automatically. It reads
+the user's message and returns a routing decision in under 200ms. The cost of routing
+is dwarfed by the savings from using cheaper models for simple tasks.</p>
+<p>This is the <strong>specialist pattern</strong>: use the most capable agent for each specific task,
+rather than using the most capable agent for everything.</p>
+<h3 id="dimension-2-parallelism-subagentpool">Dimension 2: Parallelism (SubagentPool)<a class="headerlink" href="#dimension-2-parallelism-subagentpool" title="Permanent link">&para;</a></h3>
+<p>Some tasks are composed of independent units of work that don't need to run in sequence.
+Finding all callers of a function doesn't depend on the result of running tests. Looking
+up a CVE doesn't depend on finishing the code change.</p>
+<p>The <strong>parallel agent pattern</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># The LLM calls these in one response (both tool calls simultaneously)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">spawn_agent</span><span class="p">(</span><span class="s2">&quot;Find all files that import auth.py&quot;</span><span class="p">)</span>  <span class="err">→</span> <span class="n">agent_1</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">spawn_agent</span><span class="p">(</span><span class="s2">&quot;Check for CVEs in our dependencies&quot;</span><span class="p">)</span>  <span class="err">→</span> <span class="n">agent_2</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># Both agents run concurrently while the parent LLM continues</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="c1"># Parent LLM does something else in the meantime</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># When ready, collect results:</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">result_1</span> <span class="o">=</span> <span class="n">get_agent_result</span><span class="p">(</span><span class="n">agent_1</span><span class="p">)</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">result_2</span> <span class="o">=</span> <span class="n">get_agent_result</span><span class="p">(</span><span class="n">agent_2</span><span class="p">)</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># Synthesize both results into a final answer</span>
+</code></pre></div>
+<p>Without parallelism, these tasks run serially: 30s + 30s = 60s.
+With parallelism, they run concurrently: max(30s, 30s) = 30s.</p>
+<p><strong>The design principle:</strong> Identify task independence early. Anything that can run in
+parallel should run in parallel. The agent decides when to parallelize — but you
+need to design the infrastructure to support it.</p>
+<hr />
+<h2 id="phase-9-memory-architecture-the-four-timescales">Phase 9: Memory Architecture — The Four Timescales<a class="headerlink" href="#phase-9-memory-architecture-the-four-timescales" title="Permanent link">&para;</a></h2>
+<p>Memory is where most agent designs fall short. Developers either use no memory
+(the agent forgets everything when the conversation ends) or try to use a single
+memory store for everything (a vector database that becomes a dumping ground).</p>
+<p>The right approach is to think in <strong>timescales</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Timescale          │ What changes this fast      │ Storage
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>───────────────────┼─────────────────────────────┼─────────────────────
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Milliseconds       │ Token stream                │ In memory (buffer)
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Turn (seconds)     │ Conversation turn           │ Messages list
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Session (minutes)  │ What we&#39;re working on       │ Messages list
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>Inter-session      │ What we&#39;ve accomplished     │ Session JSON files
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>Project (weeks)    │ How this project works      │ AGENT.md
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>Codebase (ongoing) │ Where everything lives      │ Repo map
+</code></pre></div>
+<p>For each timescale, ask: <em>what does the agent need to remember, how long does it
+need to remember it, and how much does it cost to keep it in context?</em></p>
+<p><strong>Conversation history</strong> (session timescale): Keep everything in the messages list.
+When it gets too long (70% of the context window), summarise the oldest half and
+replace it. The agent keeps working with full context awareness.</p>
+<p><strong>Session summaries</strong> (inter-session): When the session ends, run a summariser that
+writes structured JSON: what was accomplished, what files changed, what decisions were
+made, what comes next. On resume, inject this ~2K-token summary instead of replaying
+the entire conversation.</p>
+<p><strong>Project context</strong> (all sessions): An <code>AGENT.md</code> file the developer writes, injected
+into every session. This is the "employee handbook" — how this project works, its
+conventions, its quirks.</p>
+<p><strong>Repo map</strong> (real-time): A parsed symbol index of every function and class, rebuilt
+at startup if files have changed. Always injected into context. The agent knows
+where everything lives without having to <code>grep_files</code> for it.</p>
+<p><strong>The design principle:</strong> Don't fight the context window limit — work with it. Layer
+your memory by timescale. Keep cheap things in context, compress expensive things,
+persist important things.</p>
+<hr />
+<h2 id="phase-10-how-polycode-was-actually-designed">Phase 10: How polycode Was Actually Designed<a class="headerlink" href="#phase-10-how-polycode-was-actually-designed" title="Permanent link">&para;</a></h2>
+<p>Now let me be honest about the design process. It was not a clean forward progression
+from vision to implementation. It was a series of problems encountered and solved.</p>
+<h3 id="problem-1-which-model-should-i-use">Problem 1: "Which model should I use?"<a class="headerlink" href="#problem-1-which-model-should-i-use" title="Permanent link">&para;</a></h3>
+<p>The first instinct is to pick one model and use it for everything. But different tasks
+have radically different requirements:
+- "What's the capital of France?" → 10 tokens needed, $0.000001
+- "Refactor this 500-line authentication module" → 50K tokens needed, $0.75</p>
+<p>Using Claude Opus for "What's the capital of France?" is like hiring a neurosurgeon
+to remove a splinter. The <strong>Router Agent</strong> was the solution — a tiny fast model that
+decides which model to use for each task.</p>
+<p>The insight: <em>routing intelligence</em> is itself a task that can be handled by a cheap,
+fast model. The router doesn't need to be smarter than the task model — it just needs
+to correctly classify the task.</p>
+<h3 id="problem-2-the-agent-keeps-forgetting-what-we-were-doing">Problem 2: "The agent keeps forgetting what we were doing."<a class="headerlink" href="#problem-2-the-agent-keeps-forgetting-what-we-were-doing" title="Permanent link">&para;</a></h3>
+<p>After 30 turns of conversation, the context is full. The agent starts losing track of
+earlier decisions. Tool outputs from an hour ago get pushed out.</p>
+<p>Two solutions emerged:
+1. <strong>Rolling summarisation</strong>: when the context hits 70%, compress the oldest 50% into
+   a summary message. The agent never hits the hard limit.
+2. <strong>Session persistence</strong>: save structured summaries to disk. On resume, inject the
+   summary + a git diff of what changed while the session was closed.</p>
+<p>The insight: <em>context management is an agent's most important survival skill</em>. Every
+production agent needs a strategy for handling context limits.</p>
+<h3 id="problem-3-i-want-to-verify-changes-before-theyre-applied">Problem 3: "I want to verify changes before they're applied."<a class="headerlink" href="#problem-3-i-want-to-verify-changes-before-theyre-applied" title="Permanent link">&para;</a></h3>
+<p>Early prototypes just called <code>write_file</code> and the changes happened. No preview. No
+approval. Users were uncomfortable — rightfully so.</p>
+<p>The <strong>permission gate</strong> and <strong>diff viewer</strong> solved this. Every destructive action
+triggers a preview and a confirmation. The user sees exactly what will change before
+approving.</p>
+<p>The insight: <em>the user's comfort with the agent depends on transparency and control</em>.
+Show what's happening. Ask before irreversible actions. Never surprise the user.</p>
+<h3 id="problem-4-some-tasks-take-forever-and-block-everything">Problem 4: "Some tasks take forever and block everything."<a class="headerlink" href="#problem-4-some-tasks-take-forever-and-block-everything" title="Permanent link">&para;</a></h3>
+<p>A task like "find all security vulnerabilities in this codebase" could take 10 minutes.
+Meanwhile, the user is staring at a blank screen.</p>
+<p>The <strong>SubagentPool</strong> solved this. Background agents run concurrently. The main agent
+can start multiple investigations and collect results when ready. The user sees
+<code>agents:3</code> in the toolbar and knows work is happening.</p>
+<p>The insight: <em>perceived speed matters as much as actual speed</em>. Users tolerate waiting
+better when they can see progress. Parallel agents also genuinely reduce wall-clock time.</p>
+<h3 id="problem-5-local-models-behave-differently">Problem 5: "Local models behave differently."<a class="headerlink" href="#problem-5-local-models-behave-differently" title="Permanent link">&para;</a></h3>
+<p>When we added Ollama support for local models, things broke. Local models:
+- Have smaller context windows (32K vs 200K)
+- Are slower (200ms/token vs 20ms/token)
+- Get confused by large tool sets
+- Route incorrectly to cloud models in the fallback chain</p>
+<p>Each of these required specific solutions:
+- Separate routing rules for local vs cloud
+- <code>local_fallback_chain</code> that only contains local models
+- Empty tool sets for <code>quick_response</code> (local models get confused by tools on greetings)
+- Separate <code>local_router_model</code> and <code>local_summarizer_model</code></p>
+<p>The insight: <em>local and cloud are not interchangeable</em>. Design separate code paths
+for meaningfully different execution environments.</p>
+<hr />
+<h2 id="phase-11-from-concept-to-code-the-design-checklist">Phase 11: From Concept to Code — The Design Checklist<a class="headerlink" href="#phase-11-from-concept-to-code-the-design-checklist" title="Permanent link">&para;</a></h2>
+<p>When I design an agent system, I work through this checklist. Use it for your own
+projects.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>AGENT DESIGN CHECKLIST
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>══════════════════════
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>1. PERCEPTION
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>   □ What information does the agent need to do its job?
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>   □ Which of that information is available via API/tool?
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>   □ Which requires real-time access vs. pre-loaded context?
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>2. ACTION
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>   □ What is the agent allowed to do?
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>   □ For each action: reversible? blast radius? oversight needed?
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>   □ Map each action to: auto / ask_once / always_ask / deny
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>3. MEMORY
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>   □ What must persist within a conversation?
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>   □ What must persist between conversations?
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>   □ What can be re-derived cheaply (vs. must be stored)?
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>   □ Where does context window pressure arise? How to compress?
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>4. TOOL DESIGN
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>   □ Each tool: minimum number of parameters
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>   □ Each tool: output capped to protect context
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>   □ Each tool: clear, specific description (the LLM reads this)
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>   □ Tool set: task-specific subsets, not one giant list
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>5. TERMINATION
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>   □ When is the task done? (natural self-termination signal)
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>   □ What is the maximum iteration count? (safety escape hatch)
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>   □ What does the fallback answer look like? (never fail silently)
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>6. FAILURE HANDLING
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>   □ What if the primary model fails? (fallback model)
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>   □ What if a tool fails? (error string returned, not exception)
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a>   □ What if the context fills up? (rolling summarisation)
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>   □ What if the agent loops? (MAX_ITERATIONS guard)
+<a id="__codelineno-12-36" name="__codelineno-12-36" href="#__codelineno-12-36"></a>
+<a id="__codelineno-12-37" name="__codelineno-12-37" href="#__codelineno-12-37"></a>7. MULTI-AGENT
+<a id="__codelineno-12-38" name="__codelineno-12-38" href="#__codelineno-12-38"></a>   □ Can this task be decomposed into independent subtasks?
+<a id="__codelineno-12-39" name="__codelineno-12-39" href="#__codelineno-12-39"></a>   □ Do different subtasks benefit from different models?
+<a id="__codelineno-12-40" name="__codelineno-12-40" href="#__codelineno-12-40"></a>   □ Is there a &quot;coordinator&quot; agent and &quot;worker&quot; agents?
+<a id="__codelineno-12-41" name="__codelineno-12-41" href="#__codelineno-12-41"></a>   □ How do results get synthesised?
+<a id="__codelineno-12-42" name="__codelineno-12-42" href="#__codelineno-12-42"></a>
+<a id="__codelineno-12-43" name="__codelineno-12-43" href="#__codelineno-12-43"></a>8. OBSERVABILITY
+<a id="__codelineno-12-44" name="__codelineno-12-44" href="#__codelineno-12-44"></a>   □ Can you see what the agent is doing? (streaming output)
+<a id="__codelineno-12-45" name="__codelineno-12-45" href="#__codelineno-12-45"></a>   □ Can you audit what happened? (audit log)
+<a id="__codelineno-12-46" name="__codelineno-12-46" href="#__codelineno-12-46"></a>   □ Can you understand why the agent made a decision? (ReAct reasoning)
+<a id="__codelineno-12-47" name="__codelineno-12-47" href="#__codelineno-12-47"></a>   □ Can you see cost? (token counter, cost estimate)
+</code></pre></div>
+<hr />
+<h2 id="phase-12-three-agent-patterns-youll-use-forever">Phase 12: Three Agent Patterns You'll Use Forever<a class="headerlink" href="#phase-12-three-agent-patterns-youll-use-forever" title="Permanent link">&para;</a></h2>
+<p>After building many agents, three patterns emerge as universal. Every complex agent
+system is some combination of these.</p>
+<h3 id="pattern-1-the-simple-react-agent">Pattern 1: The Simple ReAct Agent<a class="headerlink" href="#pattern-1-the-simple-react-agent" title="Permanent link">&para;</a></h3>
+<p>The 40-line agent from Phase 2. One LLM, a set of tools, a loop. Use this for:
+- Single-domain tasks (coding assistant, data analyst, research assistant)
+- Tasks with clear completion signals
+- When you need something working quickly</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>User → [LLM ↔ Tools] → Answer
+</code></pre></div>
+<p><strong>polycode uses this</strong>: the Orchestrator is a ReAct agent.</p>
+<h3 id="pattern-2-the-router-worker">Pattern 2: The Router + Worker<a class="headerlink" href="#pattern-2-the-router-worker" title="Permanent link">&para;</a></h3>
+<p>A lightweight "router" LLM classifies incoming requests and delegates to specialist
+"worker" agents. Use this for:
+- Multi-domain tasks (some need web search, some need code execution, some need math)
+- Cost optimisation (cheap router, expensive worker only when needed)
+- When different task types need different tool sets</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>User → [Router LLM] → classification → [Worker LLM + Tools] → Answer
+</code></pre></div>
+<p><strong>polycode uses this</strong>: Router Agent → Orchestrator.</p>
+<h3 id="pattern-3-the-coordinator-parallel-workers">Pattern 3: The Coordinator + Parallel Workers<a class="headerlink" href="#pattern-3-the-coordinator-parallel-workers" title="Permanent link">&para;</a></h3>
+<p>A "coordinator" LLM breaks a task into independent subtasks, spawns multiple "worker"
+agents, and synthesises their results. Use this for:
+- Tasks with naturally parallel structure (search + test + verify simultaneously)
+- Tasks that benefit from specialisation (one model per domain)
+- Reducing wall-clock time on complex multi-step tasks</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>User → [Coordinator LLM]
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>          ├─ spawn → [Worker 1: search]
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>          ├─ spawn → [Worker 2: test]
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>          └─ spawn → [Worker 3: research]
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>                              ↓ (all run in parallel)
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>       [Coordinator collects results] → Answer
+</code></pre></div>
+<p><strong>polycode uses this</strong>: Orchestrator + SubagentPool.</p>
+<p>polycode actually uses all three patterns simultaneously:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>User
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  │
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  ▼
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>[Router Agent]          ← Pattern 2: lightweight router
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>  │
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>  ▼
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>[Orchestrator]          ← Pattern 1: ReAct agent
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>  │
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>  ├─ spawn subagent 1   ← Pattern 3: parallel workers
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>  ├─ spawn subagent 2
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>  └─ collect results
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>  │
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>  ▼
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>Answer
+</code></pre></div>
+<p>This is why polycode can handle a wide range of tasks efficiently — it adapts its
+execution pattern to the task at hand.</p>
+<hr />
+<h2 id="phase-13-building-your-first-real-agent-a-step-by-step-guide">Phase 13: Building Your First Real Agent — A Step-by-Step Guide<a class="headerlink" href="#phase-13-building-your-first-real-agent-a-step-by-step-guide" title="Permanent link">&para;</a></h2>
+<p>Ready to build something real? Here is the exact progression I would follow.</p>
+<h3 id="step-1-start-with-no-tools">Step 1: Start with No Tools<a class="headerlink" href="#step-1-start-with-no-tools" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span> <span class="nn">litellm</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">def</span> <span class="nf">ask</span><span class="p">(</span><span class="n">question</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">response</span> <span class="o">=</span> <span class="n">litellm</span><span class="o">.</span><span class="n">completion</span><span class="p">(</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;claude-haiku-4-5-20251001&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;content&quot;</span><span class="p">:</span> <span class="n">question</span><span class="p">}]</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="p">)</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="o">.</span><span class="n">content</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">ask</span><span class="p">(</span><span class="s2">&quot;What is the capital of France?&quot;</span><span class="p">))</span>
+</code></pre></div>
+<p>Get comfortable with the basic API. Understand the message format. Understand that
+<code>choices[0].message.content</code> is your answer.</p>
+<h3 id="step-2-add-one-tool">Step 2: Add One Tool<a class="headerlink" href="#step-2-add-one-tool" title="Permanent link">&para;</a></h3>
+<p>Pick the single most important tool for your use case. For a coding assistant, it's
+<code>read_file</code>. For a data analyst, it's <code>query_database</code>. For a research assistant,
+it's <code>web_search</code>.</p>
+<p>Add it, wrap it in the ReAct loop from Phase 2, and test it thoroughly before adding
+anything else.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nd">@tool</span><span class="p">(</span><span class="n">permission</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">def</span> <span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+</code></pre></div>
+<h3 id="step-3-add-a-system-prompt">Step 3: Add a System Prompt<a class="headerlink" href="#step-3-add-a-system-prompt" title="Permanent link">&para;</a></h3>
+<p>Define the agent's job description, its rules of engagement, and the tone it should
+use. Start with the ReAct rule: <em>"think out loud before calling tools."</em></p>
+<h3 id="step-4-add-error-handling">Step 4: Add Error Handling<a class="headerlink" href="#step-4-add-error-handling" title="Permanent link">&para;</a></h3>
+<p>Tools fail. Network calls fail. Files don't exist. Every tool should return an error
+string, never raise an exception:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">def</span> <span class="nf">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>        <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">()</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;[error] File not found: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;[error] Permission denied: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>The LLM receives the error string as a tool result and can adapt its plan. If you
+let exceptions propagate, your agent crashes instead of recovering.</p>
+<h3 id="step-5-add-a-permission-gate">Step 5: Add a Permission Gate<a class="headerlink" href="#step-5-add-a-permission-gate" title="Permanent link">&para;</a></h3>
+<p>For any tool that modifies state, add a confirmation prompt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">def</span> <span class="nf">run_bash</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">[AGENT wants to run]: </span><span class="si">{</span><span class="n">command</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">confirm</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Allow? [y/N]: &quot;</span><span class="p">)</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="k">if</span> <span class="n">confirm</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>        <span class="k">return</span> <span class="s2">&quot;[denied] Command not executed.&quot;</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="c1"># ... run the command</span>
+</code></pre></div>
+<p>Start simple. You can replace this with polycode's full permission gate later.</p>
+<h3 id="step-6-add-more-tools-measure-cut">Step 6: Add More Tools, Measure, Cut<a class="headerlink" href="#step-6-add-more-tools-measure-cut" title="Permanent link">&para;</a></h3>
+<p>Add tools one at a time. After each addition, test on a variety of tasks. If adding
+a tool makes the agent <em>worse</em> (more confused, wrong tool choices), remove it.</p>
+<h3 id="step-7-add-memory">Step 7: Add Memory<a class="headerlink" href="#step-7-add-memory" title="Permanent link">&para;</a></h3>
+<p>Once the single-session experience is solid, add persistence. Start with a simple
+JSON file that stores the conversation history. Graduate to summaries when conversations
+get long.</p>
+<h3 id="step-8-add-routing-when-you-have-multiple-models">Step 8: Add Routing (When You Have Multiple Models)<a class="headerlink" href="#step-8-add-routing-when-you-have-multiple-models" title="Permanent link">&para;</a></h3>
+<p>Only add routing when you have a clear reason — e.g., you want to use a cheap model
+for simple questions and an expensive model for complex ones. Routing before you need
+it is premature optimisation.</p>
+<h3 id="step-9-add-parallelism-when-tasks-decompose">Step 9: Add Parallelism (When Tasks Decompose)<a class="headerlink" href="#step-9-add-parallelism-when-tasks-decompose" title="Permanent link">&para;</a></h3>
+<p>Only add multi-agent parallelism when you have clear, independent subtasks that
+represent a significant portion of your agent's workload. Parallelism adds complexity.
+Make sure the payoff is worth it.</p>
+<hr />
+<h2 id="summary-the-10-principles-of-agent-design">Summary — The 10 Principles of Agent Design<a class="headerlink" href="#summary-the-10-principles-of-agent-design" title="Permanent link">&para;</a></h2>
+<p>After building polycode and teaching you how to think about it, here are the ten
+principles I'd give to any engineer building their first agent system:</p>
+<ol>
+<li>
+<p><strong>An agent is a loop, not a model.</strong> The LLM is the brain. Your code is the body.
+   The loop is the agent.</p>
+</li>
+<li>
+<p><strong>Tools are the agent's world.</strong> The agent can only perceive and act on what
+   tools allow. Design tools before writing any other code.</p>
+</li>
+<li>
+<p><strong>Make the agent think out loud.</strong> ReAct reasoning before tool calls dramatically
+   improves quality. Add it to every system prompt.</p>
+</li>
+<li>
+<p><strong>Minimum viable tool set.</strong> Fewer tools = clearer decisions. Add tools only when
+   the agent demonstrably needs them.</p>
+</li>
+<li>
+<p><strong>Safety lives in the architecture.</strong> Permission gates, read-only defaults, and
+   output caps are structural — not optional add-ons. Build them in from day one.</p>
+</li>
+<li>
+<p><strong>Memory has timescales.</strong> Match your memory strategy to how long information stays
+   relevant: turn → session → project → codebase.</p>
+</li>
+<li>
+<p><strong>Context windows are finite. Plan for it.</strong> Every agent needs a strategy for
+   context overflow. Rolling summarisation is the standard solution.</p>
+</li>
+<li>
+<p><strong>The system prompt is a job description.</strong> Write it the way you'd onboard a new
+   employee. Be specific. Give examples. State the rules clearly.</p>
+</li>
+<li>
+<p><strong>Routing is cost control.</strong> A $0.001 routing call can save $0.50 by choosing
+   the right model. Build routing as soon as you have more than one model.</p>
+</li>
+<li>
+<p><strong>Parallelism multiplies capability.</strong> Independent tasks should run in parallel.
+    Design for it early; retrofit it later and you'll regret it.</p>
+</li>
+</ol>
+<hr />
+<h2 id="what-to-read-next">What to Read Next<a class="headerlink" href="#what-to-read-next" title="Permanent link">&para;</a></h2>
+<p>Now that you understand how to think about agents, the rest of the series shows you
+how polycode implements these principles in production code:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What you'll learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part 1</strong></td>
+<td>How the project is structured, settings loaded, tools registered</td>
+</tr>
+<tr>
+<td><strong>Part 2</strong></td>
+<td>The Router Agent and Orchestrator — the brain</td>
+</tr>
+<tr>
+<td><strong>Part 3</strong></td>
+<td>The four memory layers — repo map, summariser, session, context</td>
+</tr>
+<tr>
+<td><strong>Part 4</strong></td>
+<td>The terminal UI — streaming, diff viewer, tab completion, the REPL</td>
+</tr>
+<tr>
+<td><strong>Part 5</strong></td>
+<td>Subagents — parallel execution and the complete architecture</td>
+</tr>
+<tr>
+<td><strong>Part 6</strong></td>
+<td>The tool implementations — bash, git, search, web</td>
+</tr>
+</tbody>
+</table>
+<p>Every decision in those parts traces back to a principle in this one.</p>
+<hr />
+<p><em>"A good agent is not a powerful model given a long list of tools. A good agent is a
+clear system prompt, a minimal tool set, and a loop that handles failure gracefully.
+Start simple. The complexity will come to you on its own."</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "navigation.top", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
