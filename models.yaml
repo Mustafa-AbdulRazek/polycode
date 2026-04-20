@@ -1,0 +1,211 @@
+# polycode model registry and routing rules
+# ─────────────────────────────────────────
+# Add any model here. The Router Agent reads this file on startup.
+# "model" must be a valid LiteLLM model string.
+
+models:
+
+  # ── Anthropic ────────────────────────────────────────────────────────────────
+  claude-opus:
+    model: claude-opus-4-6
+    provider: anthropic
+    context_window: 200000
+    strengths: [architecture, complex_reasoning, long_context, research]
+    cost_tier: high
+
+  claude-sonnet:
+    model: claude-sonnet-4-6
+    provider: anthropic
+    context_window: 200000
+    strengths: [coding, debugging, refactoring, balanced]
+    cost_tier: medium
+    default: true
+
+  claude-haiku:
+    model: claude-haiku-4-5-20251001
+    provider: anthropic
+    context_window: 200000
+    strengths: [quick_response, documentation, routing, summarization]
+    cost_tier: low
+
+  # ── OpenAI ───────────────────────────────────────────────────────────────────
+  gpt-4o:
+    model: gpt-4o
+    provider: openai
+    context_window: 128000
+    strengths: [coding, debugging, multimodal]
+    cost_tier: high
+
+  gpt-4o-mini:
+    model: gpt-4o-mini
+    provider: openai
+    context_window: 128000
+    strengths: [quick_response, documentation]
+    cost_tier: low
+
+  # ── DeepSeek ─────────────────────────────────────────────────────────────────
+  deepseek-r1:
+    model: deepseek/deepseek-r1
+    provider: deepseek
+    context_window: 65536
+    strengths: [math, algorithms, reasoning, architecture]
+    cost_tier: low
+
+  deepseek-coder:
+    model: deepseek/deepseek-coder
+    provider: deepseek
+    context_window: 65536
+    strengths: [code_generation, refactoring]
+    cost_tier: low
+
+  # ── Google ───────────────────────────────────────────────────────────────────
+  gemini-flash:
+    model: gemini/gemini-2.0-flash
+    provider: google
+    context_window: 1000000
+    strengths: [long_context, fast, multimodal]
+    cost_tier: low
+
+  # ── Local — Ollama ───────────────────────────────────────────────────────────
+  qwen-coder-7b:
+    model: ollama/qwen2.5-coder:7b
+    provider: ollama
+    context_window: 32768
+    strengths: [code_generation, refactoring, local]
+    cost_tier: free
+    local: true
+
+  qwen-coder-32b:
+    model: ollama/qwen2.5-coder:32b
+    provider: ollama
+    context_window: 32768
+    strengths: [code_generation, debugging, architecture, local]
+    cost_tier: free
+    local: true
+
+  gemma4:
+    model: ollama/gemma3:4b
+    provider: ollama
+    context_window: 8192
+    strengths: [quick_response, documentation, local]
+    cost_tier: free
+    local: true
+
+  deepseek-coder-local:
+    model: ollama/deepseek-coder-v2:16b
+    provider: ollama
+    context_window: 32768
+    strengths: [code_generation, local]
+    cost_tier: free
+    local: true
+
+  codestral:
+    model: ollama/codestral:22b
+    provider: ollama
+    context_window: 32768
+    strengths: [code_generation, refactoring, local]
+    cost_tier: free
+    local: true
+
+# ── Routing Configuration ──────────────────────────────────────────────────────
+routing:
+  # Model used by the Router Agent itself — must be fast and cheap
+  router_model: claude-haiku
+  # Fallback router model when running --local (no cloud API)
+  local_router_model: qwen-coder-7b
+
+  # Model used by the Summarizer Agent — needs good instruction following
+  summarizer_model: claude-haiku
+  # Fallback summarizer when running --local
+  local_summarizer_model: qwen-coder-7b
+
+  # Rules evaluated top-to-bottom; first match wins.
+  # Local-specific rules come BEFORE their cloud equivalents so --local mode
+  # never tries a cloud model.
+  rules:
+
+    # ── Local-only rules (matched first when --local is active) ──────────────
+    - match:
+        task_type: [quick_response, explanation]
+        local: true
+      prefer: [qwen-coder-7b, gemma4]
+
+    - match:
+        task_type: [documentation]
+        local: true
+      prefer: [qwen-coder-7b, gemma4]
+
+    - match:
+        task_type: [code_generation, refactoring, testing]
+        local: true
+      prefer: [qwen-coder-7b, qwen-coder-32b, deepseek-coder-local]
+
+    - match:
+        task_type: [debugging, tracing]
+        local: true
+      prefer: [qwen-coder-7b, qwen-coder-32b]
+
+    - match:
+        task_type: [architecture, system_design, research]
+        local: true
+      prefer: [qwen-coder-7b, qwen-coder-32b]
+
+    - match:
+        task_type: [math, algorithms]
+        local: true
+      prefer: [qwen-coder-7b, qwen-coder-32b]
+
+    # ── Cloud rules ───────────────────────────────────────────────────────────
+    - match:
+        task_type: [architecture, system_design]
+      prefer: [claude-opus, deepseek-r1, gpt-4o]
+
+    - match:
+        task_type: [code_generation, refactoring, testing]
+      prefer: [claude-sonnet, qwen-coder-32b, gpt-4o]
+
+    - match:
+        task_type: [debugging, tracing]
+      prefer: [claude-sonnet, gpt-4o, qwen-coder-32b]
+
+    - match:
+        task_type: [math, algorithms]
+      prefer: [deepseek-r1, claude-opus]
+
+    - match:
+        task_type: [documentation, explanation]
+      prefer: [claude-haiku, gemma4, gpt-4o-mini]
+
+    - match:
+        task_type: [quick_response]
+      prefer: [claude-haiku, gemma4, qwen-coder-7b]
+
+    - match:
+        multimodal: true
+      prefer: [claude-sonnet, gpt-4o, gemini-flash]
+
+    - match:
+        context_tokens: {gt: 100000}
+      prefer: [gemini-flash, claude-sonnet, claude-opus]
+
+    # ── Catch-all local fallback ──────────────────────────────────────────────
+    - match:
+        local: true
+      prefer: [qwen-coder-7b, gemma4, qwen-coder-32b]
+
+  # Tried in order when primary model fails (cloud sessions)
+  fallback_chain:
+    - claude-sonnet
+    - qwen-coder-7b
+    - gemma4
+
+  # Tried in order when primary model fails (--local sessions, no cloud)
+  local_fallback_chain:
+    - qwen-coder-7b
+    - gemma4
+
+  # Daily spend guard
+  cost_guard:
+    daily_budget_usd: 10.0
+    at_80_percent: downgrade_one_tier   # opus→sonnet, sonnet→haiku
+    at_95_percent: local_only           # all requests to Ollama

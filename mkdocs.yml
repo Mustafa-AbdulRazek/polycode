@@ -1,0 +1,89 @@
+site_name: "polycode — Build a Production AI Coding Agent"
+site_description: "A complete, head-first guide to building a model-agnostic coding agent from scratch."
+site_author: "Mustafa AbdulRazek"
+docs_dir: doc
+site_dir: site
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - "Part -1: Python Foundations": part-neg1-python-foundations.md
+  - "Part 0: How Agents Think": part-00-agent-thinking.md
+  - "Part 0.5: Build Your First Agent": part-00half-build-your-first-agent.md
+  - "Part 1: The Foundation": part-01-foundation.md
+  - "Part 2: The Brain (Router + Orchestrator)": part-02-brain.md
+  - "Part 3: Memory": part-03-memory.md
+  - "Part 4: The UI": part-04-ui.md
+  - "Part 5: Subagents": part-05-subagents.md
+  - "Part 6: Tools": part-06-tools.md
+  - "Part 7: Prompt Engineering": part-07-prompt-engineering.md
+  - "Part 8: Testing": part-08-testing.md
+  - "Part 9: Debugging": part-09-debugging.md
+  - "Part 10: Security": part-10-security.md
+  - "Part 11: Cost Management": part-11-cost.md
+  - "Part 12: Deployment": part-12-deployment.md
+  - "Part 13: Advanced Patterns": part-13-advanced-patterns.md
+  - "Part 14: Capstone": part-14-capstone.md
+  - "Part 15: Vector Memory": part-15-vector-memory.md
+  - "Part 16: Observability": part-16-observability.md
+  - "Part 17: Evaluation": part-17-evaluation.md
+  - "Part 18: Guardrails": part-18-guardrails.md
+  - "Part 19: Prompt Engineering (Advanced)": part-19-prompt-engineering.md
+  - "Part 20: Long Context": part-20-long-context.md
+  - "Part 21: Distributed Agents": part-21-distributed-agents.md
+  - "Part 22: Incident Response": part-22-incident-response.md
+  - "Part 23: Fine-Tuning": part-23-fine-tuning.md
+  - "Part 24: Multimodal Agents": part-24-multimodal-agents.md
+  - "Part 25: Security Red-Teaming": part-25-security-redteaming.md
+  - "Part 26: Real-World Scenarios": part-26-real-world-scenarios.md

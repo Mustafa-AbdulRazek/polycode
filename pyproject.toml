@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polycode"
+version = "0.1.0"
+description = "Model-agnostic coding agent for professional software engineers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # LLM interface
+    "litellm>=1.40.0",
+    # Terminal UI
+    "rich>=13.7.0",
+    "prompt-toolkit>=3.0.43",
+    # Config and validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "pyyaml>=6.0.1",
+    "python-dotenv>=1.0.0",
+    # HTTP and web
+    "httpx>=0.26.0",
+    # Code intelligence
+    "pygments>=2.17.0",
+    "gitpython>=3.1.40",
+    # CLI
+    "click>=8.1.7",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "sentence-transformers>=2.3.0",
+    "chromadb>=0.4.0",
+]
+web = [
+    "playwright>=1.40.0",
+]
+lsp = [
+    "pygls>=1.2.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+all = [
+    "polycode[embeddings,web,lsp,dev]",
+]
+
+[project.scripts]
+polycode = "polycode.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+polycode = ["py.typed"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
