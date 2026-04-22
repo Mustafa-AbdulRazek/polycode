@@ -1,2 +1,39 @@
-site/
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment
 .env
+.env.*
+!.env.example
+
+# MkDocs
+site/
+
+# polycode runtime data
+.polycode/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Agent and Claude Code project instructions (local only)
+AGENT.md
+CLAUDE.md
+
+# IDE / OS
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
